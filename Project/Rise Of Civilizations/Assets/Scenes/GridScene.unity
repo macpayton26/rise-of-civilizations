@@ -285,8 +285,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b3606ec3d8223643a95f63d722de740, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridManager
-  width: 16
-  height: 9
+  width: 20
+  height: 20
   tilePrefab: {fileID: 3339191029255659247, guid: 56d0dcab03b74a14d8981eb2b8ca9130, type: 3}
   cam: {fileID: 877253773}
 --- !u!4 &1130925578

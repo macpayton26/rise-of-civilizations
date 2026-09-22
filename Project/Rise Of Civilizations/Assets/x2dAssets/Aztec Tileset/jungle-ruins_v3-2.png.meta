@@ -1,0 +1,2069 @@
+fileFormatVersion: 2
+guid: 195627b2b96f64e5b95b7ff5a7ef8f8a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6618471445958524308
+    second: jungle-ruins_v3-2_0
+  - first:
+      213: 4271480817106606511
+    second: jungle-ruins_v3-2_1
+  - first:
+      213: -646388227384994046
+    second: jungle-ruins_v3-2_2
+  - first:
+      213: -4042564849507581388
+    second: jungle-ruins_v3-2_3
+  - first:
+      213: -4624080753615972005
+    second: jungle-ruins_v3-2_4
+  - first:
+      213: 7389118726469865238
+    second: jungle-ruins_v3-2_5
+  - first:
+      213: -8583557620179304543
+    second: jungle-ruins_v3-2_6
+  - first:
+      213: -2557422045140710958
+    second: jungle-ruins_v3-2_7
+  - first:
+      213: 2308391611364028827
+    second: jungle-ruins_v3-2_8
+  - first:
+      213: 8595294521138742865
+    second: jungle-ruins_v3-2_9
+  - first:
+      213: 2516041635674448302
+    second: jungle-ruins_v3-2_10
+  - first:
+      213: 4937326342606014429
+    second: jungle-ruins_v3-2_11
+  - first:
+      213: 1552316431026000456
+    second: jungle-ruins_v3-2_12
+  - first:
+      213: -106503001665010593
+    second: jungle-ruins_v3-2_13
+  - first:
+      213: -8924091811004803994
+    second: jungle-ruins_v3-2_14
+  - first:
+      213: 1216331977085198986
+    second: jungle-ruins_v3-2_15
+  - first:
+      213: 3563522379224278088
+    second: jungle-ruins_v3-2_16
+  - first:
+      213: -627483089230888792
+    second: jungle-ruins_v3-2_17
+  - first:
+      213: -4288760652976650243
+    second: jungle-ruins_v3-2_18
+  - first:
+      213: -6526363458343255082
+    second: jungle-ruins_v3-2_19
+  - first:
+      213: -7849920825949637221
+    second: jungle-ruins_v3-2_20
+  - first:
+      213: 7830128835129980392
+    second: jungle-ruins_v3-2_21
+  - first:
+      213: 7311913459217238623
+    second: jungle-ruins_v3-2_22
+  - first:
+      213: -2087289046488959761
+    second: jungle-ruins_v3-2_23
+  - first:
+      213: 8214450909860225422
+    second: jungle-ruins_v3-2_24
+  - first:
+      213: 7363903624573415511
+    second: jungle-ruins_v3-2_25
+  - first:
+      213: -2153973385390977390
+    second: jungle-ruins_v3-2_26
+  - first:
+      213: 6747941234181287900
+    second: jungle-ruins_v3-2_27
+  - first:
+      213: -6626604046723946833
+    second: jungle-ruins_v3-2_28
+  - first:
+      213: 8107079919537370050
+    second: jungle-ruins_v3-2_29
+  - first:
+      213: -4530229323877129303
+    second: jungle-ruins_v3-2_30
+  - first:
+      213: 9074776280510881818
+    second: jungle-ruins_v3-2_31
+  - first:
+      213: 4875821137709352955
+    second: jungle-ruins_v3-2_32
+  - first:
+      213: -1744574768672235117
+    second: jungle-ruins_v3-2_33
+  - first:
+      213: -2910145530302376624
+    second: jungle-ruins_v3-2_34
+  - first:
+      213: 4141447116436888975
+    second: jungle-ruins_v3-2_35
+  - first:
+      213: 2931884899303130915
+    second: jungle-ruins_v3-2_36
+  - first:
+      213: -3105889490131864558
+    second: jungle-ruins_v3-2_37
+  - first:
+      213: 5043499014513228536
+    second: jungle-ruins_v3-2_38
+  - first:
+      213: -2172371953487295738
+    second: jungle-ruins_v3-2_39
+  - first:
+      213: 4492116843320798530
+    second: jungle-ruins_v3-2_40
+  - first:
+      213: 8237404125145428400
+    second: jungle-ruins_v3-2_41
+  - first:
+      213: 8403231076731874250
+    second: jungle-ruins_v3-2_42
+  - first:
+      213: -3482007345234611800
+    second: jungle-ruins_v3-2_43
+  - first:
+      213: 3737917717975874583
+    second: jungle-ruins_v3-2_44
+  - first:
+      213: -3405857501771018773
+    second: jungle-ruins_v3-2_45
+  - first:
+      213: 8244186859957514398
+    second: jungle-ruins_v3-2_46
+  - first:
+      213: 4981741469224806407
+    second: jungle-ruins_v3-2_47
+  - first:
+      213: 7810781921427267278
+    second: jungle-ruins_v3-2_48
+  - first:
+      213: 7026698762386971987
+    second: jungle-ruins_v3-2_49
+  - first:
+      213: 8280112689584558084
+    second: jungle-ruins_v3-2_50
+  - first:
+      213: 1998346125467595974
+    second: jungle-ruins_v3-2_51
+  - first:
+      213: 1725529699527938805
+    second: jungle-ruins_v3-2_52
+  - first:
+      213: 5348572849510507359
+    second: jungle-ruins_v3-2_53
+  - first:
+      213: -9127103909515533779
+    second: jungle-ruins_v3-2_54
+  - first:
+      213: 5521434329024610933
+    second: jungle-ruins_v3-2_55
+  - first:
+      213: 7759206149267799069
+    second: jungle-ruins_v3-2_56
+  - first:
+      213: -1524338451057574038
+    second: jungle-ruins_v3-2_57
+  - first:
+      213: -6726403171974919122
+    second: jungle-ruins_v3-2_58
+  - first:
+      213: 3245346565846476809
+    second: jungle-ruins_v3-2_59
+  - first:
+      213: 3586159512480874722
+    second: jungle-ruins_v3-2_60
+  - first:
+      213: 7192585251455791596
+    second: jungle-ruins_v3-2_61
+  - first:
+      213: 7730645459020090219
+    second: jungle-ruins_v3-2_62
+  - first:
+      213: -2378513449459006548
+    second: jungle-ruins_v3-2_63
+  - first:
+      213: 4571990340536797589
+    second: jungle-ruins_v3-2_64
+  - first:
+      213: -2487353859657266701
+    second: jungle-ruins_v3-2_65
+  - first:
+      213: 1767564572775140846
+    second: jungle-ruins_v3-2_66
+  - first:
+      213: -7658858080371562888
+    second: jungle-ruins_v3-2_67
+  - first:
+      213: 7065226369942031434
+    second: jungle-ruins_v3-2_68
+  - first:
+      213: -1537276507538925860
+    second: jungle-ruins_v3-2_69
+  - first:
+      213: 2519116044947541007
+    second: jungle-ruins_v3-2_70
+  - first:
+      213: -7599255733626869964
+    second: jungle-ruins_v3-2_71
+  - first:
+      213: 9062759440334755320
+    second: jungle-ruins_v3-2_72
+  - first:
+      213: 3905224792384124480
+    second: jungle-ruins_v3-2_73
+  - first:
+      213: -701017651529692529
+    second: jungle-ruins_v3-2_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3711
+        width: 256
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d7c64c6b889db50800000000000000
+      internalID: 6618471445958524308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3615
+        width: 97
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9d8800c29574b30800000000000000
+      internalID: 4271480817106606511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_2
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 3688
+        width: 77
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20719b7f4519707f0800000000000000
+      internalID: -646388227384994046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_3
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 3683
+        width: 35
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 432ce9310bce5e7c0800000000000000
+      internalID: -4042564849507581388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_4
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 3656
+        width: 77
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b59dff3dd07f3dfb0800000000000000
+      internalID: -4624080753615972005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_5
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 3487
+        width: 129
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61f4c6e155c6b8660800000000000000
+      internalID: 7389118726469865238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_6
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 3624
+        width: 77
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1af7d1472d311e880800000000000000
+      internalID: -8583557620179304543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3519
+        width: 97
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d982a22336328cd0800000000000000
+      internalID: -2557422045140710958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_8
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 3492
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9138dda0fd090020800000000000000
+      internalID: 2308391611364028827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_9
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 3487
+        width: 32
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1560650c3de984770800000000000000
+      internalID: 8595294521138742865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3103
+        width: 256
+        height: 380
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1e77e7986cae220800000000000000
+      internalID: 2516041635674448302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_11
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 2944
+        width: 163
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7c5374628e48440800000000000000
+      internalID: 4937326342606014429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_12
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 2947
+        width: 29
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8429e4ac19fea8510800000000000000
+      internalID: 1552316431026000456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_13
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 2923
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f548e329510a58ef0800000000000000
+      internalID: -106503001665010593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2847
+        width: 193
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664161e97c1472480800000000000000
+      internalID: -8924091811004803994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_15
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 2743
+        width: 87
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a82ac1f1d7741e010800000000000000
+      internalID: 1216331977085198986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_16
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 2725
+        width: 97
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84461da39bc247130800000000000000
+      internalID: 3563522379224278088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2617
+        width: 10
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a004d3747bba47f0800000000000000
+      internalID: -627483089230888792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_18
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 2598
+        width: 107
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df787a0b8e24b74c0800000000000000
+      internalID: -4288760652976650243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_19
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 2620
+        width: 10
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d34c564303bd65a0800000000000000
+      internalID: -6526363458343255082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_20
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 2687
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b95b456799a7f0390800000000000000
+      internalID: -7849920825949637221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_21
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 2687
+        width: 33
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5377390b43aac60800000000000000
+      internalID: 7830128835129980392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_22
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 2527
+        width: 53
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a8a0d0d82297560800000000000000
+      internalID: 7311913459217238623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_23
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 2468
+        width: 79
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe43670dba57803e0800000000000000
+      internalID: -2087289046488959761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_24
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 2374
+        width: 127
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e816a1b94979ff170800000000000000
+      internalID: 8214450909860225422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_25
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 2336
+        width: 89
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 750f8e6b457d13660800000000000000
+      internalID: 7363903624573415511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_26
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 2357
+        width: 28
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e00244e9c8b12e0800000000000000
+      internalID: -2153973385390977390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2239
+        width: 97
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf2694ecc085ad50800000000000000
+      internalID: 6747941234181287900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_28
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 2240
+        width: 34
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa66adf8ab29904a0800000000000000
+      internalID: -6626604046723946833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_29
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 2186
+        width: 46
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c33ab1db32228070800000000000000
+      internalID: 8107079919537370050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2054
+        width: 97
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a3ee3f9e646121c0800000000000000
+      internalID: -4530229323877129303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_31
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 2111
+        width: 129
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a10edf762f410fd70800000000000000
+      internalID: 9074776280510881818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_32
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 2048
+        width: 64
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf7c185dd756aa340800000000000000
+      internalID: 4875821137709352955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_33
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1984
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 391ae25bd760ac7e0800000000000000
+      internalID: -1744574768672235117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_34
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1985
+        width: 46
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 055d2ad0f061d97d0800000000000000
+      internalID: -2910145530302376624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_35
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 1985
+        width: 46
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d5947c530697930800000000000000
+      internalID: 4141447116436888975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_36
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 1945
+        width: 80
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3278b4938c520b820800000000000000
+      internalID: 2931884899303130915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_37
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1954
+        width: 46
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2143215e6f9a5e4d0800000000000000
+      internalID: -3105889490131864558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_38
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 1957
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8faf711d1ab1ef540800000000000000
+      internalID: 5043499014513228536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_39
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 1926
+        width: 60
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60b4e50d73f2ad1e0800000000000000
+      internalID: -2172371953487295738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_40
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1887
+        width: 64
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24d6faff774375e30800000000000000
+      internalID: 4492116843320798530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_41
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 1944
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b171ae7863215270800000000000000
+      internalID: 8237404125145428400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_42
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1934
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acb602e54264e9470800000000000000
+      internalID: 8403231076731874250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_43
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 1887
+        width: 34
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a17df994cc6dafc0800000000000000
+      internalID: -3482007345234611800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_44
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 1857
+        width: 61
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c37933c50cfd330800000000000000
+      internalID: 3737917717975874583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_45
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 1906
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bedc65ba5a6fbb0d0800000000000000
+      internalID: -3405857501771018773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_46
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 1799
+        width: 171
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90f5b1054c396270800000000000000
+      internalID: 8244186859957514398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_47
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 1850
+        width: 32
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7082afbc873b22540800000000000000
+      internalID: 4981741469224806407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1656
+        width: 128
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece17b436c8756c60800000000000000
+      internalID: 7810781921427267278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_49
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 1663
+        width: 97
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35d90cb9b49d38160800000000000000
+      internalID: 7026698762386971987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1407
+        width: 256
+        height: 226
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40054ea0f9ed8e270800000000000000
+      internalID: 8280112689584558084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_51
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1215
+        width: 256
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c436c2a63d8bbb10800000000000000
+      internalID: 1998346125467595974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_52
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1119
+        width: 97
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f2dfb59e1052f710800000000000000
+      internalID: 1725529699527938805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_53
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 1119
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f536f5e2ba2f93a40800000000000000
+      internalID: 5348572849510507359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_54
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 1119
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d226f3d0a53065180800000000000000
+      internalID: -9127103909515533779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_55
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 1054
+        width: 42
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 572c828b44310ac40800000000000000
+      internalID: 5521434329024610933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_56
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 902
+        width: 124
+        height: 198
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1c322af1ec3eab60800000000000000
+      internalID: 7759206149267799069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_57
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 959
+        width: 34
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6f7e3b414678dae0800000000000000
+      internalID: -1524338451057574038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_58
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 1035
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ccf5ef3f307a2a0800000000000000
+      internalID: -6726403171974919122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_59
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 923
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908205ec189c90d20800000000000000
+      internalID: 3245346565846476809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_60
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 905
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e08f49831994c130800000000000000
+      internalID: 3586159512480874722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_61
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 897
+        width: 60
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce17cb1ad2231d360800000000000000
+      internalID: 7192585251455791596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_62
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 680
+        width: 170
+        height: 205
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b01651615c84b60800000000000000
+      internalID: 7730645459020090219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_63
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 871
+        width: 34
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca3c18f9e92ddfed0800000000000000
+      internalID: -2378513449459006548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_64
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 859
+        width: 22
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5998634cdf8f27f30800000000000000
+      internalID: 4571990340536797589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_65
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 832
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f98e6cd7d42b7dd0800000000000000
+      internalID: -2487353859657266701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_66
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 639
+        width: 193
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eedc3dd2d96a78810800000000000000
+      internalID: 1767564572775140846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_67
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 645
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 876a25e772546b590800000000000000
+      internalID: -7658858080371562888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_68
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 511
+        width: 97
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4c0e1643f9bc0260800000000000000
+      internalID: 7065226369942031434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_69
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 511
+        width: 83
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6d696492f7aaae0800000000000000
+      internalID: -1537276507538925860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_70
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 511
+        width: 65
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0cc51f22b2b5f220800000000000000
+      internalID: 2519116044947541007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_71
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 383
+        width: 202
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437e1df3c250a8690800000000000000
+      internalID: -7599255733626869964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 223
+        width: 113
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f598f5c1b365cd70800000000000000
+      internalID: 9062759440334755320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_73
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 63
+        width: 98
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 046ba160245223630800000000000000
+      internalID: 3905224792384124480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: jungle-ruins_v3-2_74
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 223
+        width: 17
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a4b4bf82c7546f0800000000000000
+      internalID: -701017651529692529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      jungle-ruins_v3-2_0: 6618471445958524308
+      jungle-ruins_v3-2_1: 4271480817106606511
+      jungle-ruins_v3-2_10: 2516041635674448302
+      jungle-ruins_v3-2_11: 4937326342606014429
+      jungle-ruins_v3-2_12: 1552316431026000456
+      jungle-ruins_v3-2_13: -106503001665010593
+      jungle-ruins_v3-2_14: -8924091811004803994
+      jungle-ruins_v3-2_15: 1216331977085198986
+      jungle-ruins_v3-2_16: 3563522379224278088
+      jungle-ruins_v3-2_17: -627483089230888792
+      jungle-ruins_v3-2_18: -4288760652976650243
+      jungle-ruins_v3-2_19: -6526363458343255082
+      jungle-ruins_v3-2_2: -646388227384994046
+      jungle-ruins_v3-2_20: -7849920825949637221
+      jungle-ruins_v3-2_21: 7830128835129980392
+      jungle-ruins_v3-2_22: 7311913459217238623
+      jungle-ruins_v3-2_23: -2087289046488959761
+      jungle-ruins_v3-2_24: 8214450909860225422
+      jungle-ruins_v3-2_25: 7363903624573415511
+      jungle-ruins_v3-2_26: -2153973385390977390
+      jungle-ruins_v3-2_27: 6747941234181287900
+      jungle-ruins_v3-2_28: -6626604046723946833
+      jungle-ruins_v3-2_29: 8107079919537370050
+      jungle-ruins_v3-2_3: -4042564849507581388
+      jungle-ruins_v3-2_30: -4530229323877129303
+      jungle-ruins_v3-2_31: 9074776280510881818
+      jungle-ruins_v3-2_32: 4875821137709352955
+      jungle-ruins_v3-2_33: -1744574768672235117
+      jungle-ruins_v3-2_34: -2910145530302376624
+      jungle-ruins_v3-2_35: 4141447116436888975
+      jungle-ruins_v3-2_36: 2931884899303130915
+      jungle-ruins_v3-2_37: -3105889490131864558
+      jungle-ruins_v3-2_38: 5043499014513228536
+      jungle-ruins_v3-2_39: -2172371953487295738
+      jungle-ruins_v3-2_4: -4624080753615972005
+      jungle-ruins_v3-2_40: 4492116843320798530
+      jungle-ruins_v3-2_41: 8237404125145428400
+      jungle-ruins_v3-2_42: 8403231076731874250
+      jungle-ruins_v3-2_43: -3482007345234611800
+      jungle-ruins_v3-2_44: 3737917717975874583
+      jungle-ruins_v3-2_45: -3405857501771018773
+      jungle-ruins_v3-2_46: 8244186859957514398
+      jungle-ruins_v3-2_47: 4981741469224806407
+      jungle-ruins_v3-2_48: 7810781921427267278
+      jungle-ruins_v3-2_49: 7026698762386971987
+      jungle-ruins_v3-2_5: 7389118726469865238
+      jungle-ruins_v3-2_50: 8280112689584558084
+      jungle-ruins_v3-2_51: 1998346125467595974
+      jungle-ruins_v3-2_52: 1725529699527938805
+      jungle-ruins_v3-2_53: 5348572849510507359
+      jungle-ruins_v3-2_54: -9127103909515533779
+      jungle-ruins_v3-2_55: 5521434329024610933
+      jungle-ruins_v3-2_56: 7759206149267799069
+      jungle-ruins_v3-2_57: -1524338451057574038
+      jungle-ruins_v3-2_58: -6726403171974919122
+      jungle-ruins_v3-2_59: 3245346565846476809
+      jungle-ruins_v3-2_6: -8583557620179304543
+      jungle-ruins_v3-2_60: 3586159512480874722
+      jungle-ruins_v3-2_61: 7192585251455791596
+      jungle-ruins_v3-2_62: 7730645459020090219
+      jungle-ruins_v3-2_63: -2378513449459006548
+      jungle-ruins_v3-2_64: 4571990340536797589
+      jungle-ruins_v3-2_65: -2487353859657266701
+      jungle-ruins_v3-2_66: 1767564572775140846
+      jungle-ruins_v3-2_67: -7658858080371562888
+      jungle-ruins_v3-2_68: 7065226369942031434
+      jungle-ruins_v3-2_69: -1537276507538925860
+      jungle-ruins_v3-2_7: -2557422045140710958
+      jungle-ruins_v3-2_70: 2519116044947541007
+      jungle-ruins_v3-2_71: -7599255733626869964
+      jungle-ruins_v3-2_72: 9062759440334755320
+      jungle-ruins_v3-2_73: 3905224792384124480
+      jungle-ruins_v3-2_74: -701017651529692529
+      jungle-ruins_v3-2_8: 2308391611364028827
+      jungle-ruins_v3-2_9: 8595294521138742865
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

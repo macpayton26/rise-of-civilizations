@@ -402,6 +402,67 @@ MonoBehaviour:
   terrainVisuals:
   - type: 0
     baseTile: {fileID: 11400000, guid: 3ea52188fe7254c5e93be5661febe3d0, type: 2}
+--- !u!1001 &1552080015
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2723554479057536526, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4949869353754677987, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+      propertyPath: m_Name
+      value: Ducky
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
 --- !u!1 &1740634711
 GameObject:
   m_ObjectHideFlags: 0
@@ -582,3 +643,4 @@ SceneRoots:
   - {fileID: 1358628432}
   - {fileID: 1740634713}
   - {fileID: 848231950}
+  - {fileID: 1552080015}

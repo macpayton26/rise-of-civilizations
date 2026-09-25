@@ -4,6 +4,8 @@ using UnityEngine.InputSystem; // Required for Unity 6 New Input System
 
 public class TileSelectionManager : MonoBehaviour
 {
+    public GridGenerator gridGenScript;
+
     [Header("Input Action References")]
     [SerializeField] private InputActionReference pointActionReference;  // Your Vector2 position action
     [SerializeField] private InputActionReference clickActionReference;  // Your Button click action
@@ -72,11 +74,11 @@ public class TileSelectionManager : MonoBehaviour
         // 4. Verify if a tile actually exists at that grid layout coordinate
         if (targetTilemap.HasTile(cellPosition))
         {
-            // Fetch the specific scriptable tile asset data mapping to that space
-            TileBase clickedTile = targetTilemap.GetTile(cellPosition);
+            // Fetch the specific GridNode
+            GridNode node = gridGenScript.GetNodeFromPosition(cellPosition);
             
             // Execute your custom select gameplay rules
-            ProcessTileSelection(cellPosition, clickedTile);
+            ProcessTileSelection(cellPosition, node);
         }
         else
         {
@@ -84,10 +86,10 @@ public class TileSelectionManager : MonoBehaviour
         }
     }
 
-    private void ProcessTileSelection(Vector3Int coordinates, TileBase tileAsset)
+    private void ProcessTileSelection(Vector3Int coordinates, GridNode node)
     {
         // Your gameplay logic goes here!
-        Debug.Log($"Successfully selected tile: '{tileAsset.name}' at Grid Coordinates: {coordinates}");
+        Debug.Log($"Successfully selected GridNode: '{node.getTerrainType()}' at Grid Coordinates: {coordinates}");
         
         // Example Actions:
         // - Spend reasources to upgrade this tile

@@ -45,7 +45,7 @@ public class GridGenerator : MonoBehaviour
             {
                 Vector3 worldPos = terrainTilemap.CellToWorld(new Vector3Int(x, y, 0)) + new Vector3(0.5f, 0.5f, 0);
 
-                TerrainType assignedType = TerrainType.Grassland;
+                TerrainType assignedType = TerrainType.Grass;
 
                 gridMatrix[x, y] = new GridNode(x, y, worldPos, assignedType);
 
@@ -61,18 +61,7 @@ public class GridGenerator : MonoBehaviour
         Debug.Log($"Map Generated successfully with {width * height} cells.");
     }
 
-    // Convert world mouse click positions into your 2D Array coordinates
-    public GridNode GetNodeFromWorldPosition(Vector3 worldPosition)
-    {
-        Vector3Int cellPos = terrainTilemap.WorldToCell(worldPosition);
-
-        if (cellPos.x >= 0 && cellPos.x < width && cellPos.y >= 0 && cellPos.y < height)
-        {
-            return gridMatrix[cellPos.x, cellPos.y];
-        }
-        return null;
-    }
-
+    
     private TileBase GetTileForTerrain(TerrainType type)
     {
         foreach (var visualData in terrainVisuals)
@@ -85,4 +74,15 @@ public class GridGenerator : MonoBehaviour
         Debug.LogWarning($"Missing Tile Asset assignment config for terrain type: {type}");
         return null;
     }
+
+    // Convert world mouse click positions into your 2D Array coordinates
+    public GridNode GetNodeFromPosition(Vector3Int cellPos)
+    {
+        if (cellPos.x >= 0 && cellPos.x < width && cellPos.y >= 0 && cellPos.y < height)
+        {
+            return gridMatrix[cellPos.x, cellPos.y];
+        }
+        return null;
+    }
+
 }

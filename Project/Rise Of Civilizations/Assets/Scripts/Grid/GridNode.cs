@@ -3,8 +3,8 @@ using UnityEngine;
 public enum TerrainType
 {
     Grass,
-    Desert,
     Water,
+    Desert,
     Mountain
 }
 

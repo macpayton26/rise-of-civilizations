@@ -416,7 +416,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 132f369d4d855c744ac515caaf1d7eef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TileSelectionManager
-  gridGenScript: {fileID: 0}
+  gridGenScript: {fileID: 1358628433}
   pointActionReference: {fileID: -2831704337142389521, guid: 64d23cd0faa4e1a4383aa9b5963c1ae8, type: 3}
   clickActionReference: {fileID: -8121615208701708266, guid: 64d23cd0faa4e1a4383aa9b5963c1ae8, type: 3}
   targetTilemap: {fileID: 1809974488}
@@ -483,10 +483,19 @@ MonoBehaviour:
   cam: {fileID: 519420032}
   width: 20
   height: 20
+  generationMode: 1
   terrainTilemap: {fileID: 1809974488}
   terrainVisuals:
   - type: 0
     baseTile: {fileID: 11400000, guid: 3ea52188fe7254c5e93be5661febe3d0, type: 2}
+  - type: 2
+    baseTile: {fileID: 11400000, guid: 69e7e7b00d4897349816d46d57f35af4, type: 2}
+  premadeMapTexture: {fileID: 2800000, guid: 41715cc331dff954999e6315e67f8c06, type: 3}
+  colorMappings:
+  - color: {r: 0, g: 1, b: 0, a: 0}
+    type: 0
+  - color: {r: 0, g: 0, b: 1, a: 0}
+    type: 2
 --- !u!1 &1483753789
 GameObject:
   m_ObjectHideFlags: 0

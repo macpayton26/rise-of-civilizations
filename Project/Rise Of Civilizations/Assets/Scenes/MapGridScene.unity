@@ -677,6 +677,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveUnit
   moveUnitAction: {fileID: 6834746367663927359, guid: 64d23cd0faa4e1a4383aa9b5963c1ae8, type: 3}
+  gridGenerator: {fileID: 1358628433}
 --- !u!1 &1740634711
 GameObject:
   m_ObjectHideFlags: 0

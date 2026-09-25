@@ -25,6 +25,16 @@
                     "interactions": "",
                     "initialStateCheck": true,
                     "priority": 0
+                },
+                {
+                    "name": "Show/HIdeGridBorders",
+                    "type": "Button",
+                    "id": "3adf155d-996b-42cc-ba78-37b1f3097a72",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -93,8 +103,25 @@
                     "action": "MoveCameraWASD",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "73f7c1a9-2f2e-41a7-88d9-313421a74b7c",
+                    "path": "<Keyboard>/g",
+                    "interactions": "Tap",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Show/HIdeGridBorders",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Grid",
+            "id": "af0607be-ce00-4829-8ef1-431072d836a7",
+            "actions": [],
+            "bindings": []
         }
     ],
     "controlSchemes": []

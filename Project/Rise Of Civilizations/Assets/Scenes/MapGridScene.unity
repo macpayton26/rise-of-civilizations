@@ -331,6 +331,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: a5206290-742b-4040-b45e-8a9f0704568a
     m_ActionName: 'Camera/MoveCameraWASD[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1809974489}
+        m_TargetAssemblyTypeName: MapGridController, Assembly-CSharp
+        m_MethodName: ToggleGrid
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 3adf155d-996b-42cc-ba78-37b1f3097a72
+    m_ActionName: 'Camera/Show/HIdeGridBorders[/Keyboard/g]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Camera
@@ -519,6 +535,7 @@ GameObject:
   - component: {fileID: 1809974486}
   - component: {fileID: 1809974488}
   - component: {fileID: 1809974487}
+  - component: {fileID: 1809974489}
   m_Layer: 0
   m_Name: TurnBasedMap
   m_TagString: Untagged
@@ -567,7 +584,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: -876546973899608171, guid: dbf905d85a43a6d45aa4967fb05a6594, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -635,6 +652,20 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!114 &1809974489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1809974485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46c511294e5743e4a94978ca08b31dc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  defaultThickness: 0.02
+  defaultColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

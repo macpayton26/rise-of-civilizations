@@ -11,7 +11,7 @@ public struct TerrainVisualData
     public TileBase baseTile;
 }
 
-public class TurnBasedGrid : MonoBehaviour
+public class GridGenerator : MonoBehaviour
 {
     [SerializeField] private Transform cam;
 
@@ -27,10 +27,10 @@ public class TurnBasedGrid : MonoBehaviour
 
     void Start()
     {
-        InitializeStrategyGrid();
+        InitializeGrid();
     }
 
-    void InitializeStrategyGrid()
+    void InitializeGrid()
     {
         // Initialize the memory matrix matching width and height variables
         gridMatrix = new GridNode[width, height];
@@ -58,7 +58,7 @@ public class TurnBasedGrid : MonoBehaviour
             }
         }
         
-        Debug.Log($"Strategy Map Generated successfully with {width * height} cells.");
+        Debug.Log($"Map Generated successfully with {width * height} cells.");
     }
 
     // Convert world mouse click positions into your 2D Array coordinates

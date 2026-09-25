@@ -2,7 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class CameraControls : MonoBehaviour
+public class CameraDragControls : MonoBehaviour
 {
     private Vector3 origin;
     private Vector3 difference;

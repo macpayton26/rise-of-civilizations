@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class MapGridController : MonoBehaviour
+public class GridLinesController : MonoBehaviour
 {
     private Renderer tilemapRenderer;
     private Material gridMaterial;
@@ -79,14 +79,5 @@ public class MapGridController : MonoBehaviour
             gridMaterial.SetFloat(ShaderThicknessID, 0f);
         }
     }
-
-    // void Update()
-    // {
-    //     // Toggles the grid whenever the G key is pressed
-    //     if (Input.GetKeyDown(KeyCode.G))
-    //     {
-    //         ToggleGrid();
-    //     }
-    // }
 
 }

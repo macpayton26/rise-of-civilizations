@@ -3,7 +3,7 @@
     "name": "GameControls",
     "maps": [
         {
-            "name": "Camera",
+            "name": "Controls",
             "id": "9742e006-2663-4d9e-8af3-15d4c7f6acdc",
             "actions": [
                 {
@@ -30,6 +30,26 @@
                     "name": "Show/HIdeGridBorders",
                     "type": "Button",
                     "id": "3adf155d-996b-42cc-ba78-37b1f3097a72",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "MousePosition",
+                    "type": "Value",
+                    "id": "8d87d758-cd28-4fef-a51d-8f60a97d1fe2",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "MouseClick",
+                    "type": "Button",
+                    "id": "17cedbd8-6cf5-443f-92d2-7ffe503f8be2",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -114,14 +134,30 @@
                     "action": "Show/HIdeGridBorders",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "942cfa33-ae9e-49fc-b3d6-33940c1c4382",
+                    "path": "<Mouse>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MousePosition",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "52f0b8a3-5d74-4844-9a73-474bdf910852",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MouseClick",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
-        },
-        {
-            "name": "Grid",
-            "id": "af0607be-ce00-4829-8ef1-431072d836a7",
-            "actions": [],
-            "bindings": []
         }
     ],
     "controlSchemes": []

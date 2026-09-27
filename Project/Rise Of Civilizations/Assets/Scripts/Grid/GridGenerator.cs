@@ -43,12 +43,7 @@ public class GridGenerator : MonoBehaviour
         public TerrainType type;
     }
 
-    void Start()
-    {
-        InitializeGrid();
-    }
-
-    void InitializeGrid()
+    internal void InitializeGrid()
     {
         terrainTilemap.ClearAllTiles(); // Clear any existing tiles in the tilemap
         // Initialize the memory matrix matching width and height variables

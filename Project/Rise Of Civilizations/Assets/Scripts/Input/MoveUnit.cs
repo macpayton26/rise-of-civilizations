@@ -24,6 +24,11 @@ public class MoveUnit : MonoBehaviour
         unit = GetComponent<Unit>();
     }
 
+    internal void setGridGenerator(GridGenerator gridGenerator)
+    {
+        this.gridGenerator = gridGenerator;
+    }
+
     // Update is called once per frame
     void Update()
     {

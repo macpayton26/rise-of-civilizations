@@ -269,64 +269,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 135cf05777d66874081a50f9068d0611, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraControls
---- !u!1001 &676271887
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1.50936
-      objectReference: {fileID: 0}
-    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.56109
-      objectReference: {fileID: 0}
-    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1688960725523258644, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4949869353754677987, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
-      propertyPath: m_Name
-      value: Ducky
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 4894936207709340874, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
 --- !u!1 &848231948
 GameObject:
   m_ObjectHideFlags: 0
@@ -475,7 +417,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridPlacement
   gridGenerator: {fileID: 1358628433}
-  unitPrefab: {fileID: 0}
+  unitPrefab: {fileID: 4559902968628312002, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
 --- !u!4 &1019880707
 Transform:
   m_ObjectHideFlags: 0
@@ -921,4 +863,3 @@ SceneRoots:
   - {fileID: 1019880707}
   - {fileID: 1483753792}
   - {fileID: 1740634713}
-  - {fileID: 676271887}

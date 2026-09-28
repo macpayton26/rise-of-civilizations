@@ -367,6 +367,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 17cedbd8-6cf5-443f-92d2-7ffe503f8be2
     m_ActionName: 'Controls/MouseClick[/Mouse/leftButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 49e68b98-8d5d-4c64-8451-46ac7dcc73ce
+    m_ActionName: 'Controls/MoveUnit[/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Controls
@@ -549,14 +553,14 @@ MonoBehaviour:
   terrainVisuals:
   - type: 0
     baseTile: {fileID: 11400000, guid: 3ea52188fe7254c5e93be5661febe3d0, type: 2}
-  - type: 2
-    baseTile: {fileID: 11400000, guid: 69e7e7b00d4897349816d46d57f35af4, type: 2}
+  - type: 1
+    baseTile: {fileID: 11400000, guid: ab40de2f0156a4e208fad1347f35016b, type: 2}
   premadeMapTexture: {fileID: 2800000, guid: 41715cc331dff954999e6315e67f8c06, type: 3}
   colorMappings:
   - color: {r: 0, g: 1, b: 0, a: 0}
     type: 0
   - color: {r: 0, g: 0, b: 1, a: 0}
-    type: 2
+    type: 1
 --- !u!1 &1483753789
 GameObject:
   m_ObjectHideFlags: 0
@@ -798,7 +802,7 @@ TilemapRenderer:
   m_MaxChunkCount: 32
   m_MaxFrameAge: 64
   m_SortOrder: 0
-  m_Mode: 0
+  m_Mode: 1
   m_DetectChunkCullingBounds: 0
 --- !u!1839735485 &1809974488
 Tilemap:
@@ -850,8 +854,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46c511294e5743e4a94978ca08b31dc7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  defaultThickness: 0.02
-  defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  defaultThickness: 0.01
+  defaultColor: {r: 0.6037736, g: 0.6037736, b: 0.6037736, a: 1}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class GridPlacement : MonoBehaviour
@@ -6,31 +5,40 @@ public class GridPlacement : MonoBehaviour
     [SerializeField] private GridGenerator gridGenerator;
     [SerializeField] private Unit unitPrefab;
 
+    internal void setGridGenerator(GridGenerator generator)
+    {
+        this.gridGenerator = generator;
+    }
+
     public void PlaceInitialUnits()
     {
         PlaceUnit(unitPrefab, 2, 4);
     }
 
-    internal void PlaceUnit(Unit unitPrefab, int x, int y)
+    internal bool PlaceUnit(Unit unitPrefab, int x, int y)
     {
         GridNode placementNode = getPlacementNode(x, y);
+        return PlaceUnit(unitPrefab, placementNode);
+    }
 
+    internal bool PlaceUnit(Unit unitPrefab, GridNode placementNode)
+    {
         if (placementNode == null)
         {
-            Debug.LogError($"Cannot place unit at ({x}, {y}): GridNode does not exist.");
-            return;
+            Debug.LogError($"Cannot place unit: GridNode does not exist.");
+            return false;
         }
 
         if (!placementNode.isWalkable)
         {
-            Debug.LogError($"Cannot place unit at ({x}, {y}): GridNode is not walkable.");
-            return;
+            Debug.LogError($"Cannot place unit at ({placementNode.X}, {placementNode.Y}): GridNode is not walkable.");
+            return false;
         }
 
         if (placementNode.hasUnit)
         {
-            Debug.LogError($"Cannot place unit at ({x}, {y}): GridNode is occupied by another unit.");
-            return;
+            Debug.LogError($"Cannot place unit at ({placementNode.X}, {placementNode.Y}): GridNode is occupied by another unit.");
+            return false;
         }
 
         Unit newUnit = Instantiate(
@@ -40,6 +48,8 @@ public class GridPlacement : MonoBehaviour
         );
 
         newUnit.initializeUnit(placementNode, gridGenerator);
+
+        return true;
     }
 
     private GridNode getPlacementNode(int x, int y)

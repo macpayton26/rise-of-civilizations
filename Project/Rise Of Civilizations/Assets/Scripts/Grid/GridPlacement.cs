@@ -11,7 +11,7 @@ public class GridPlacement : MonoBehaviour
         PlaceUnit(unitPrefab, 2, 4);
     }
 
-    private void PlaceUnit(Unit unitPrefab, int x, int y)
+    internal void PlaceUnit(Unit unitPrefab, int x, int y)
     {
         GridNode placementNode = getPlacementNode(x, y);
 

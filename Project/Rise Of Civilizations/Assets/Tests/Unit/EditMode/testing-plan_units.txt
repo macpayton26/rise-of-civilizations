@@ -1,0 +1,52 @@
+UnitPlacementTests
+
+Setup
+    GridGenerator
+    Valid GridNode
+    Unit prefab / Unit GameObject
+
+Successful placement
+    ValidWalkableUnoccupiedNode_PlacesUnit
+        unit.currentNode == node
+        node.hasUnit == true
+        node.occupyingUnit == unit
+        unit.transform.position == node.WorldPosition
+
+Rejected placement
+    PlaceUnit_NullNode_DoesNotPlaceUnit
+    PlaceUnit_UnwalkableNode_DoesNotPlaceUnit
+    PlaceUnit_OccupiedNode_DoesNotPlaceUnit
+
+Failed-placement invariants
+    FailedPlacement_DoesNotChangeNodeOccupancy
+    FailedPlacement_DoesNotReplaceExistingUnit
+
+####################################################################################################
+
+UnitMovementTests
+
+Successful movement
+    MovesOneSquareUp
+    MovesOneSquareDown
+    MovesOneSquareLeft
+    MovesOneSquareRight
+
+After successful movement
+    CurrentNodeBecomesDestination
+    OldNodeIsNoLongerOccupied
+    OldNodeOccupyingUnitIsNull
+    DestinationIsOccupied
+    DestinationOccupyingUnitIsMovingUnit
+    TransformMovesToDestinationWorldPosition
+
+Rejected movement
+    CannotMoveOutsideGrid
+    CannotMoveToUnwalkableNode
+    CannotMoveToOccupiedNode
+
+After rejected movement
+    CurrentNodeDoesNotChange
+    CurrentNodeRemainsOccupied
+    CurrentNodeStillContainsMovingUnit
+    TransformDoesNotMove
+    DestinationStateDoesNotChange

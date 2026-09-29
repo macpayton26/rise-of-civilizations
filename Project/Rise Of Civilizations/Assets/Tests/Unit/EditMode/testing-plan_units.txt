@@ -17,10 +17,6 @@ Rejected placement
     PlaceUnit_UnwalkableNode_DoesNotPlaceUnit
     PlaceUnit_OccupiedNode_DoesNotPlaceUnit
 
-Failed-placement invariants
-    FailedPlacement_DoesNotChangeNodeOccupancy
-    FailedPlacement_DoesNotReplaceExistingUnit
-
 ####################################################################################################
 
 UnitMovementTests

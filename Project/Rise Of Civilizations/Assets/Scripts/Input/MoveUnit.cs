@@ -63,17 +63,13 @@ public class MoveUnit : MonoBehaviour
             Vector3Int destinationCell = currentCell + directionInt;
             GridNode destinationNode = gridGenerator.GetNodeFromPosition(destinationCell);
             
-            bool canMove = 
-                destinationNode != null && 
-                destinationNode.isWalkable &&
-                !destinationNode.hasUnit;
+            bool canMove = CanMove(destinationNode);
 
             debugMove = debugMove + 
                 $"Direction: {direction} \n" + 
                 $"Destination: {destinationCell} \n" +
                 $"Valid destination: {destinationNode != null} \n" + 
                 $"Can move: {canMove} \n\n";
-
 
             if (canMove)
             {
@@ -98,5 +94,12 @@ public class MoveUnit : MonoBehaviour
 
             Debug.Log(debugMove);
         }
+    }
+
+    internal bool CanMove(GridNode destinationNode)
+    {
+        return destinationNode != null 
+            && destinationNode.isWalkable 
+            && !destinationNode.hasUnit;
     }
 }

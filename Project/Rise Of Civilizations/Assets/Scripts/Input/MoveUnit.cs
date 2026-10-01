@@ -29,6 +29,11 @@ public class MoveUnit : MonoBehaviour
         this.gridGenerator = gridGenerator;
     }
 
+    internal void setUnit(Unit unit)
+    {
+        this.unit = unit;
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -71,17 +76,10 @@ public class MoveUnit : MonoBehaviour
                 $"Valid destination: {destinationNode != null} \n" + 
                 $"Can move: {canMove} \n\n";
 
-            if (canMove)
+            bool tryMove = TryMove(currentNode, destinationNode);
+
+            if (tryMove)
             {
-                currentNode.setHasUnit(false);
-                currentNode.setOccupyingUnit(null);
-
-                destinationNode.setHasUnit(true);
-                destinationNode.setOccupyingUnit(gameObject);
-                unit.setCurrentNode(destinationNode);
-
-                transform.position = destinationNode.WorldPosition;
-
                 debugMove = debugMove + 
                     "POST-MOVEMENT \n" +
                     $"Old node is occupied: {(currentNode.getHasUnit()) && (currentNode.getOccupyingUnit() != null)} \n" +
@@ -101,5 +99,26 @@ public class MoveUnit : MonoBehaviour
         return destinationNode != null 
             && destinationNode.isWalkable 
             && !destinationNode.hasUnit;
+    }
+
+    internal bool TryMove(GridNode currentNode, GridNode destinationNode)
+    {
+        if (CanMove(destinationNode))
+        {
+            currentNode.setHasUnit(false);
+            currentNode.setOccupyingUnit(null);
+
+            destinationNode.setHasUnit(true);
+            destinationNode.setOccupyingUnit(gameObject);
+            unit.setCurrentNode(destinationNode);
+
+            transform.position = destinationNode.WorldPosition;
+
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 }

@@ -1,9 +1,10 @@
 using System.Collections;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-public class UnitMovementTests
+public class CanMoveTests
 {
 
     private MoveUnit moveUnit;
@@ -16,6 +17,7 @@ public class UnitMovementTests
 
     private GridNode destinationNode;
 
+    // Testing valid moves
     [SetUp]
     public void SetUp()
     {
@@ -34,7 +36,6 @@ public class UnitMovementTests
         );
     }
 
-    // testing if I can move to a destination node
     [Test]
     public void CanMove_ValidNode()
     {
@@ -67,8 +68,10 @@ public class UnitMovementTests
         Object.DestroyImmediate(unitObject);
         Object.DestroyImmediate(generatorObject);
     }
+}
 
-    // Successful single-square movement
+public class SingleSquareMovementTests
+{
     [Test]
     public void STUB_MoveOneSquareUp()
     {
@@ -98,92 +101,208 @@ public class UnitMovementTests
     {
         // go through all four permutations: (-1, -1), (-1, 1), (1, 1), (1, -1)
         Assert.IsTrue(true);
-    }
+    }    
+}
 
-    // after valid movement    
-    [Test]
-    public void STUB_DestinationNodeBecomesCurrent()
-    {
-        Assert.IsTrue(true);
-    }
+public class ValidMovementStateTests
+{
+    GridNode oldNode;
+    GridNode destinationNode;
 
-    [Test]
-    public void STUB_OldNodeIsNoLongerOccupied()
-    {
-        Assert.IsTrue(true);
-    }
+    private GameObject unitObject;
+    private Unit unit;
 
-    [Test]
-    public void STUB_OldNodeOccupyingUnitIsNull()
-    {
-        Assert.IsTrue(true);
-    }
+    private MoveUnit moveUnit;
 
-    [Test]
-    public void STUB_NewCurrentNodeIsOccupied()
+    [SetUp]
+    public void SetUp()
     {
-        Assert.IsTrue(true);
-    }
+        unitObject = new GameObject("Test Unit");
+        unit = unitObject.AddComponent<Unit>();
+        moveUnit = unitObject.AddComponent<MoveUnit>();
 
-    [Test]
-    public void STUB_MovedUnitOccupiesNewCurrentNode()
-    {
-        Assert.IsTrue(true);
-    }
+        moveUnit.setUnit(unit);
 
-    [Test]
-    public void STUB_TransformMovesToDestinationWorldPosition()
-    {
-        Assert.IsTrue(true);
-    }
+        oldNode = new GridNode(
+            5, 
+            4, 
+            new Vector3(5.5f, 4.5f, 0), 
+            TerrainType.Grass
+        );
 
-    // invalid moves
-    [Test]
-    public void STUB_CannotMoveOutsideGrid()
-    {
-        Assert.IsTrue(true);
+        destinationNode = new GridNode(
+            5,
+            5,
+            new Vector3(5.5f, 5.5f, 0),
+            TerrainType.Grass
+        );
+
+        unit.setCurrentNode(oldNode);
+        oldNode.setHasUnit(true);
+        oldNode.setOccupyingUnit(unitObject);
+        unitObject.transform.position = oldNode.WorldPosition;
     }
 
     [Test]
-    public void STUB_CannotMoveIntoUnwalkableNode()
+    public void OldNodeIsNoLongerOccupied()
     {
-        Assert.IsTrue(true);
+        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        Assert.IsTrue(tryMove);
+        Assert.IsFalse(oldNode.getHasUnit());
     }
 
     [Test]
-    public void STUB_CannotMoveIntoOccupiedNode()
+    public void OldNodeOccupyingUnitIsNull()
     {
-        Assert.IsTrue(true);
-    }
-
-    // after invalid move
-    [Test]
-    public void STUB_CurrentNodeDoesNotChange()
-    {
-        Assert.IsTrue(true);
+        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        Assert.IsTrue(tryMove);
+        Assert.IsNull(oldNode.getOccupyingUnit());
     }
 
     [Test]
-    public void STUB_CurrentNodeRemainsOccupied()
+    public void NewCurrentNodeIsOccupied()
     {
-        Assert.IsTrue(true);
+        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        Assert.IsTrue(tryMove);
+        Assert.IsTrue(destinationNode.getHasUnit());
     }
 
     [Test]
-    public void STUB_CurrentNodeStillContainsMovingUnit()
+    public void MovedUnitOccupiesNewCurrentNode()
     {
-        Assert.IsTrue(true);
+        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        Assert.IsTrue(tryMove);
+        Assert.AreSame(unitObject, destinationNode.getOccupyingUnit());
     }
 
     [Test]
-    public void STUB_TransformDoesNotMove()
+    public void DestinationNodeBecomesCurrent()
     {
-        Assert.IsTrue(true);
+        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        Assert.IsTrue(tryMove);
+        Assert.AreSame(unit.getCurrentNode(), destinationNode);
     }
 
     [Test]
-    public void STUB_StateOfDestinationNodeDoesNotChange()
+    public void TransformMovesToDestinationWorldPosition()
     {
-        Assert.IsTrue(true);
+        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        Assert.IsTrue(tryMove);
+        Assert.AreEqual(moveUnit.transform.position, destinationNode.WorldPosition);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        Object.DestroyImmediate(unitObject);
+    }
+}
+
+public class InvalidMovementStateTests
+{
+    GridNode oldNode;
+    GridNode destinationNode;
+
+    private GameObject unitObject;
+    private Unit unit;
+
+    private MoveUnit moveUnit;
+
+    private GameObject occupyingUnitObject;
+
+    [SetUp]
+    public void SetUp()
+    {
+        unitObject = new GameObject("Test Unit");
+        unit = unitObject.AddComponent<Unit>();
+        moveUnit = unitObject.AddComponent<MoveUnit>();
+
+        moveUnit.setUnit(unit);
+
+        oldNode = new GridNode(
+            5, 
+            4, 
+            new Vector3(5.5f, 4.5f, 0), 
+            TerrainType.Grass
+        );
+
+        destinationNode = new GridNode(
+            5,
+            5,
+            new Vector3(5.5f, 5.5f, 0),
+            TerrainType.Grass
+        );
+
+        unit.setCurrentNode(oldNode);
+        oldNode.setHasUnit(true);
+        oldNode.setOccupyingUnit(unitObject);
+        unitObject.transform.position = oldNode.WorldPosition;
+    }
+
+    [Test]
+    public void InvalidMovementState_DestinationNull()
+    {
+        bool tryMove = moveUnit.TryMove(oldNode, null);
+
+        Assert.IsFalse(tryMove);
+
+        Assert.IsTrue(oldNode.getHasUnit());
+        Assert.AreSame(unitObject, oldNode.getOccupyingUnit());
+        Assert.AreSame(unit.getCurrentNode(), oldNode);
+
+        Assert.IsFalse(destinationNode.getHasUnit());
+        Assert.IsNull(destinationNode.getOccupyingUnit());
+
+        Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
+    }
+
+    [Test]
+    public void InvalidMovementState_DestinationUnwalkable()
+    {
+        destinationNode.setWalkable(false);
+        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+
+        Assert.IsFalse(tryMove);
+
+        Assert.IsTrue(oldNode.getHasUnit());
+        Assert.AreSame(unitObject, oldNode.getOccupyingUnit());
+        Assert.AreSame(unit.getCurrentNode(), oldNode);
+
+        Assert.IsFalse(destinationNode.getHasUnit());
+        Assert.IsNull(destinationNode.getOccupyingUnit());
+
+        Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);    
+    }
+
+    [Test]
+    public void InvalidMovementState_DestinationOccupied()
+    {
+        occupyingUnitObject = new GameObject("Occupying Unit Object");
+        destinationNode.setOccupyingUnit(occupyingUnitObject);
+        destinationNode.setHasUnit(true);
+
+        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+
+        Assert.IsFalse(tryMove);
+
+        Assert.IsTrue(oldNode.getHasUnit());
+        Assert.AreSame(unitObject, oldNode.getOccupyingUnit());
+        Assert.AreSame(unit.getCurrentNode(), oldNode);
+
+        Assert.IsFalse(destinationNode.getHasUnit());
+        Assert.AreSame(occupyingUnitObject, destinationNode.getOccupyingUnit());
+
+        Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        if (occupyingUnitObject != null)
+        {
+            Object.DestroyImmediate(occupyingUnitObject);
+        }
+
+        Object.DestroyImmediate(unitObject);
     }
 }

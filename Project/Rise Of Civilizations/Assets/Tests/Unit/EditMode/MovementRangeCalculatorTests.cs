@@ -6,6 +6,10 @@ using UnityEngine.TestTools;
 
 public class MovementRangeCalculatorTests
 {
+    GridNode currentNode;
+    MovementRangeCalculator movementCalculator;
+
+
     [SetUp]
     public void SetUp()
     {
@@ -15,7 +19,9 @@ public class MovementRangeCalculatorTests
     [Test]
     public void STUB_GetReachableNodes_ZeroMovementPoints()
     {
-        Assert.IsTrue(true);
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 0);
+
+        Assert.IsEmpty(reachableNodes);
     }
 
     [Test]

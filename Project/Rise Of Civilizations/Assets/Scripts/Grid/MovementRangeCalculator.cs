@@ -13,7 +13,7 @@ public class MovementRangeCalculator
         this.gridProvider = new GridGeneratorProvider(gridGenerator);
     }
 
-    public HashSet<GridNode> GetReachableNodes(GridNode startNode, int availableMovementPoints)
+    public HashSet<GridNode> GetReachableNodes(GridNode currentNode, int availableMovementPoints)
     {
         HashSet<GridNode> reachableNodes = new HashSet<GridNode>();
 

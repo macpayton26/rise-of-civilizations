@@ -14,6 +14,8 @@ public class MovementRangeCalculatorTests
     TestGridProvider gridProvider;
     List<Vector3Int> excludedNodes;
 
+    GameObject occupyingUnitObject;
+
     [SetUp]
     public void SetUp()
     {
@@ -99,7 +101,9 @@ public class MovementRangeCalculatorTests
     public void GetReachableNodes_OneMovementPoint_OneNeighborOccupied()
     {
         Vector3Int occupiedPosition = new Vector3Int(0, 1, 0);
-        grid[occupiedPosition].setHasUnit(true);
+        occupyingUnitObject = new GameObject("Occupying Unit");
+
+        grid[occupiedPosition].setOccupyingUnit(occupyingUnitObject);
         excludedNodes.Add(occupiedPosition);
 
         HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 1);
@@ -130,7 +134,10 @@ public class MovementRangeCalculatorTests
     [TearDown]
     public void TearDown()
     {
-        
+        if (occupyingUnitObject != null)
+        {
+            Object.DestroyImmediate(occupyingUnitObject);
+        }
     }
 
     private HashSet<GridNode> GetExpectedReachableNodes_Excluding(List<Vector3Int> excludedNodes)

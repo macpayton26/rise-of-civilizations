@@ -8,9 +8,14 @@ public class MovementRangeCalculator
     private MoveUnit moveUnit;
     private IGridProvider gridProvider;
 
-    internal void setGridGenerator(GridGenerator gridGenerator)
+    internal void setGridProvider(GridGenerator gridGenerator)
     {
         this.gridProvider = new GridGeneratorProvider(gridGenerator);
+    }
+
+    internal void setGridProvider(IGridProvider gridProvider)
+    {
+        this.gridProvider = gridProvider;
     }
 
     public HashSet<GridNode> GetReachableNodes(GridNode currentNode, int availableMovementPoints)

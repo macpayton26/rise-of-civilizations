@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
+using NUnit.Framework.Internal;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -8,18 +10,46 @@ public class MovementRangeCalculatorTests
 {
     GridNode currentNode;
     MovementRangeCalculator movementCalculator;
-
+    Dictionary<Vector3Int, GridNode> grid;
+    TestGridProvider gridProvider;
+    List<Vector3Int> excludedNodes;
 
     [SetUp]
     public void SetUp()
     {
-        currentNode = new GridNode(1, 1, Vector3.zero, TerrainType.Grass);
+        grid = new Dictionary<Vector3Int, GridNode>();
+
+        for (int x = 0; x < 3; x++)
+        {
+            for (int y = 0; y < 3; y++)
+            {
+                Vector3Int coordinates = new Vector3Int(x, y, 0);
+
+                grid.Add(
+                    coordinates, 
+                    new GridNode(
+                        x, 
+                        y, 
+                        new Vector3(x, y, 0), 
+                        TerrainType.Grass
+                    )
+                );
+            }
+        }
+
+        excludedNodes = new List<Vector3Int>();
+        excludedNodes.Add(new Vector3Int(1, 1, 0));
+
+        currentNode = grid[new Vector3Int(1, 1, 0)];
 
         movementCalculator = new MovementRangeCalculator();
+
+        gridProvider = new TestGridProvider(grid);
+        movementCalculator.setGridProvider(gridProvider);
     }
 
     [Test]
-    public void STUB_GetReachableNodes_ZeroMovementPoints()
+    public void GetReachableNodes_ZeroMovementPoints()
     {
         HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 0);
 
@@ -27,27 +57,56 @@ public class MovementRangeCalculatorTests
     }
 
     [Test]
-    public void STUB_GetReachableNodes_OneMovementPoint_SimpleGrassland()
+    public void GetReachableNodes_OneMovementPoint_SimpleGrassland()
     {
-        Assert.IsTrue(true);
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 1);
+
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
+
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
     }
 
     [Test]
-    public void STUB_GetReachableNodes_OneMovementPoint_OneNeighborNull()
+    public void GetReachableNodes_OneMovementPoint_OneNeighborNull()
     {
-        Assert.IsTrue(true);
+        Vector3Int nullPosition = new Vector3Int(0, 0, 0);
+
+        grid[nullPosition] = null;
+        excludedNodes.Add(nullPosition);
+
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 1);
+
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
+
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
     }
 
     [Test]
-    public void STUB_GetReachableNodes_OneMovementPoint_OneNeighborUnwalkable()
+    public void GetReachableNodes_OneMovementPoint_OneNeighborUnwalkable()
     {
-        Assert.IsTrue(true);
+        Vector3Int unwalkablePosition = new Vector3Int(1, 0, 0);
+        grid[unwalkablePosition].setWalkable(false);
+        excludedNodes.Add(unwalkablePosition);
+
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 1);
+
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
+
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
     }
 
     [Test]
-    public void STUB_GetReachableNodes_OneMovementPoint_OneNeighborOccupied()
+    public void GetReachableNodes_OneMovementPoint_OneNeighborOccupied()
     {
-        Assert.IsTrue(true);
+        Vector3Int occupiedPosition = new Vector3Int(0, 1, 0);
+        grid[occupiedPosition].setHasUnit(true);
+        excludedNodes.Add(occupiedPosition);
+
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 1);
+
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
+
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
     }
 
     [Test]
@@ -72,6 +131,28 @@ public class MovementRangeCalculatorTests
     public void TearDown()
     {
         
+    }
+
+    private HashSet<GridNode> GetExpectedReachableNodes_Excluding(List<Vector3Int> excludedNodes)
+    {
+        HashSet<GridNode> expectedReachableNodes = new HashSet<GridNode>();
+
+        for (int x = 0; x < 3; x++)
+        {
+            for (int y = 0; y < 3; y++)
+            {
+                Vector3Int position = new Vector3Int(x, y, 0);
+
+                if (excludedNodes.Contains(position))
+                {
+                    continue;
+                }
+
+                expectedReachableNodes.Add(grid[position]);
+            }
+        }
+
+        return expectedReachableNodes;
     }
 
     private class TestGridProvider : IGridProvider

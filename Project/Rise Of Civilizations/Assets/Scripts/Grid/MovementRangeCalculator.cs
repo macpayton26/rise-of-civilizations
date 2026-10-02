@@ -6,11 +6,11 @@ public class MovementRangeCalculator
     private GameObject unitObject;
     private Unit unit;
     private MoveUnit moveUnit;
-    private GridGenerator gridGenerator;
+    private IGridProvider gridProvider;
 
     internal void setGridGenerator(GridGenerator gridGenerator)
     {
-        this.gridGenerator = gridGenerator;
+        this.gridProvider = new GridGeneratorProvider(gridGenerator);
     }
 
     public HashSet<GridNode> GetReachableNodes(GridNode startNode, int availableMovementPoints)
@@ -43,7 +43,7 @@ public class MovementRangeCalculator
                 int neighborX = node.X + x;
                 int neighborY = node.Y + y;
 
-                GridNode neighborNode = gridGenerator.GetNodeFromPosition(new Vector3Int(neighborX, neighborY, 0));
+                GridNode neighborNode = gridProvider.GetNodeFromPosition(new Vector3Int(neighborX, neighborY, 0));
 
                 if (neighborNode == null)
                 {

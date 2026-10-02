@@ -35,7 +35,7 @@ public class GridPlacement : MonoBehaviour
             return false;
         }
 
-        if (placementNode.hasUnit)
+        if (placementNode.isOccupied)
         {
             Debug.LogError($"Cannot place unit at ({placementNode.X}, {placementNode.Y}): GridNode is occupied by another unit.");
             return false;

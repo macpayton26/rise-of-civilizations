@@ -41,7 +41,6 @@ public class Unit : MonoBehaviour
     {
         this.setCurrentNode(initialNode);
         
-        initialNode.setHasUnit(true);
         initialNode.setOccupyingUnit(this.gameObject);
 
         MoveUnit moveUnit = this.GetComponent<MoveUnit>();

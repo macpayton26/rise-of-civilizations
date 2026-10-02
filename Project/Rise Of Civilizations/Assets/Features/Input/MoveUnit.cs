@@ -50,7 +50,7 @@ public class MoveUnit : MonoBehaviour
 
             string debugMove = "PRE-MOVEMENT \n" + 
                 $"Current: {currentCell} \n" + 
-                $"Is occupied: {(currentNode.getHasUnit()) && (currentNode.getOccupyingUnit() != null)} \n";
+                $"Is occupied: {(currentNode.isOccupied) && (currentNode.getOccupyingUnit() != null)} \n";
 
             Vector3Int directionInt = GetDirection(moveInput);
 
@@ -77,8 +77,8 @@ public class MoveUnit : MonoBehaviour
             {
                 debugMove = debugMove + 
                     "POST-MOVEMENT \n" +
-                    $"Old node is occupied: {(currentNode.getHasUnit()) && (currentNode.getOccupyingUnit() != null)} \n" +
-                    $"New node is occupied: {(destinationNode.getHasUnit()) && (destinationNode.getOccupyingUnit() != null) && (unit.getCurrentNode() == destinationNode)}";
+                    $"Old node is occupied: {(currentNode.isOccupied) && (currentNode.getOccupyingUnit() != null)} \n" +
+                    $"New node is occupied: {(destinationNode.isOccupied) && (destinationNode.getOccupyingUnit() != null) && (unit.getCurrentNode() == destinationNode)}";
             }
             else
             {
@@ -102,7 +102,7 @@ public class MoveUnit : MonoBehaviour
     {
         return destinationNode != null 
             && destinationNode.isWalkable 
-            && !destinationNode.hasUnit;
+            && !destinationNode.isOccupied;
     }
 
     internal bool TryMove(GridNode destinationNode)
@@ -111,10 +111,8 @@ public class MoveUnit : MonoBehaviour
 
         if (CanMove(destinationNode))
         {
-            currentNode.setHasUnit(false);
             currentNode.setOccupyingUnit(null);
 
-            destinationNode.setHasUnit(true);
             destinationNode.setOccupyingUnit(gameObject);
             unit.setCurrentNode(destinationNode);
 

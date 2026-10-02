@@ -99,7 +99,6 @@ public class MovementRangeCalculatorTests
     public void GetReachableNodes_OneMovementPoint_OneNeighborOccupied()
     {
         Vector3Int occupiedPosition = new Vector3Int(0, 1, 0);
-        grid[occupiedPosition].setHasUnit(true);
         excludedNodes.Add(occupiedPosition);
 
         HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 1);

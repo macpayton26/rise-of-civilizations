@@ -9,8 +9,8 @@ public class CanMoveTests
 
     private MoveUnit moveUnit;
 
-    private GameObject generatorObject;
-    private GridGenerator gridGenerator;
+    //private GameObject generatorObject;
+    //private GridGenerator gridGenerator;
 
     private GameObject unitObject;
     private Unit unit;
@@ -21,11 +21,11 @@ public class CanMoveTests
     [SetUp]
     public void SetUp()
     {
-        generatorObject = new GameObject("Test GridGenerator");
-        gridGenerator = generatorObject.AddComponent<GridGenerator>();
+        //generatorObject = new GameObject("Test GridGenerator");
+        //gridGenerator = generatorObject.AddComponent<GridGenerator>();
 
         unitObject = new GameObject("Test Unit");
-        unit = unitObject.AddComponent<Unit>();
+        //unit = unitObject.AddComponent<Unit>();
         moveUnit = unitObject.AddComponent<MoveUnit>();
 
         destinationNode = new GridNode(
@@ -66,42 +66,8 @@ public class CanMoveTests
     public void TearDown()
     {
         Object.DestroyImmediate(unitObject);
-        Object.DestroyImmediate(generatorObject);
+        //Object.DestroyImmediate(generatorObject);
     }
-}
-
-public class SingleSquareMovementTests
-{
-    [Test]
-    public void STUB_MoveOneSquareUp()
-    {
-        Assert.IsTrue(true);
-    }
-
-    [Test]
-    public void STUB_MoveOneSquareDown()
-    {
-        Assert.IsTrue(true);
-    }
-
-    [Test]
-    public void STUB_MoveOneSquareLeft()
-    {
-        Assert.IsTrue(true);
-    }
-
-    [Test]
-    public void STUB_MoveOneSquareRight()
-    {
-        Assert.IsTrue(true);
-    }
-
-    [Test]
-    public void STUB_MoveOneSquareDiagonal()
-    {
-        // go through all four permutations: (-1, -1), (-1, 1), (1, 1), (1, -1)
-        Assert.IsTrue(true);
-    }    
 }
 
 public class ValidMovementStateTests
@@ -146,7 +112,7 @@ public class ValidMovementStateTests
     [Test]
     public void OldNodeIsNoLongerOccupied()
     {
-        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode);
         Assert.IsTrue(tryMove);
         Assert.IsFalse(oldNode.getHasUnit());
     }
@@ -154,7 +120,7 @@ public class ValidMovementStateTests
     [Test]
     public void OldNodeOccupyingUnitIsNull()
     {
-        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode);
         Assert.IsTrue(tryMove);
         Assert.IsNull(oldNode.getOccupyingUnit());
     }
@@ -162,7 +128,7 @@ public class ValidMovementStateTests
     [Test]
     public void NewCurrentNodeIsOccupied()
     {
-        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode);
         Assert.IsTrue(tryMove);
         Assert.IsTrue(destinationNode.getHasUnit());
     }
@@ -170,7 +136,7 @@ public class ValidMovementStateTests
     [Test]
     public void MovedUnitOccupiesNewCurrentNode()
     {
-        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode);
         Assert.IsTrue(tryMove);
         Assert.AreSame(unitObject, destinationNode.getOccupyingUnit());
     }
@@ -178,7 +144,7 @@ public class ValidMovementStateTests
     [Test]
     public void DestinationNodeBecomesCurrent()
     {
-        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode);
         Assert.IsTrue(tryMove);
         Assert.AreSame(unit.getCurrentNode(), destinationNode);
     }
@@ -186,7 +152,7 @@ public class ValidMovementStateTests
     [Test]
     public void TransformMovesToDestinationWorldPosition()
     {
-        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode);
         Assert.IsTrue(tryMove);
         Assert.AreEqual(moveUnit.transform.position, destinationNode.WorldPosition);
     }
@@ -242,16 +208,13 @@ public class InvalidMovementStateTests
     [Test]
     public void InvalidMovementState_DestinationNull()
     {
-        bool tryMove = moveUnit.TryMove(oldNode, null);
+        bool tryMove = moveUnit.TryMove(null);
 
         Assert.IsFalse(tryMove);
 
         Assert.IsTrue(oldNode.getHasUnit());
         Assert.AreSame(unitObject, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
-
-        Assert.IsFalse(destinationNode.getHasUnit());
-        Assert.IsNull(destinationNode.getOccupyingUnit());
 
         Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
     }
@@ -260,7 +223,7 @@ public class InvalidMovementStateTests
     public void InvalidMovementState_DestinationUnwalkable()
     {
         destinationNode.setWalkable(false);
-        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode);
 
         Assert.IsFalse(tryMove);
 
@@ -281,7 +244,7 @@ public class InvalidMovementStateTests
         destinationNode.setOccupyingUnit(occupyingUnitObject);
         destinationNode.setHasUnit(true);
 
-        bool tryMove = moveUnit.TryMove(oldNode, destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode);
 
         Assert.IsFalse(tryMove);
 
@@ -289,7 +252,7 @@ public class InvalidMovementStateTests
         Assert.AreSame(unitObject, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
-        Assert.IsFalse(destinationNode.getHasUnit());
+        Assert.IsTrue(destinationNode.getHasUnit());
         Assert.AreSame(occupyingUnitObject, destinationNode.getOccupyingUnit());
 
         Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
@@ -303,6 +266,92 @@ public class InvalidMovementStateTests
             Object.DestroyImmediate(occupyingUnitObject);
         }
 
+        Object.DestroyImmediate(unitObject);
+    }
+}
+
+public class SingleSquareMovementTests
+{
+    private Vector2 moveInput;
+    
+    private static readonly Vector3Int UP = new Vector3Int(0, 1, 0);
+    private static readonly Vector3Int UP_RIGHT = new Vector3Int(1, 1, 0);
+    private static readonly Vector3Int RIGHT = new Vector3Int(1, 0, 0);
+    private static readonly Vector3Int DOWN_RIGHT = new Vector3Int(1, -1, 0);
+    private static readonly Vector3Int DOWN = new Vector3Int(0, -1, 0);
+    private static readonly Vector3Int DOWN_LEFT = new Vector3Int(-1, -1, 0);
+    private static readonly Vector3Int LEFT = new Vector3Int(-1, 0, 0);
+    private static readonly Vector3Int UP_LEFT = new Vector3Int(-1, 1, 0);
+
+    private GameObject unitObject;
+    private MoveUnit moveUnit;
+
+    [SetUp]
+    public void SetUp()
+    {
+        unitObject = new GameObject("Unit");
+        moveUnit = unitObject.AddComponent<MoveUnit>();
+    }
+
+    [Test]
+    public void MoveOneSquare_Up()
+    {
+        moveInput = new Vector2(0.0f, 1.0f);
+        Assert.AreEqual(moveUnit.GetDirection(moveInput), UP);
+    }
+
+    [Test]
+    public void MoveOneSquare_UpRight()
+    {
+        moveInput = new Vector2(1.0f, 1.0f);
+        Assert.AreEqual(moveUnit.GetDirection(moveInput), UP_RIGHT);
+    }
+
+    [Test]
+    public void MoveOneSquare_Right()
+    {
+        moveInput = new Vector2(1.0f, 0.0f);
+        Assert.AreEqual(moveUnit.GetDirection(moveInput), RIGHT);
+    }
+
+    [Test]
+    public void MoveOneSquare_DownRight()
+    {
+        moveInput = new Vector2(1.0f, -1.0f);
+        Assert.AreEqual(moveUnit.GetDirection(moveInput), DOWN_RIGHT);
+    }
+
+    [Test]
+    public void MoveOneSquare_Down()
+    {
+        moveInput = new Vector2(0.0f, -1.0f);
+        Assert.AreEqual(moveUnit.GetDirection(moveInput), DOWN);
+    }
+
+    [Test]
+    public void MoveOneSquare_DownLeft()
+    {
+        moveInput = new Vector2(-1.0f, -1.0f);
+        Assert.AreEqual(moveUnit.GetDirection(moveInput), DOWN_LEFT);
+    }
+
+    [Test]
+    public void MoveOneSquare_Left()
+    {
+        moveInput = new Vector2(-1.0f, 0.0f);
+        Assert.AreEqual(moveUnit.GetDirection(moveInput), LEFT);
+    }
+
+    [Test]
+    public void MoveOneSquare_UpLeft()
+    {
+        moveInput = new Vector2(-1.0f, 1.0f);
+        Assert.AreEqual(moveUnit.GetDirection(moveInput), UP_LEFT);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
         Object.DestroyImmediate(unitObject);
     }
 }

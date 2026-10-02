@@ -3,6 +3,7 @@ using UnityEngine;
 public class BuildingManager : MonoBehaviour
 {
     [SerializeField] private GridGenerator gridGenerator;
+    [SerializeField] public GameObject buildingPrefab;
 
     // Spawns a building prefab at specific grid coordinates
     public BuildingBase SpawnBuilding(GameObject buildingPrefab, Vector3Int cellPos)

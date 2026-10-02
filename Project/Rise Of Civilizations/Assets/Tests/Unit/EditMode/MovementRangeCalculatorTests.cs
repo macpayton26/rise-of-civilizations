@@ -13,7 +13,9 @@ public class MovementRangeCalculatorTests
     [SetUp]
     public void SetUp()
     {
-        
+        currentNode = new GridNode(1, 1, Vector3.zero, TerrainType.Grass);
+
+        movementCalculator = new MovementRangeCalculator();
     }
 
     [Test]

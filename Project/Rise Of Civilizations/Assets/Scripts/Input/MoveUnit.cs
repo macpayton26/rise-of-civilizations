@@ -52,11 +52,7 @@ public class MoveUnit : MonoBehaviour
                 $"Current: {currentCell} \n" + 
                 $"Is occupied: {(currentNode.getHasUnit()) && (currentNode.getOccupyingUnit() != null)} \n";
 
-            Vector3Int directionInt = new Vector3Int(
-                Mathf.RoundToInt(moveInput.x),
-                Mathf.RoundToInt(moveInput.y),
-                0
-            );
+            Vector3Int directionInt = GetDirection(moveInput);
 
             string direction = ""; 
             if (directionInt.x == 1) { direction = "Right"; }
@@ -68,15 +64,14 @@ public class MoveUnit : MonoBehaviour
             Vector3Int destinationCell = currentCell + directionInt;
             GridNode destinationNode = gridGenerator.GetNodeFromPosition(destinationCell);
             
-            bool canMove = CanMove(destinationNode);
-
             debugMove = debugMove + 
                 $"Direction: {direction} \n" + 
                 $"Destination: {destinationCell} \n" +
-                $"Valid destination: {destinationNode != null} \n" + 
-                $"Can move: {canMove} \n\n";
+                $"Valid destination: {destinationNode != null} \n";
 
-            bool tryMove = TryMove(currentNode, destinationNode);
+            bool tryMove = TryMove(destinationNode);
+
+            debugMove = debugMove + $"Can move: {tryMove} \n\n";
 
             if (tryMove)
             {
@@ -94,6 +89,15 @@ public class MoveUnit : MonoBehaviour
         }
     }
 
+    internal Vector3Int GetDirection(Vector2 moveInput)
+    {
+        return new Vector3Int(
+            Mathf.RoundToInt(moveInput.x),
+            Mathf.RoundToInt(moveInput.y),
+            0
+        );
+    }
+
     internal bool CanMove(GridNode destinationNode)
     {
         return destinationNode != null 
@@ -101,8 +105,10 @@ public class MoveUnit : MonoBehaviour
             && !destinationNode.hasUnit;
     }
 
-    internal bool TryMove(GridNode currentNode, GridNode destinationNode)
+    internal bool TryMove(GridNode destinationNode)
     {
+        GridNode currentNode = unit.getCurrentNode();
+
         if (CanMove(destinationNode))
         {
             currentNode.setHasUnit(false);

@@ -9,6 +9,8 @@ public class CanMoveTests
     private GameObject unitObject;
     private Unit unit;
 
+    private GameObject occupyingUnitObject;
+
     private GridNode destinationNode;
 
     [SetUp]
@@ -47,13 +49,19 @@ public class CanMoveTests
     [Test]
     public void CanMove_OccupiedNode()
     {
-        destinationNode.setHasUnit(true);
+        occupyingUnitObject = new GameObject("Occupying Unit");
+        destinationNode.setOccupyingUnit(occupyingUnitObject);
         Assert.IsFalse(moveUnit.CanMove(destinationNode));
     }
 
     [TearDown]
     public void TearDown()
     {
+        if (occupyingUnitObject != null)
+        {
+            Object.DestroyImmediate(occupyingUnitObject);
+        }
+
         Object.DestroyImmediate(unitObject);
     }
 }
@@ -92,7 +100,6 @@ public class ValidMovementStateTests
         );
 
         unit.setCurrentNode(oldNode);
-        oldNode.setHasUnit(true);
         oldNode.setOccupyingUnit(unitObject);
         unitObject.transform.position = oldNode.WorldPosition;
     }
@@ -102,7 +109,7 @@ public class ValidMovementStateTests
     {
         bool tryMove = moveUnit.TryMove(destinationNode);
         Assert.IsTrue(tryMove);
-        Assert.IsFalse(oldNode.getHasUnit());
+        Assert.IsFalse(oldNode.isOccupied);
     }
 
     [Test]
@@ -118,7 +125,7 @@ public class ValidMovementStateTests
     {
         bool tryMove = moveUnit.TryMove(destinationNode);
         Assert.IsTrue(tryMove);
-        Assert.IsTrue(destinationNode.getHasUnit());
+        Assert.IsTrue(destinationNode.isOccupied);
     }
 
     [Test]
@@ -188,7 +195,6 @@ public class InvalidMovementStateTests
         );
 
         unit.setCurrentNode(oldNode);
-        oldNode.setHasUnit(true);
         oldNode.setOccupyingUnit(unitObject);
         unitObject.transform.position = oldNode.WorldPosition;
     }
@@ -200,7 +206,7 @@ public class InvalidMovementStateTests
 
         Assert.IsFalse(tryMove);
 
-        Assert.IsTrue(oldNode.getHasUnit());
+        Assert.IsTrue(oldNode.isOccupied);
         Assert.AreSame(unitObject, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
@@ -215,11 +221,11 @@ public class InvalidMovementStateTests
 
         Assert.IsFalse(tryMove);
 
-        Assert.IsTrue(oldNode.getHasUnit());
+        Assert.IsTrue(oldNode.isOccupied);
         Assert.AreSame(unitObject, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
-        Assert.IsFalse(destinationNode.getHasUnit());
+        Assert.IsFalse(destinationNode.isOccupied);
         Assert.IsNull(destinationNode.getOccupyingUnit());
 
         Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);    
@@ -230,17 +236,16 @@ public class InvalidMovementStateTests
     {
         occupyingUnitObject = new GameObject("Occupying Unit Object");
         destinationNode.setOccupyingUnit(occupyingUnitObject);
-        destinationNode.setHasUnit(true);
 
         bool tryMove = moveUnit.TryMove(destinationNode);
 
         Assert.IsFalse(tryMove);
 
-        Assert.IsTrue(oldNode.getHasUnit());
+        Assert.IsTrue(oldNode.isOccupied);
         Assert.AreSame(unitObject, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
-        Assert.IsTrue(destinationNode.getHasUnit());
+        Assert.IsTrue(destinationNode.isOccupied);
         Assert.AreSame(occupyingUnitObject, destinationNode.getOccupyingUnit());
 
         Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);

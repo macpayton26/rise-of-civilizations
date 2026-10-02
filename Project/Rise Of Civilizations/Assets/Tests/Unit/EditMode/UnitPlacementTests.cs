@@ -49,7 +49,7 @@ public class UnitPlacementTests
         Unit placedUnit = placedUnitObject.GetComponent<Unit>();
 
         Assert.IsTrue(placeUnitResult);
-        Assert.IsTrue(node.getHasUnit());
+        Assert.IsTrue(node.isOccupied);
         Assert.AreSame(placedUnitObject, node.getOccupyingUnit());
         Assert.AreSame(node, placedUnit.getCurrentNode());
         Assert.AreEqual(node.WorldPosition, placedUnitObject.transform.position);
@@ -81,7 +81,7 @@ public class UnitPlacementTests
         bool placeUnitResult = gridPlacement.PlaceUnit(unit, node);
 
         Assert.IsFalse(placeUnitResult);
-        Assert.IsFalse(node.getHasUnit());
+        Assert.IsFalse(node.isOccupied);
         Assert.IsNull(node.getOccupyingUnit());
     }
 
@@ -90,7 +90,6 @@ public class UnitPlacementTests
     {
         existingUnitObject = new GameObject("ExistingUnit");
 
-        node.setHasUnit(true);
         node.setOccupyingUnit(existingUnitObject);
 
         LogAssert.Expect(
@@ -101,7 +100,7 @@ public class UnitPlacementTests
         bool placeUnitResult = gridPlacement.PlaceUnit(unit, node);
 
         Assert.IsFalse(placeUnitResult);
-        Assert.IsTrue(node.getHasUnit());
+        Assert.IsTrue(node.isOccupied);
         Assert.AreSame(existingUnitObject, node.getOccupyingUnit());
     }
 

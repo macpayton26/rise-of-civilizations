@@ -6,7 +6,7 @@ using NUnit.Framework.Internal;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-public class MovementRangeCalculatorTests
+public class MovementRangeCalculatorTests_OneMovementPoint
 {
     GridNode currentNode;
     MovementRangeCalculator movementCalculator;
@@ -102,7 +102,6 @@ public class MovementRangeCalculatorTests
     {
         Vector3Int occupiedPosition = new Vector3Int(0, 1, 0);
         occupyingUnitObject = new GameObject("Occupying Unit");
-
         grid[occupiedPosition].setOccupyingUnit(occupyingUnitObject);
         excludedNodes.Add(occupiedPosition);
 
@@ -114,21 +113,21 @@ public class MovementRangeCalculatorTests
     }
 
     [Test]
-    public void STUB_GetReachableNodes_OneMovementPoint_OneNeighborCostsTwo()
+    public void GetReachableNodes_OneMovementPoint_OneNeighborCostsTwo()
     {
-        Assert.IsTrue(true);
-    }
+        Vector3Int desertPosition = new Vector3Int(2, 0, 0);
+        grid[desertPosition] = new GridNode(
+            desertPosition.x, 
+            desertPosition.y, 
+            new Vector3(desertPosition.x, desertPosition.y, 0), 
+            TerrainType.Desert
+        );
+        excludedNodes.Add(desertPosition);
 
-    [Test]
-    public void STUB_GetReachableNodes_TwoMovementPoints_SimpleGrassland()
-    {
-        Assert.IsTrue(true);
-    }
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 1);
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
 
-    [Test]
-    public void STUB_GetReachableNodes_TwoMovementPoints_MixedTerrain()
-    {
-        Assert.IsTrue(true);
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
     }
 
     [TearDown]
@@ -161,24 +160,110 @@ public class MovementRangeCalculatorTests
 
         return expectedReachableNodes;
     }
+}
 
-    private class TestGridProvider : IGridProvider
+public class MovementRangeCalculatorTests_TwoMovementPoints
+{
+    Vector3Int currentPosition;
+    GridNode currentNode;
+    MovementRangeCalculator movementCalculator;
+    Dictionary<Vector3Int, GridNode> grid;
+    TestGridProvider gridProvider;
+    List<Vector3Int> excludedNodes;
+
+    [SetUp]
+    public void SetUp()
     {
-        private Dictionary<Vector3Int, GridNode> nodes;
+        grid = new Dictionary<Vector3Int, GridNode>();
 
-        public TestGridProvider(Dictionary<Vector3Int, GridNode> nodes) {
-            this.nodes = nodes;
-        }
-
-        public GridNode GetNodeFromPosition(Vector3Int position)
+        for (int x = 0; x < 5; x++)
         {
-            if (nodes.TryGetValue(position, out GridNode node))
+            for (int y = 0; y < 5; y++)
             {
-                return node;
-            }
+                Vector3Int coordinates = new Vector3Int(x, y, 0);
 
-            return null;
+                grid.Add(
+                    coordinates, 
+                    new GridNode(
+                        x, 
+                        y, 
+                        new Vector3(x, y, 0), 
+                        TerrainType.Grass
+                    )
+                );
+            }
         }
+
+        currentPosition = new Vector3Int(2, 2, 0);
+        excludedNodes = new List<Vector3Int>{currentPosition};
+        currentNode = grid[currentPosition];
+
+        movementCalculator = new MovementRangeCalculator();
+
+        gridProvider = new TestGridProvider(grid);
+        movementCalculator.setGridProvider(gridProvider);
+    }
+
+    [Test]
+    public void GetReachableNodes_TwoMovementPoints_SimpleGrassland()
+    {
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 2);
+
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
+
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
+    }
+
+    [Test]
+    public void STUB_GetReachableNodes_TwoMovementPoints_MixedTerrain()
+    {
+        Assert.IsTrue(true);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        
+    }
+
+    private HashSet<GridNode> GetExpectedReachableNodes_Excluding(List<Vector3Int> excludedNodes)
+    {
+        HashSet<GridNode> expectedReachableNodes = new HashSet<GridNode>();
+
+        for (int x = 0; x < 5; x++)
+        {
+            for (int y = 0; y < 5; y++)
+            {
+                Vector3Int position = new Vector3Int(x, y, 0);
+
+                if (excludedNodes.Contains(position))
+                {
+                    continue;
+                }
+
+                expectedReachableNodes.Add(grid[position]);
+            }
+        }
+
+        return expectedReachableNodes;
     }
 }
 
+internal class TestGridProvider : IGridProvider
+{
+    private Dictionary<Vector3Int, GridNode> nodes;
+
+    public TestGridProvider(Dictionary<Vector3Int, GridNode> nodes) {
+        this.nodes = nodes;
+    }
+
+    public GridNode GetNodeFromPosition(Vector3Int position)
+    {
+        if (nodes.TryGetValue(position, out GridNode node))
+        {
+            return node;
+        }
+
+        return null;
+    }
+}

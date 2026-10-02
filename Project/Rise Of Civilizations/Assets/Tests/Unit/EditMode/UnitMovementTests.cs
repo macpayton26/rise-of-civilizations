@@ -1,31 +1,20 @@
-using System.Collections;
 using NUnit.Framework;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.TestTools;
 
 public class CanMoveTests
 {
 
     private MoveUnit moveUnit;
 
-    //private GameObject generatorObject;
-    //private GridGenerator gridGenerator;
-
     private GameObject unitObject;
     private Unit unit;
 
     private GridNode destinationNode;
 
-    // Testing valid moves
     [SetUp]
     public void SetUp()
     {
-        //generatorObject = new GameObject("Test GridGenerator");
-        //gridGenerator = generatorObject.AddComponent<GridGenerator>();
-
         unitObject = new GameObject("Test Unit");
-        //unit = unitObject.AddComponent<Unit>();
         moveUnit = unitObject.AddComponent<MoveUnit>();
 
         destinationNode = new GridNode(
@@ -66,7 +55,6 @@ public class CanMoveTests
     public void TearDown()
     {
         Object.DestroyImmediate(unitObject);
-        //Object.DestroyImmediate(generatorObject);
     }
 }
 

@@ -421,7 +421,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridPlacement
   gridGenerator: {fileID: 1358628433}
-  unitPrefab: {fileID: 4559902968628312002, guid: ee02f0527c105f84aa2bc772660ca4da, type: 3}
+  unitPrefab: {fileID: 5599147586069559818, guid: d09ed144542484540a0f2dac41d94c39, type: 3}
 --- !u!4 &1019880707
 Transform:
   m_ObjectHideFlags: 0

@@ -18,9 +18,11 @@ public class GridNode
     public string terrainType; //"Grassland", "Desert", "Water"
     public int movementCost;   //1 for Gassland, 2 for Water, 100 water (need boat)
     public bool isWalkable;
-    public bool hasUnit; // Tracks if a unit, building, or POI is present
-    public GameObject occupyingUnit; // Tracks what unit or building is here
+
+    public GameObject occupyingUnit; // Tracks what unit is here
     public GameObject POI; // Tracks if a Point of Intrest is On tile Ex: Reasources, Forrest, Cave/Mine
+    public BuildingBase placedBuilding;
+    public bool isOccupied => placedBuilding != null || occupyingUnit != null || POI != null; // Tracks if a unit, building, or POI is present
 
     // Constructor
     public GridNode(int x, int y, Vector3 worldPosition, TerrainType terrainType)
@@ -28,6 +30,9 @@ public class GridNode
         this.X = x;
         this.Y = y;
         this.WorldPosition = worldPosition;
+        this.occupyingUnit = null;
+        this.POI = null;
+        this.placedBuilding = null;
         
         this.terrainType = terrainType.ToString();
 
@@ -56,17 +61,20 @@ public class GridNode
 
     // Getter and Setters
     public string getTerrainType() {return terrainType;}
+    public TerrainType getTerrainTypeEnum() 
+    {
+        return (TerrainType)System.Enum.Parse(typeof(TerrainType), terrainType);
+    }
 
     public void setWalkable(bool walk) {this.isWalkable = walk;}
     public bool getWalkable() {return this.isWalkable;}
-
-    public void setHasUnit(bool unit) {this.hasUnit = unit;}
-    public bool getHasUnit() {return this.hasUnit;}
 
     public void setOccupyingUnit(GameObject Unit) {this.occupyingUnit = Unit;}
     public GameObject getOccupyingUnit() {return this.occupyingUnit;}
 
     public void setPOI(GameObject poi) {this.POI = poi;}
     public GameObject getPOI() {return this.POI;}
+
+    public void setPlacedBuilding(BuildingBase building) {this.placedBuilding = building;}
 
 }

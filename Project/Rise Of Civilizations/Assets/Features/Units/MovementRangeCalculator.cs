@@ -32,7 +32,7 @@ public class MovementRangeCalculator
         return reachableNodes;
     }
 
-    private IEnumerable<GridNode> GetNeighbors(GridNode node)
+    internal IEnumerable<GridNode> GetNeighbors(GridNode node)
     {
         List<GridNode> neighbors = new List<GridNode>();
 

@@ -39,10 +39,9 @@ public class MovementRangeCalculatorTests_OneMovementPoint
             }
         }
 
-        excludedNodes = new List<Vector3Int>();
-        excludedNodes.Add(new Vector3Int(1, 1, 0));
-
-        currentNode = grid[new Vector3Int(1, 1, 0)];
+        Vector3Int currentPosition = new Vector3Int(1, 1, 0);
+        excludedNodes = new List<Vector3Int>{currentPosition};
+        currentNode = grid[currentPosition];
 
         movementCalculator = new MovementRangeCalculator();
 
@@ -54,7 +53,6 @@ public class MovementRangeCalculatorTests_OneMovementPoint
     public void GetReachableNodes_ZeroMovementPoints()
     {
         HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 0);
-
         Assert.IsEmpty(reachableNodes);
     }
 
@@ -62,9 +60,7 @@ public class MovementRangeCalculatorTests_OneMovementPoint
     public void GetReachableNodes_OneMovementPoint_SimpleGrassland()
     {
         HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 1);
-
         HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
-
         Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
     }
 
@@ -77,9 +73,7 @@ public class MovementRangeCalculatorTests_OneMovementPoint
         excludedNodes.Add(nullPosition);
 
         HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 1);
-
         HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
-
         Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
     }
 

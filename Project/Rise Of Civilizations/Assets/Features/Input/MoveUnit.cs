@@ -98,7 +98,7 @@ public class MoveUnit : MonoBehaviour
         );
     }
 
-    internal bool CanMove(GridNode destinationNode)
+    internal static bool CanMove(GridNode destinationNode)
     {
         return destinationNode != null 
             && destinationNode.isWalkable 

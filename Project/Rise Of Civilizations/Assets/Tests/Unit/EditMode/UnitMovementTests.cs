@@ -30,20 +30,20 @@ public class CanMoveTests
     [Test]
     public void CanMove_ValidNode()
     {
-        Assert.IsTrue(moveUnit.CanMove(destinationNode));
+        Assert.IsTrue(MoveUnit.CanMove(destinationNode));
     }
 
     [Test]
     public void CanMove_NullNode()
     {
-        Assert.IsFalse(moveUnit.CanMove(null));
+        Assert.IsFalse(MoveUnit.CanMove(null));
     }
 
     [Test]
     public void CanMove_UnwalkableNode()
     {
         destinationNode.setWalkable(false);
-        Assert.IsFalse(moveUnit.CanMove(destinationNode));
+        Assert.IsFalse(MoveUnit.CanMove(destinationNode));
     }
 
     [Test]
@@ -51,7 +51,7 @@ public class CanMoveTests
     {
         occupyingUnitObject = new GameObject("Occupying Unit");
         destinationNode.setOccupyingUnit(occupyingUnitObject);
-        Assert.IsFalse(moveUnit.CanMove(destinationNode));
+        Assert.IsFalse(MoveUnit.CanMove(destinationNode));
     }
 
     [TearDown]

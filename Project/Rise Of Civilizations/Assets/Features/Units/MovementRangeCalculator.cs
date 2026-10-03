@@ -21,13 +21,49 @@ public class MovementRangeCalculator
     public HashSet<GridNode> GetReachableNodes(GridNode currentNode, int availableMovementPoints)
     {
         HashSet<GridNode> reachableNodes = new HashSet<GridNode>();
+        List<GridNode> nodesStillToExplore = new List<GridNode>{currentNode};
+        Dictionary<GridNode, int> cheapestCostToNode = new Dictionary<GridNode, int>{{currentNode, 0}};        
 
-        // if availableMovementPoints > 0
-        //      get neighbors
-        //      iterate through: for each neighbor,
-        //          if moveUnit.canMove, 
-        //              decrease availableMovementPoints
-        //              reachableNodes.add(GetReachableNodes(neighbor, availableMovementPoints))
+        while (nodesStillToExplore.Count > 0)
+        {
+            GridNode cheapestNode = nodesStillToExplore[0];
+
+            foreach (GridNode node in nodesStillToExplore)
+            {
+                if (cheapestCostToNode[node] < cheapestCostToNode[cheapestNode])
+                {
+                    cheapestNode = node;
+                }
+            }
+            nodesStillToExplore.Remove(cheapestNode);
+            int currentCost = cheapestCostToNode[cheapestNode];
+
+            IEnumerable<GridNode> neighbors = GetNeighbors(cheapestNode);
+
+            foreach (GridNode neighbor in neighbors)
+            {
+                if (!MoveUnit.CanMove(neighbor)) { continue; }
+                
+                int newCost = currentCost + neighbor.movementCost;
+                if (newCost > availableMovementPoints) { continue; }
+
+                if (!cheapestCostToNode.ContainsKey(neighbor))
+                {
+                    cheapestCostToNode.Add(neighbor, newCost); //cheapestCostToNode[neighbor] = newCost;
+                    nodesStillToExplore.Add(neighbor);
+                    reachableNodes.Add(neighbor);
+                }
+                else if (newCost < cheapestCostToNode[neighbor])
+                {
+                    cheapestCostToNode[neighbor] = newCost;
+
+                    if (!nodesStillToExplore.Contains(neighbor))
+                    {
+                        nodesStillToExplore.Add(neighbor);
+                    }
+                }
+            }
+        }
 
         return reachableNodes;
     }

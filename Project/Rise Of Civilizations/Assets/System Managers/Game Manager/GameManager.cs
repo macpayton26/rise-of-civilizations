@@ -6,7 +6,8 @@ using UnityEngine;
 
 
 public class GameManager : MonoBehaviour
-{
+{   
+    private bool play = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,6 +21,9 @@ public class GameManager : MonoBehaviour
         // create an instance of a new game object
         // create a function that will create a new and unique identifier for the 
         //Game NewGame = Game()
+        play = true;
+        // create a game object so that you can begin to track game stats and player stats
+
     }
    
 }

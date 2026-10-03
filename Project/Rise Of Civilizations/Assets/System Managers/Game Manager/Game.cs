@@ -11,9 +11,9 @@ public class Game
     // constructor and initialization
 
     public Game(int id, int level, string state){
-        gameID = id;
-        gameLevel = level;
-        gameState = state;
-        gameTime = Time.timeScale;
+        gameID = id; // game identifer for now just sequential
+        gameLevel = level; // for now just 1
+        gameState = state; // online or offline
+        gameTime = Time.timeScale; // begin clock
     }
 }

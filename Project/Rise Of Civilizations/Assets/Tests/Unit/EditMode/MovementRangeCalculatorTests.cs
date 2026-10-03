@@ -86,29 +86,27 @@ public class MovementRangeCalculatorTests_OneMovementPoint
     [Test]
     public void GetReachableNodes_OneMovementPoint_OneNeighborUnwalkable()
     {
+        // Test-specific setup
         Vector3Int unwalkablePosition = new Vector3Int(1, 0, 0);
         grid[unwalkablePosition].setWalkable(false);
         excludedNodes.Add(unwalkablePosition);
 
         HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 1);
-
         HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
-
         Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
     }
 
     [Test]
     public void GetReachableNodes_OneMovementPoint_OneNeighborOccupied()
     {
+        // Test-specific setup
         Vector3Int occupiedPosition = new Vector3Int(0, 1, 0);
         occupyingUnitObject = new GameObject("Occupying Unit");
         grid[occupiedPosition].setOccupyingUnit(occupyingUnitObject);
         excludedNodes.Add(occupiedPosition);
 
         HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 1);
-
         HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
-
         Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
     }
 
@@ -208,16 +206,66 @@ public class MovementRangeCalculatorTests_TwoMovementPoints
     public void GetReachableNodes_TwoMovementPoints_SimpleGrassland()
     {
         HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 2);
-
         HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
-
         Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
     }
 
     [Test]
-    public void STUB_GetReachableNodes_TwoMovementPoints_MixedTerrain()
+    public void GetReachableNodes_TwoMovementPoints_MixedTerrain()
     {
-        Assert.IsTrue(true);
+        // desert updates
+        Vector3Int[] desertPositions = 
+        {
+            new Vector3Int(1, 3, 0), 
+            new Vector3Int(3, 1, 0)
+        };
+        foreach (Vector3Int desert in desertPositions)
+        {
+            grid[desert] = new GridNode(
+                desert.x, 
+                desert.y,
+                desert,
+                TerrainType.Desert
+            );
+        }
+
+        // mountain updates
+        Vector3Int mountainPosition = new Vector3Int(1, 1, 0);
+        grid[mountainPosition] = new GridNode(
+            mountainPosition.x,
+            mountainPosition.y,
+            mountainPosition,
+            TerrainType.Mountain
+        );
+        excludedNodes.Add(mountainPosition);
+
+        // water updates
+        Vector3Int waterPosition = new Vector3Int(3, 3, 0);
+        grid[waterPosition] = new GridNode(
+            waterPosition.x,
+            waterPosition.y,
+            waterPosition,
+            TerrainType.Water
+        );
+        excludedNodes.Add(waterPosition);
+
+        // corner updates
+        Vector3Int[] cornerPositions =
+        {
+            new Vector3Int(0, 0, 0), // bottom left
+            new Vector3Int(4, 0, 0), // bottom right
+            new Vector3Int(0, 4, 0), // top left
+            new Vector3Int(4, 4, 0) // top right 
+        };
+        foreach (Vector3Int corner in cornerPositions)
+        {
+            excludedNodes.Add(corner);
+        }
+
+        // tests
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 2);
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
     }
 
     [TearDown]

@@ -1,0 +1,10 @@
+# MovementRangeCalculatorTests
+
+GetReachableNodes_ZeroMovementPoints ......................... returns empty set
+GetReachableNodes_OneMovementPoint_SimpleGrassland ........... returns all eight surrounding nodes
+GetReachableNodes_OneMovementPoint_OneNeighborNull ........... return set excludes null node
+GetReachableNodes_OneMovementPoint_OneNeighborUnwalkable ..... return set excludes unwalkable node
+GetReachableNodes_OneMovementPoint_OneNeighborOccupied ....... return set excludes occupied set
+GetReachableNodes_OneMovementPoint_OneNeighborCostsTwo ....... return set excludes expensive neighbor
+GetReachableNodes_TwoMovementPoints_SimpleGrassland .......... return set includes nodes two squares away
+GetReachableNodes_TwoMovementPoints_MixedTerrain ............. return set takes into account path costs

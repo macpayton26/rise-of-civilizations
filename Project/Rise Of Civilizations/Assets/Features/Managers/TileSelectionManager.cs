@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using UnityEngine.InputSystem; // Required for Unity 6 New Input System
+using UnityEngine.InputSystem;
+using System.Collections.Generic; // Required for Unity 6 New Input System
 
 public class TileSelectionManager : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class TileSelectionManager : MonoBehaviour
     [Header("Scene References")]
     [SerializeField] private Tilemap targetTilemap;
     [SerializeField] private Camera mainCamera;
+
+    private Unit selectedUnit;
 
     private InputAction pointAction;
     private InputAction clickAction;
@@ -88,12 +91,36 @@ public class TileSelectionManager : MonoBehaviour
 
     private void ProcessTileSelection(Vector3Int coordinates, GridNode node)
     {
+        string debugTileSelection = $"Successfully selected GridNode: '{node.getTerrainType()}' at Grid Coordinates: {coordinates}";
+
+        if (node.getOccupyingUnit() != null)
+        {
+            selectedUnit = node.getOccupyingUnit().GetComponent<Unit>();
+        }
+        else
+        {
+            selectedUnit = null;
+        }
+
         // Your gameplay logic goes here!
-        Debug.Log($"Successfully selected GridNode: '{node.getTerrainType()}' at Grid Coordinates: {coordinates}");
+        debugTileSelection = debugTileSelection + $"\nHas unit: {selectedUnit != null}";
+
+        if (selectedUnit != null)
+        {
+            MovementRangeCalculator rangeCalculator = new MovementRangeCalculator();
+            rangeCalculator.setGridProvider(gridGenScript);
+            HashSet<GridNode> reachableNodes = rangeCalculator.GetReachableNodes(node, selectedUnit.getMovementPoints());
+
+            debugTileSelection = debugTileSelection + "\n"
+                               + $"Unit movement points: {selectedUnit.getMovementPoints()}\n"
+                               + $"Number of reachable nodes: {reachableNodes.Count}";
+        }
         
         // Example Actions:
         // - Spend reasources to upgrade this tile
         // - Tell your unit to walk towards this coordinate
         // - Pop-up describing information on tile
+
+        Debug.Log(debugTileSelection);
     }
 }

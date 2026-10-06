@@ -204,8 +204,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 301691045}
-        m_TargetAssemblyTypeName: ButtonBehavior, Assembly-CSharp
-        m_MethodName: play
+        m_TargetAssemblyTypeName: GameSceneManager, Assembly-CSharp
+        m_MethodName: PlayGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -262,9 +262,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 301691040}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49fa30f18ec604eaca527ce1b516c36d, type: 3}
+  m_Script: {fileID: 11500000, guid: eb1b1d3eb784043c68f2cc18e0bd4266, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonBehavior
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  loadingSceneName: LoadingScene
+  mapGridSceneName: MapGridScene
+  closingSceneName: ClosingScene
 --- !u!1 &499983047
 GameObject:
   m_ObjectHideFlags: 0
@@ -402,6 +405,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 499983047}
   m_CullTransparentMesh: 1
+--- !u!1 &842929484
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 842929485}
+  - component: {fileID: 842929486}
+  m_Layer: 0
+  m_Name: GameSceneManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &842929485
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 842929484}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.92333, y: -4.26072, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &842929486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 842929484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb1b1d3eb784043c68f2cc18e0bd4266, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameSceneManager
+  loadingSceneName: LoadingScene
+  mapGridSceneName: MapGridScene
+  closingSceneName: ClosingScene
 --- !u!1 &1062572798
 GameObject:
   m_ObjectHideFlags: 0
@@ -905,8 +955,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1697623108}
-        m_TargetAssemblyTypeName: ButtonBehavior, Assembly-CSharp
-        m_MethodName: close
+        m_TargetAssemblyTypeName: GameSceneManager, Assembly-CSharp
+        m_MethodName: Closegame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -963,9 +1013,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1697623103}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49fa30f18ec604eaca527ce1b516c36d, type: 3}
+  m_Script: {fileID: 11500000, guid: eb1b1d3eb784043c68f2cc18e0bd4266, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonBehavior
+  m_EditorClassIdentifier: Assembly-CSharp::GameSceneManager
+  loadingSceneName: LoadingScene
+  mapGridSceneName: MapGridScene
+  closingSceneName: ClosingScene
 --- !u!1 &1747534897
 GameObject:
   m_ObjectHideFlags: 0
@@ -1052,3 +1105,4 @@ SceneRoots:
   - {fileID: 1487816316}
   - {fileID: 1439269542}
   - {fileID: 1747534900}
+  - {fileID: 842929485}

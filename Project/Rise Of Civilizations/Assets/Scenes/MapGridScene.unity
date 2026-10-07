@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
   - component: {fileID: 519420033}
+  - component: {fileID: 519420034}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -269,6 +270,91 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 135cf05777d66874081a50f9068d0611, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraControls
+--- !u!114 &519420034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4d9abbea696731449288bf514b575bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::CameraController
+  moveAction:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Move
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: b0c44257-839b-4702-8f9b-8988aac2a3a1
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: -5238172112590106370, guid: 64d23cd0faa4e1a4383aa9b5963c1ae8, type: 3}
+  zoomAction:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Zoom
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: a79e90d8-a509-488d-85f7-95e5fcfc76d1
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: -6325522516537915113, guid: 64d23cd0faa4e1a4383aa9b5963c1ae8, type: 3}
+  keyZoomAction:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Key Zoom
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 110d1424-acf0-4cbb-b875-2879794a947d
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 1135648217115049228, guid: 64d23cd0faa4e1a4383aa9b5963c1ae8, type: 3}
+  dragHoldAction:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Drag Hold
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 227bf5b2-2071-4a90-a72d-c329b57ce2e2
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 3998434832376258706, guid: 64d23cd0faa4e1a4383aa9b5963c1ae8, type: 3}
+  mousePositionAction:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Mouse Position
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 2533c3e9-6f62-4b7c-8c67-2c65b1e1959f
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: -2831704337142389521, guid: 64d23cd0faa4e1a4383aa9b5963c1ae8, type: 3}
+  keyboardPanSpeed: 10
+  enableMouseDrag: 1
+  doubleClickThreshold: 0.3
+  zoomSpeed: 2
+  keyZoomSpeed: 5
+  minOrthographicSize: 3
+  maxOrthographicSize: 10
+  zoomSmoothTime: 0.1
 --- !u!1 &848231948
 GameObject:
   m_ObjectHideFlags: 0
@@ -312,19 +398,7 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents:
   - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 519420033}
-        m_TargetAssemblyTypeName: CameraControls, Assembly-CSharp
-        m_MethodName: OnDrag
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
     m_ActionId: 60191344-7431-4ae5-9431-1dc16a036a16
     m_ActionName: 'Camera/MoveCameraMouse[/Mouse/rightButton]'
   - m_PersistentCalls:
@@ -348,19 +422,7 @@ MonoBehaviour:
     m_ActionId: 3adf155d-996b-42cc-ba78-37b1f3097a72
     m_ActionName: 'Camera/Show/HIdeGridBorders[/Keyboard/g]'
   - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 11500000, guid: 46c511294e5743e4a94978ca08b31dc7, type: 3}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
     m_ActionId: 8d87d758-cd28-4fef-a51d-8f60a97d1fe2
     m_ActionName: 'Controls/LeftClick[/Mouse/leftButton]'
   - m_PersistentCalls:
@@ -371,6 +433,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 49e68b98-8d5d-4c64-8451-46ac7dcc73ce
     m_ActionName: 'Controls/MoveUnit[/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 50d0460f-44a1-4017-863a-9d23cb7fc4fe
+    m_ActionName: 'Controls/ScrollZoom[/Mouse/scroll]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Controls
@@ -504,6 +570,7 @@ MonoBehaviour:
   gridGenerator: {fileID: 1358628433}
   gridPlacement: {fileID: 1019880706}
   buildingManager: {fileID: 1038666810}
+  cameraController: {fileID: 519420034}
 --- !u!114 &1038666810
 MonoBehaviour:
   m_ObjectHideFlags: 0

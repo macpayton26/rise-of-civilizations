@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using UnityEngine.InputSystem; // Required for Unity 6 New Input System
+using UnityEngine.InputSystem;
+using System.Collections.Generic; // Required for Unity 6 New Input System
 
 public class NewInputGridHighlight : MonoBehaviour
 {

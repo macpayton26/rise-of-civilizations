@@ -14,6 +14,7 @@ public class TileSelectionManager : MonoBehaviour
     [Header("Scene References")]
     [SerializeField] private Tilemap targetTilemap;
     [SerializeField] private Camera mainCamera;
+    [SerializeField] private MovementRangeHighlightController movementRangeHighlight;
 
     private Unit selectedUnit;
 
@@ -100,6 +101,7 @@ public class TileSelectionManager : MonoBehaviour
         else
         {
             selectedUnit = null;
+            movementRangeHighlight.ClearHighlight();
         }
 
         // Your gameplay logic goes here!
@@ -110,6 +112,8 @@ public class TileSelectionManager : MonoBehaviour
             MovementRangeCalculator rangeCalculator = new MovementRangeCalculator();
             rangeCalculator.setGridProvider(gridGenScript);
             HashSet<GridNode> reachableNodes = rangeCalculator.GetReachableNodes(node, selectedUnit.getMovementPoints());
+
+            movementRangeHighlight.ShowHighlight(reachableNodes);
 
             debugTileSelection = debugTileSelection + "\n"
                                + $"Unit movement points: {selectedUnit.getMovementPoints()}\n"

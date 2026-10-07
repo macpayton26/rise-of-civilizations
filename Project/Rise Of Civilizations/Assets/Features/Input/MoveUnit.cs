@@ -37,6 +37,11 @@ public class MoveUnit : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!unit.getIsActive())
+        {
+            return;
+        }
+
         if (moveUnitAction.action.WasPressedThisFrame())
         {
             Vector2 moveInput = moveUnitAction.action.ReadValue<Vector2>();

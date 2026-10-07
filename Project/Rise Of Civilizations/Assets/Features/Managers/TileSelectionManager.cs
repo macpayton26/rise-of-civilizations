@@ -93,27 +93,15 @@ public class TileSelectionManager : MonoBehaviour
     private void ProcessTileSelection(Vector3Int coordinates, GridNode node)
     {
         string debugTileSelection = $"Successfully selected GridNode: '{node.getTerrainType()}' at Grid Coordinates: {coordinates}";
-
-        if (node.getOccupyingUnit() != null)
-        {
-            selectedUnit = node.getOccupyingUnit().GetComponent<Unit>();
-        }
-        else
-        {
-            selectedUnit = null;
-            movementRangeHighlight.ClearHighlight();
-        }
+        
+        bool tryToSelectUnit = TrySelectUnit(node);
 
         // Your gameplay logic goes here!
         debugTileSelection = debugTileSelection + $"\nHas unit: {selectedUnit != null}";
 
-        if (selectedUnit != null)
+        if (tryToSelectUnit)
         {
-            MovementRangeCalculator rangeCalculator = new MovementRangeCalculator();
-            rangeCalculator.setGridProvider(gridGenScript);
-            HashSet<GridNode> reachableNodes = rangeCalculator.GetReachableNodes(node, selectedUnit.getMovementPoints());
-
-            movementRangeHighlight.ShowHighlight(reachableNodes);
+            HashSet<GridNode> reachableNodes = GetSelectedUnitsRange();
 
             debugTileSelection = debugTileSelection + "\n"
                                + $"Unit movement points: {selectedUnit.getMovementPoints()}\n"
@@ -126,5 +114,47 @@ public class TileSelectionManager : MonoBehaviour
         // - Pop-up describing information on tile
 
         Debug.Log(debugTileSelection);
+    }
+
+    private void ClearSelectedUnit()
+    {
+        if (selectedUnit != null)
+        {
+            selectedUnit.setIsActive(false);
+            selectedUnit = null;
+        }
+
+        movementRangeHighlight.ClearHighlight();
+    }
+
+    private HashSet<GridNode> GetSelectedUnitsRange()
+    {
+
+        MovementRangeCalculator rangeCalculator = new MovementRangeCalculator();
+        rangeCalculator.setGridProvider(gridGenScript);
+        HashSet<GridNode> reachableNodes = rangeCalculator.GetReachableNodes(
+            selectedUnit.getCurrentNode(), 
+            selectedUnit.getMovementPoints()
+        );
+
+        movementRangeHighlight.ShowHighlight(reachableNodes);
+
+        return reachableNodes;
+    }
+
+    private bool TrySelectUnit(GridNode node)
+    {
+        if (node.getOccupyingUnit() != null)
+        {
+            ClearSelectedUnit();
+
+            selectedUnit = node.getOccupyingUnit().GetComponent<Unit>();
+            selectedUnit.setIsActive(true);
+
+            return true;
+        }
+        
+        ClearSelectedUnit();
+        return false;
     }
 }

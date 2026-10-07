@@ -6,6 +6,7 @@ public class Unit : MonoBehaviour
     private GridNode currentNode;
     [SerializeField] private int movementPoints; // split into total & available, with 0 <= available <= total
     [SerializeField] private int ownerId;
+    private bool isActive;
 
     // Getters and Setters
     public GridNode getCurrentNode()
@@ -33,6 +34,16 @@ public class Unit : MonoBehaviour
     public void setOwnerId(int ownerId)
     {
         this.ownerId = ownerId;
+    }
+
+    public bool getIsActive()
+    {
+        return isActive;
+    }
+
+    public void setIsActive(bool isActive)
+    {
+        this.isActive = isActive;
     }
 
     // Utility functions

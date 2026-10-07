@@ -7,6 +7,7 @@ public class MoveUnit : MonoBehaviour
     [SerializeField] private InputActionReference moveUnitAction;
     [SerializeField] private GridGenerator gridGenerator;
     private Unit unit;
+    internal event Action UnitMoved;
 
     private void OnEnable()
     {
@@ -110,18 +111,26 @@ public class MoveUnit : MonoBehaviour
             && !destinationNode.isOccupied;
     }
 
+    private bool UnitHasEnoughMovementPoints(GridNode destinationNode)
+    {
+        return unit.getActiveMovementPoints() >= destinationNode.movementCost;
+    }
+
     internal bool TryMove(GridNode destinationNode)
     {
         GridNode currentNode = unit.getCurrentNode();
 
-        if (CanMove(destinationNode))
+        if (CanMove(destinationNode) && UnitHasEnoughMovementPoints(destinationNode))
         {
             currentNode.setOccupyingUnit(null);
 
             destinationNode.setOccupyingUnit(gameObject);
             unit.setCurrentNode(destinationNode);
+            unit.decreaseActiveMovementPoints(destinationNode.movementCost);
 
             transform.position = destinationNode.WorldPosition;
+
+            UnitMoved?.Invoke();
 
             return true;
         }

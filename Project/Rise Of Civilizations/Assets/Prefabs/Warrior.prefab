@@ -161,7 +161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 344f41f856a55f1499b8890370f23f82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: RiseOfCivilizations::Unit
-  movementPoints: 2
+  totalMovementPoints: 2
   ownerId: 0
 --- !u!114 &5452855901080085998
 MonoBehaviour:

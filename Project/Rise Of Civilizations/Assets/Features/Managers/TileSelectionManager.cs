@@ -104,7 +104,7 @@ public class TileSelectionManager : MonoBehaviour
             HashSet<GridNode> reachableNodes = GetSelectedUnitsRange();
 
             debugTileSelection = debugTileSelection + "\n"
-                               + $"Unit movement points: {selectedUnit.getMovementPoints()}\n"
+                               + $"Unit movement points: {selectedUnit.getActiveMovementPoints()}\n"
                                + $"Number of reachable nodes: {reachableNodes.Count}";
         }
         
@@ -120,6 +120,9 @@ public class TileSelectionManager : MonoBehaviour
     {
         if (selectedUnit != null)
         {
+            MoveUnit moveUnit = selectedUnit.GetComponent<MoveUnit>();
+            moveUnit.UnitMoved -= HandleUnitMoved;
+
             selectedUnit.setIsActive(false);
             selectedUnit = null;
         }
@@ -127,14 +130,14 @@ public class TileSelectionManager : MonoBehaviour
         movementRangeHighlight.ClearHighlight();
     }
 
-    private HashSet<GridNode> GetSelectedUnitsRange()
+    internal HashSet<GridNode> GetSelectedUnitsRange()
     {
 
         MovementRangeCalculator rangeCalculator = new MovementRangeCalculator();
         rangeCalculator.setGridProvider(gridGenScript);
         HashSet<GridNode> reachableNodes = rangeCalculator.GetReachableNodes(
             selectedUnit.getCurrentNode(), 
-            selectedUnit.getMovementPoints()
+            selectedUnit.getActiveMovementPoints()
         );
 
         movementRangeHighlight.ShowHighlight(reachableNodes);
@@ -151,10 +154,18 @@ public class TileSelectionManager : MonoBehaviour
             selectedUnit = node.getOccupyingUnit().GetComponent<Unit>();
             selectedUnit.setIsActive(true);
 
+            MoveUnit moveUnit = selectedUnit.GetComponent<MoveUnit>();
+            moveUnit.UnitMoved += HandleUnitMoved;
+
             return true;
         }
         
         ClearSelectedUnit();
         return false;
+    }
+
+    private void HandleUnitMoved()
+    {
+        GetSelectedUnitsRange();
     }
 }

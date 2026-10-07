@@ -1,10 +1,12 @@
+using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 
 public class Unit : MonoBehaviour
 {
     // public int unitId -- needed to differentiate different units from each other
     private GridNode currentNode;
-    [SerializeField] private int movementPoints; // split into total & available, with 0 <= available <= total
+    [SerializeField] private int totalMovementPoints; // split into total & available, with 0 <= available <= total
+    private int activeMovementPoints;
     [SerializeField] private int ownerId;
     private bool isActive;
 
@@ -18,13 +20,33 @@ public class Unit : MonoBehaviour
         this.currentNode = node;
     }
 
-    public int getMovementPoints()
+    public int getTotalMovementPoints()
     {
-        return this.movementPoints;
+        return this.totalMovementPoints;
     }
-    public void setMovementPoints(int movementPoints)
+    public void setTotalMovementPoints(int movementPoints)
     {
-        this.movementPoints = movementPoints;
+        this.totalMovementPoints = movementPoints;
+    }
+
+    public int getActiveMovementPoints()
+    {
+        return this.activeMovementPoints;
+    }
+
+    public void setActiveMovementPoints(int activeMovementPoints)
+    {
+        this.activeMovementPoints = activeMovementPoints;
+    }
+
+    public void decreaseActiveMovementPoints(int movementCost)
+    {
+        activeMovementPoints -= movementCost;
+
+        if (activeMovementPoints < 0)
+        {
+            activeMovementPoints = 0;
+        }
     }
 
     public int getOwnerId()
@@ -51,6 +73,7 @@ public class Unit : MonoBehaviour
     internal void initializeUnit(GridNode initialNode, GridGenerator generator)
     {
         this.setCurrentNode(initialNode);
+        this.activeMovementPoints = totalMovementPoints;
         
         initialNode.setOccupyingUnit(this.gameObject);
 

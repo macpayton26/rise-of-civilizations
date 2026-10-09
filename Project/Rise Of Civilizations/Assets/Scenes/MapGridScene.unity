@@ -774,7 +774,7 @@ GameObject:
   - component: {fileID: 1019880706}
   m_Layer: 0
   m_Name: GridPlacement
-  m_TagString: MainCamera
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1039,7 +1039,7 @@ GameObject:
   - component: {fileID: 1358628433}
   m_Layer: 0
   m_Name: GridGenerator
-  m_TagString: MainCamera
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

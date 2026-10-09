@@ -662,7 +662,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\t        How To Play\n\n\nHello! feel free to explore the world by using the key A to move the camera to the left, D to move the camera to the right, W to move the camera upwards and S to move the camera downloads. You can also click on the character icon to check for valid moves and then use any of the ASWD keys to move along the map. Have fun!\n "
+  m_text: "\t        How To Play\n\n\nHello! feel free to explore the world by using the key A to move the camera to the left, D to move the camera to the right, W to move the camera upwards and S to move the camera downloads. You can also click on the character icon to check for valid moves and then use any of the arrow keys to move along the map. Have fun :)!\n "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
   m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}

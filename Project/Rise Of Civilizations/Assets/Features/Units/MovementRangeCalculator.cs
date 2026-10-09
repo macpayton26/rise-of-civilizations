@@ -7,6 +7,7 @@ public class MovementRangeCalculator
     private Unit unit;
     private MoveUnit moveUnit;
     private IGridProvider gridProvider;
+    private Dictionary<GridNode, int> cheapestCostToNode;
 
     internal void setGridProvider(GridGenerator gridGenerator)
     {
@@ -22,7 +23,7 @@ public class MovementRangeCalculator
     {
         HashSet<GridNode> reachableNodes = new HashSet<GridNode>();
         List<GridNode> nodesStillToExplore = new List<GridNode>{currentNode};
-        Dictionary<GridNode, int> cheapestCostToNode = new Dictionary<GridNode, int>{{currentNode, 0}};        
+        cheapestCostToNode = new Dictionary<GridNode, int>{{currentNode, 0}};        
 
         while (nodesStillToExplore.Count > 0)
         {
@@ -95,5 +96,10 @@ public class MovementRangeCalculator
             }
         }
         return neighbors;
+    }
+
+    internal int GetMovementCostToNode(GridNode node)
+    {
+        return cheapestCostToNode[node];
     }
 }

@@ -82,6 +82,7 @@ public class ValidMovementStateTests
         unitObject = new GameObject("Test Unit");
         unit = unitObject.AddComponent<Unit>();
         moveUnit = unitObject.AddComponent<MoveUnit>();
+        unit.setActiveMovementPoints(2);
 
         moveUnit.setUnit(unit);
 

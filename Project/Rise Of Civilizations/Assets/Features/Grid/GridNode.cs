@@ -16,12 +16,12 @@ public class GridNode
 
     // Strategy-specific attributes
     public string terrainType; //"Grassland", "Desert", "Water"
-    public int movementCost;   //1 for Gassland, 2 for Water, 100 water (need boat)
+    public int movementCost;   //1 for grass, 2 for desert, 100 water (need boat)
     public bool isWalkable;
 
-    public GameObject occupyingUnit; // Tracks what unit is here
-    public GameObject POI; // Tracks if a Point of Intrest is On tile Ex: Reasources, Forrest, Cave/Mine
-    public BuildingBase placedBuilding;
+    public GameObject occupyingUnit; // what unit is here
+    public GameObject POI; // what point of intrest is on tile Ex: Reasources, Forrest, Cave/Mine
+    public BuildingBase placedBuilding; // what building is on tile
     public bool isOccupied => placedBuilding != null || occupyingUnit != null || POI != null; // Tracks if a unit, building, or POI is present
 
     // Constructor
@@ -43,7 +43,7 @@ public class GridNode
                 this.movementCost = 1;
                 break;
             case "Water":
-                this.isWalkable = true;
+                this.isWalkable = false;
                 this.movementCost = 100;
                 break;
             case "Desert":

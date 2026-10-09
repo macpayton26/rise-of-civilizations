@@ -57,13 +57,23 @@
                     "priority": 0
                 },
                 {
-                    "name": "MoveUnit",
+                    "name": "ScrollZoom",
                     "type": "Value",
-                    "id": "49e68b98-8d5d-4c64-8451-46ac7dcc73ce",
+                    "id": "50d0460f-44a1-4017-863a-9d23cb7fc4fe",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "KeyZoom",
+                    "type": "Button",
+                    "id": "1ef172c7-db8f-4639-b621-326e6bd38474",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
                     "priority": 0
                 }
             ],
@@ -168,57 +178,46 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "2D Vector",
-                    "id": "94c34127-b04d-4ffb-8747-d43de8a36a43",
-                    "path": "2DVector",
+                    "name": "",
+                    "id": "426cf791-7998-40d6-9bc7-9514bafea48d",
+                    "path": "<Mouse>/scroll",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveUnit",
+                    "action": "ScrollZoom",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "1D Axis",
+                    "id": "f671471f-37c2-48dc-9655-61af147c2b9a",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "KeyZoom",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "up",
-                    "id": "01233874-2515-4565-9eb6-a715befa38a8",
-                    "path": "<Keyboard>/upArrow",
+                    "name": "negative",
+                    "id": "c82491f7-aab7-44f3-9e9e-4cc1eb9e955c",
+                    "path": "<Keyboard>/minus",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveUnit",
+                    "action": "KeyZoom",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "down",
-                    "id": "0f190f9d-a37a-4ee1-a115-a35712a7a308",
-                    "path": "<Keyboard>/downArrow",
+                    "name": "positive",
+                    "id": "85b0c870-6fce-43f9-a4c9-250d486bd364",
+                    "path": "<Keyboard>/equals",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveUnit",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "left",
-                    "id": "de3c4637-1c6a-42dc-85bc-55e0b85af22f",
-                    "path": "<Keyboard>/leftArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "MoveUnit",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "right",
-                    "id": "99708679-57a3-4a99-947a-4ce1fa46c61f",
-                    "path": "<Keyboard>/rightArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "MoveUnit",
+                    "action": "KeyZoom",
                     "isComposite": false,
                     "isPartOfComposite": true
                 }

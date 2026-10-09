@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using UnityEngine.InputSystem; // Required for Unity 6 New Input System
+using UnityEngine.InputSystem;
+using System.Collections.Generic; // Required for Unity 6 New Input System
 
 public class TileSelectionManager : MonoBehaviour
 {
@@ -13,6 +14,11 @@ public class TileSelectionManager : MonoBehaviour
     [Header("Scene References")]
     [SerializeField] private Tilemap targetTilemap;
     [SerializeField] private Camera mainCamera;
+    [SerializeField] private MovementRangeHighlightController movementRangeHighlight;
+
+    private Unit selectedUnit;
+    private MovementRangeCalculator rangeCalculator;
+    private HashSet<GridNode> reachableNodes;
 
     private InputAction pointAction;
     private InputAction clickAction;
@@ -88,12 +94,100 @@ public class TileSelectionManager : MonoBehaviour
 
     private void ProcessTileSelection(Vector3Int coordinates, GridNode node)
     {
-        // Your gameplay logic goes here!
-        Debug.Log($"Successfully selected GridNode: '{node.getTerrainType()}' at Grid Coordinates: {coordinates}");
+        string debugTileSelection = $"Successfully selected GridNode: '{node.getTerrainType()}' at Grid Coordinates: {coordinates}";
         
+        bool tryToSelectUnit = TrySelectUnit(node);
+
+        // Your gameplay logic goes here!
+        debugTileSelection = debugTileSelection + $"\nHas unit: {tryToSelectUnit}";
+
+        if (tryToSelectUnit)
+        {
+            GetSelectedUnitsRange();
+
+            debugTileSelection = debugTileSelection + "\n"
+                               + $"Unit movement points: {selectedUnit.getActiveMovementPoints()}\n"
+                               + $"Number of reachable nodes: {reachableNodes.Count}";
+        }
+        else if (selectedUnit != null && reachableNodes.Contains(node))
+        {
+            // movement
+            MoveUnit moveUnit = selectedUnit.GetComponent<MoveUnit>();
+            moveUnit.TryMove(node, rangeCalculator.GetMovementCostToNode(node));
+        }
+        else 
+        {
+            ClearSelectedUnit();
+        }
         // Example Actions:
         // - Spend reasources to upgrade this tile
         // - Tell your unit to walk towards this coordinate
         // - Pop-up describing information on tile
+
+        Debug.Log(debugTileSelection);
+    }
+
+    private void ClearSelectedUnit()
+    {
+        if (selectedUnit != null)
+        {
+            MoveUnit moveUnit = selectedUnit.GetComponent<MoveUnit>();
+            moveUnit.UnitMoved -= HandleUnitMoved;
+
+            selectedUnit.setIsActive(false);
+            selectedUnit = null;
+
+        }
+
+        reachableNodes = null;
+        rangeCalculator = null;
+
+        movementRangeHighlight.ClearHighlight();
+    }
+
+    internal void GetSelectedUnitsRange()
+    {
+        rangeCalculator = new MovementRangeCalculator();
+        rangeCalculator.setGridProvider(gridGenScript);
+
+        reachableNodes = rangeCalculator.GetReachableNodes(
+            selectedUnit.getCurrentNode(), 
+            selectedUnit.getActiveMovementPoints()
+        );
+
+        movementRangeHighlight.ShowHighlight(reachableNodes);
+    }
+
+    private bool TrySelectUnit(GridNode node)
+    {
+        if (node.getOccupyingUnit() != null)
+        {
+            ClearSelectedUnit();
+
+            selectedUnit = node.getOccupyingUnit().GetComponent<Unit>();
+            if (selectedUnit.getActiveMovementPoints() == 0)
+            {
+                selectedUnit.resetActiveMovementPoints();
+            }
+            selectedUnit.setIsActive(true);
+
+            MoveUnit moveUnit = selectedUnit.GetComponent<MoveUnit>();
+            moveUnit.UnitMoved += HandleUnitMoved;
+
+            return true;
+        }
+        
+        return false;
+    }
+
+    private void HandleUnitMoved()
+    {
+        if (selectedUnit.getActiveMovementPoints() == 0)
+        {
+            ClearSelectedUnit();
+            return;
+        }
+
+        GetSelectedUnitsRange();
     }
 }

@@ -48,9 +48,6 @@ public class GridGenerator : MonoBehaviour
         terrainTilemap.ClearAllTiles(); // Clear any existing tiles in the tilemap
         // Initialize the memory matrix matching width and height variables
         gridMatrix = new GridNode[width, height];
-        
-        // GameObject mapContainer = new GameObject("WorldMapContainer");
-        // mapContainer.transform.parent = this.transform;
 
         // Loop through columns (X) and rows (Y)
         for (int x = 0; x < width; x++)
@@ -138,7 +135,7 @@ public class GridGenerator : MonoBehaviour
         return null;
     }
 
-    // Convert world mouse click positions into your 2D Array coordinates
+    // return gridNode of given position
     public GridNode GetNodeFromPosition(Vector3Int cellPos)
     {
         if (cellPos.x >= 0 && cellPos.x < width && cellPos.y >= 0 && cellPos.y < height)

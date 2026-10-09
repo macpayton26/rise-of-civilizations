@@ -6,7 +6,7 @@ using UnityEngine.Tilemaps;
 [RequireComponent(typeof(Camera))]
 public class CameraController : MonoBehaviour
 {
-    [Header("Input Actions (Unity 6)")]
+    [Header("Input Actions")]
     [SerializeField] private InputActionProperty moveAction;          // Vector2 (WASD)
     [SerializeField] private InputActionProperty zoomAction;          // Vector2 (Scroll Wheel)
     [SerializeField] private InputActionProperty keyZoomAction;       // Axis / Float (+/- Keys)

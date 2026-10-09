@@ -364,6 +364,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d44ae4de2372a49be8eee220626570d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoadingSceneManager
+  waitTime: 0.5
 --- !u!4 &587640221
 Transform:
   m_ObjectHideFlags: 0

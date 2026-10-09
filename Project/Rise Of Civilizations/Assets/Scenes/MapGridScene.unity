@@ -148,6 +148,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 346ea4a6d22c7432daabf38958363b7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: RiseOfCivilizations::MapGridInputHandler
+  exitAction:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Exit
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 973ad5ba-7830-44fb-b674-2c05c8955d01
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 6338993981380175614, guid: 64d23cd0faa4e1a4383aa9b5963c1ae8, type: 3}
   closingSceneName: ClosingScene
 --- !u!4 &454329189
 Transform:
@@ -1745,10 +1758,10 @@ MonoBehaviour:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 527847593}
   - {fileID: 1038666808}
   - {fileID: 848231950}
   - {fileID: 519420032}
+  - {fileID: 527847593}
   - {fileID: 1358628432}
   - {fileID: 1019880707}
   - {fileID: 1483753792}

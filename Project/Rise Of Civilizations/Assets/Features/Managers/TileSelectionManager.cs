@@ -136,7 +136,11 @@ public class TileSelectionManager : MonoBehaviour
 
             selectedUnit.setIsActive(false);
             selectedUnit = null;
+
         }
+
+        reachableNodes = null;
+        rangeCalculator = null;
 
         movementRangeHighlight.ClearHighlight();
     }

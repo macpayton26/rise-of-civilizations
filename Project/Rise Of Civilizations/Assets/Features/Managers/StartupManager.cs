@@ -10,11 +10,11 @@ public class StartupManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Vector3Int startBuildCords = new Vector3Int(6, 6, 0);
         gridGenerator.InitializeGrid();
-        gridPlacement.PlaceInitialUnits();
-        buildingManager.SpawnBuilding(buildingManager.buildingPrefab, startBuildCords); 
+        Vector3Int startBuildCords = new Vector3Int(6, 6, 0);
+        buildingManager.SpawnBuilding(buildingManager.buildingPrefab, startBuildCords);
         //Hard Coded starting point for premade map (need to change spawning method)
+        gridPlacement.PlaceInitialUnits();
         cameraController.SetMapBounds(gridGenerator.width,gridGenerator.height,gridGenerator.terrainTilemap);
         cameraController.CenterOnWorldPosition(startBuildCords);
     }

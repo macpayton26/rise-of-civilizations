@@ -99,7 +99,7 @@ public class TileSelectionManager : MonoBehaviour
         bool tryToSelectUnit = TrySelectUnit(node);
 
         // Your gameplay logic goes here!
-        debugTileSelection = debugTileSelection + $"\nHas unit: {selectedUnit != null}";
+        debugTileSelection = debugTileSelection + $"\nHas unit: {tryToSelectUnit}";
 
         if (tryToSelectUnit)
         {

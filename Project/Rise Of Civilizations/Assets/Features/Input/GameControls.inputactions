@@ -75,6 +75,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "exitEsc",
+                    "type": "Button",
+                    "id": "ac94a944-cde4-4f58-9b2c-baae6ac3220f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -220,6 +230,17 @@
                     "action": "KeyZoom",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "33a09300-ab4f-4d22-bdbc-4cc4caea7665",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "exitEsc",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         }

@@ -1,22 +1,38 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class LoadingSceneManager : MonoBehaviour
 {
+    [Header("Loading Settings")]
+    public float waitTime = 3f; // Default 3 seconds wait time
+
     private void Start()
     {
-        GameSceneManager sceneManager =
-            FindFirstObjectByType<GameSceneManager>();
+        StartCoroutine(LoadMapGridAfterDelay());
+    }
+
+    private IEnumerator LoadMapGridAfterDelay()
+    {
+        Debug.Log($"Waiting for {waitTime} seconds...");
+        yield return new WaitForSeconds(waitTime);
+
+        GameSceneManager sceneManager = FindFirstObjectByType<GameSceneManager>();
+        string targetScene = "MapGridScene";
 
         if (sceneManager != null)
         {
-            sceneManager.LoadMapGrid();
+            targetScene = sceneManager.mapGridScene;
         }
-        else
+
+        Debug.Log("Loading Map Grid...");
+        AsyncOperation operation = SceneManager.LoadSceneAsync(targetScene);
+
+        while (!operation.isDone)
         {
-            Debug.LogError("GameSceneManager was not found!");
+            yield return null;
         }
+
+        Debug.Log("Map Grid Loaded!");
     }
 }
-
-
-

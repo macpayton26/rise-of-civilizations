@@ -1,52 +1,45 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Collections;
 
 public class GameSceneManager : MonoBehaviour
 {
-    public string loadingSceneName = "LoadingScene";
-    public string mapGridSceneName = "MapGridScene";
-    public string closingSceneName = "ClosingScene";
+    public string loadingScene = "LoadingScene";
+    public string mapGridScene = "MapGridScene";
+    public string closingScene = "ClosingScene";
+    public string mainmenu = "MainMenu";
+    public string how2play = "HowToPlay";
 
-    private void Awake()
-    {
-        DontDestroyOnLoad(gameObject);
-    }
-
-    // PLAY BUTTON
+    // PLAY BUTTON: Goes from Title Screen to Main Menu
     public void PlayGame()
     {
         Debug.Log("Play Button Clicked!");
-
-        SceneManager.LoadScene(loadingSceneName);
+        SceneManager.LoadScene(mainmenu);
     }
 
-    // LOADING SCENE
-    public void LoadMapGrid()
+    // MAIN MENU BUTTON 1: Opens the How To Play scene
+    public void OpenHowToPlay()
     {
-        StartCoroutine(LoadMapGridAsync());
+        Debug.Log("How To Play Button Clicked!");
+        SceneManager.LoadScene(how2play);
     }
 
-    private IEnumerator LoadMapGridAsync()
+    // MAIN MENU BUTTON 2: Starts the Map Grid via the Loading Scene
+    public void StartMapGridWithLoading()
     {
-        Debug.Log("Loading Map Grid...");
-
-        AsyncOperation operation =
-            SceneManager.LoadSceneAsync(mapGridSceneName);
-
-        while (!operation.isDone)
-        {
-            yield return null;
-        }
-
-        Debug.Log("Map Grid Loaded!");
+        Debug.Log("Starting Map Grid via Loading Scene...");
+        SceneManager.LoadScene(loadingScene);
     }
 
-    // CLOSE BUTTON
-    public void CloseGame()
+    // MAIN MENU BUTTON 3: Opens the Closing Scene (which will then quit after a delay)
+    public void Exit()
     {
-        Debug.Log("Close Button Clicked!");
+        Debug.Log("Close/Exit Button Clicked!");
+        SceneManager.LoadScene(closingScene);
+    }
 
-        SceneManager.LoadScene(closingSceneName);
+    // UTILITY: Go back to Main Menu from other scenes (like HowToPlay)
+    public void GoToMainMenu()
+    {
+        SceneManager.LoadScene(mainmenu);
     }
 }

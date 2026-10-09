@@ -111,26 +111,18 @@ public class MoveUnit : MonoBehaviour
             && !destinationNode.isOccupied;
     }
 
-    private bool UnitHasEnoughMovementPoints(GridNode destinationNode)
-    {
-        return unit.getActiveMovementPoints() >= destinationNode.movementCost;
-    }
-
     internal bool TryMove(GridNode destinationNode)
     {
         GridNode currentNode = unit.getCurrentNode();
 
-        if (CanMove(destinationNode) && UnitHasEnoughMovementPoints(destinationNode))
+        if (CanMove(destinationNode) /* && UnitHasEnoughMovementPoints(destinationNode) */)
         {
             currentNode.setOccupyingUnit(null);
 
             destinationNode.setOccupyingUnit(gameObject);
             unit.setCurrentNode(destinationNode);
-            unit.decreaseActiveMovementPoints(destinationNode.movementCost);
 
             transform.position = destinationNode.WorldPosition;
-
-            UnitMoved?.Invoke();
 
             return true;
         }
@@ -138,5 +130,18 @@ public class MoveUnit : MonoBehaviour
         {
             return false;
         }
+    }
+
+    internal bool TryMove(GridNode destinationNode, int movementCost)
+    {
+        bool tryMove = (unit.getActiveMovementPoints() >= movementCost && TryMove(destinationNode));
+        
+        if (tryMove)
+        {
+            unit.decreaseActiveMovementPoints(movementCost);
+            UnitMoved?.Invoke();
+        }
+
+        return tryMove;
     }
 }

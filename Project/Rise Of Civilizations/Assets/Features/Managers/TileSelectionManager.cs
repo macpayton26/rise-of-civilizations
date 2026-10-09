@@ -17,6 +17,8 @@ public class TileSelectionManager : MonoBehaviour
     [SerializeField] private MovementRangeHighlightController movementRangeHighlight;
 
     private Unit selectedUnit;
+    private MovementRangeCalculator rangeCalculator;
+    private HashSet<GridNode> reachableNodes;
 
     private InputAction pointAction;
     private InputAction clickAction;
@@ -101,13 +103,22 @@ public class TileSelectionManager : MonoBehaviour
 
         if (tryToSelectUnit)
         {
-            HashSet<GridNode> reachableNodes = GetSelectedUnitsRange();
+            GetSelectedUnitsRange();
 
             debugTileSelection = debugTileSelection + "\n"
                                + $"Unit movement points: {selectedUnit.getActiveMovementPoints()}\n"
                                + $"Number of reachable nodes: {reachableNodes.Count}";
         }
-        
+        else if (selectedUnit != null && reachableNodes.Contains(node))
+        {
+            // movement
+            MoveUnit moveUnit = selectedUnit.GetComponent<MoveUnit>();
+            moveUnit.TryMove(node, rangeCalculator.GetMovementCostToNode(node));
+        }
+        else 
+        {
+            ClearSelectedUnit();
+        }
         // Example Actions:
         // - Spend reasources to upgrade this tile
         // - Tell your unit to walk towards this coordinate
@@ -130,19 +141,17 @@ public class TileSelectionManager : MonoBehaviour
         movementRangeHighlight.ClearHighlight();
     }
 
-    internal HashSet<GridNode> GetSelectedUnitsRange()
+    internal void GetSelectedUnitsRange()
     {
-
-        MovementRangeCalculator rangeCalculator = new MovementRangeCalculator();
+        rangeCalculator = new MovementRangeCalculator();
         rangeCalculator.setGridProvider(gridGenScript);
-        HashSet<GridNode> reachableNodes = rangeCalculator.GetReachableNodes(
+
+        reachableNodes = rangeCalculator.GetReachableNodes(
             selectedUnit.getCurrentNode(), 
             selectedUnit.getActiveMovementPoints()
         );
 
         movementRangeHighlight.ShowHighlight(reachableNodes);
-
-        return reachableNodes;
     }
 
     private bool TrySelectUnit(GridNode node)
@@ -160,7 +169,6 @@ public class TileSelectionManager : MonoBehaviour
             return true;
         }
         
-        ClearSelectedUnit();
         return false;
     }
 

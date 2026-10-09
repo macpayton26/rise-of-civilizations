@@ -39,6 +39,11 @@ public class Unit : MonoBehaviour
         this.activeMovementPoints = activeMovementPoints;
     }
 
+    public void resetActiveMovementPoints()
+    {
+        activeMovementPoints = totalMovementPoints;
+    }
+
     public void decreaseActiveMovementPoints(int movementCost)
     {
         activeMovementPoints -= movementCost;

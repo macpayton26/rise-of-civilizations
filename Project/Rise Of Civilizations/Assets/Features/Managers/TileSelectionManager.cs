@@ -161,6 +161,10 @@ public class TileSelectionManager : MonoBehaviour
             ClearSelectedUnit();
 
             selectedUnit = node.getOccupyingUnit().GetComponent<Unit>();
+            if (selectedUnit.getActiveMovementPoints() == 0)
+            {
+                selectedUnit.resetActiveMovementPoints();
+            }
             selectedUnit.setIsActive(true);
 
             MoveUnit moveUnit = selectedUnit.GetComponent<MoveUnit>();
@@ -174,6 +178,12 @@ public class TileSelectionManager : MonoBehaviour
 
     private void HandleUnitMoved()
     {
+        if (selectedUnit.getActiveMovementPoints() == 0)
+        {
+            ClearSelectedUnit();
+            return;
+        }
+
         GetSelectedUnitsRange();
     }
 }

@@ -21,7 +21,7 @@ public abstract class BuildingBase : MonoBehaviour
     public int upgradeMaterialsCost = 10;
     [Range(0f, 1f)] public float deconstructRefundPercent = 0.5f; // 50% refund
 
-    protected SpriteRenderer spriteRenderer;
+    protected SpriteRenderer spriteRenderer; // Sprite for 2D graphics
 
     // Event fired when destroyed (notifies BuildingManager)
     public event Action<BuildingBase, bool> OnBuildingDestroyed; // bool = isDeconstructedByPlayer
@@ -29,7 +29,7 @@ public abstract class BuildingBase : MonoBehaviour
     protected virtual void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
-        spriteRenderer.sortingOrder = 5;
+        spriteRenderer.sortingOrder = 5; // 2D graphics layering
     }
 
     public virtual void InitializeBuilding(Vector3Int cellCoords, Vector3 spawnWorldPos)

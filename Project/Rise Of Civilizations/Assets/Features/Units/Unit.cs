@@ -9,6 +9,10 @@ public class Unit : MonoBehaviour
     private int activeMovementPoints;
     [SerializeField] private int ownerId;
     private bool isActive;
+    private int totalHealth;
+    private int attackRangePoints;
+    private int strengthPoints;
+    private enum unitType;
 
     // Getters and Setters
     public GridNode getCurrentNode()
@@ -20,23 +24,9 @@ public class Unit : MonoBehaviour
         this.currentNode = node;
     }
 
-    public int getTotalMovementPoints()
-    {
-        return this.totalMovementPoints;
-    }
-    public void setTotalMovementPoints(int movementPoints)
-    {
-        this.totalMovementPoints = movementPoints;
-    }
-
     public int getActiveMovementPoints()
     {
         return this.activeMovementPoints;
-    }
-
-    public void setActiveMovementPoints(int activeMovementPoints)
-    {
-        this.activeMovementPoints = activeMovementPoints;
     }
 
     public void resetActiveMovementPoints()
@@ -58,10 +48,6 @@ public class Unit : MonoBehaviour
     {
         return this.ownerId;
     }
-    public void setOwnerId(int ownerId)
-    {
-        this.ownerId = ownerId;
-    }
 
     public bool getIsActive()
     {
@@ -71,6 +57,25 @@ public class Unit : MonoBehaviour
     public void setIsActive(bool isActive)
     {
         this.isActive = isActive;
+    }
+
+    public getCurrentHealth(){
+            return 100;
+    }
+    public resetCurrentHealth(){
+        return 0;
+    }
+    public decreaseCurrentHealth(int strengthPoints){
+        return 90;
+    }
+    public isAlive(){
+        return 1;
+    }
+    public getAttackRangePoints(){
+        return 1;
+    }
+    public getAttackStrengthPoints(){
+        return 2;
     }
 
     // Utility functions

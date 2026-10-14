@@ -8,7 +8,7 @@ public class Unit : MonoBehaviour
     [SerializeField] private int totalMovementPoints; // split into total & available, with 0 <= available <= total
     private int activeMovementPoints;
     [SerializeField] private int ownerId;
-    private bool isActive;
+    private bool isActive; // active as in actively walking?
     private int totalHealth;
     private int attackRangePoints;
     private int strengthPoints;
@@ -59,22 +59,22 @@ public class Unit : MonoBehaviour
         this.isActive = isActive;
     }
 
-    public getCurrentHealth(){
-            return 100;
+    public int getCurrentHealth(){
+        return 100;
     }
-    public resetCurrentHealth(){
+    public bool resetCurrentHealth(){
         return 0;
     }
-    public decreaseCurrentHealth(int strengthPoints){
-        return 90;
-    }
-    public isAlive(){
+    public bool decreaseCurrentHealth(int strengthPoints){
         return 1;
     }
-    public getAttackRangePoints(){
+    public bool isAlive(){
         return 1;
     }
-    public getAttackStrengthPoints(){
+    public int getAttackRangePoints(){
+        return 1;
+    }
+    public int getAttackStrengthPoints(){
         return 2;
     }
 

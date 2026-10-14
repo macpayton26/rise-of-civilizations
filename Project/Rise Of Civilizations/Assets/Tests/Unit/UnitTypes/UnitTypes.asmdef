@@ -1,0 +1,6 @@
+{
+    "name": "UnitTypes",
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

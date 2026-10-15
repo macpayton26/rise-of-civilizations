@@ -10,9 +10,16 @@ public class Unit : MonoBehaviour
     [SerializeField] private int ownerId;
     private bool isActive;
     private int totalHealth;
+    private int currentHealth;
     private int attackRangePoints;
-    private int strengthPoints;
-    private enum unitType;
+    private int attackStrengthPoints;
+    internal enum UnitTypeEnum
+    {
+        Swordsman,
+        Archer,
+        Cavalry
+    }
+    private string unitTypeString;
 
     // Getters and Setters
     public GridNode getCurrentNode()
@@ -27,6 +34,12 @@ public class Unit : MonoBehaviour
     public int getActiveMovementPoints()
     {
         return this.activeMovementPoints;
+    }
+
+    // maintained for testing
+    internal void setActiveMovementPoints(int activeMovementPoints)
+    {
+        this.activeMovementPoints = activeMovementPoints;        
     }
 
     public void resetActiveMovementPoints()
@@ -59,23 +72,29 @@ public class Unit : MonoBehaviour
         this.isActive = isActive;
     }
 
-    public getCurrentHealth(){
-            return 100;
+    public int getCurrentHealth(){
+            return this.currentHealth;
     }
-    public resetCurrentHealth(){
-        return 0;
+    public void resetCurrentHealth(){
+        this.currentHealth = totalHealth;
     }
-    public decreaseCurrentHealth(int strengthPoints){
-        return 90;
+    public void decreaseCurrentHealth(int attackStrength){
+        this.currentHealth -= attackStrength;
+
+        if (currentHealth < 0)
+        {
+            this.currentHealth = 0;
+        }
     }
-    public isAlive(){
-        return 1;
+    public bool isAlive(){
+        return currentHealth > 0;
     }
-    public getAttackRangePoints(){
-        return 1;
+
+    public int getAttackRangePoints(){
+        return this.attackRangePoints;
     }
-    public getAttackStrengthPoints(){
-        return 2;
+    public int getAttackStrengthPoints(){
+        return this.attackStrengthPoints;
     }
 
     // Utility functions
@@ -96,5 +115,10 @@ public class Unit : MonoBehaviour
         }
 
         moveUnit.setGridGenerator(generator);
+    }
+
+    internal string getUnitType()
+    {
+        return this.unitTypeString;
     }
 }

@@ -48,7 +48,7 @@ public class MoveUnit : MonoBehaviour
         {
             currentNode.setOccupyingUnit(null);
 
-            destinationNode.setOccupyingUnit(gameObject);
+            destinationNode.setOccupyingUnit(unit);
             unit.setCurrentNode(destinationNode);
 
             transform.position = destinationNode.WorldPosition;

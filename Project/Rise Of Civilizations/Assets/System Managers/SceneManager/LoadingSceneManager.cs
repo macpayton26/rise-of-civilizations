@@ -17,7 +17,7 @@ public class LoadingSceneManager : MonoBehaviour
         Debug.Log($"Waiting for {waitTime} seconds...");
         yield return new WaitForSeconds(waitTime);
 
-        GameSceneManager sceneManager = FindFirstObjectByType<GameSceneManager>();
+        GameSceneManager sceneManager = FindAnyObjectByType<GameSceneManager>();
         string targetScene = "MapGridScene";
 
         if (sceneManager != null)

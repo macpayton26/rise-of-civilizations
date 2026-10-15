@@ -17,8 +17,12 @@ public class ClosingSceneManager : MonoBehaviour
 
         yield return new WaitForSeconds(quitDelay);
 
+        #if UNITY_EDITOR
+        // Stop play mode in the Unity Editor
+        UnityEditor.EditorApplication.isPlaying = false;
+        #else
         // Quit application (works in builds)
         Application.Quit();
-
+        #endif
     }
 }

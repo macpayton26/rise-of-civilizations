@@ -3,7 +3,7 @@ using UnityEngine;
 public class GridPlacement : MonoBehaviour
 {
     [SerializeField] private GridGenerator gridGenerator;
-    [SerializeField] private Unit unitPrefab;
+    [SerializeField] private GameObject unitPrefab;
 
     internal void setGridGenerator(GridGenerator generator)
     {
@@ -12,16 +12,16 @@ public class GridPlacement : MonoBehaviour
 
     public void PlaceInitialUnits()
     {
-        PlaceUnit(unitPrefab, 2, 4);
+        PlaceUnit(Unit.UnitTypeEnum.Swordsman, 2, 4);
     }
 
-    internal bool PlaceUnit(Unit unitPrefab, int x, int y)
+    internal bool PlaceUnit(Unit.UnitTypeEnum newUnitType, int x, int y)
     {
         GridNode placementNode = getPlacementNode(x, y);
-        return PlaceUnit(unitPrefab, placementNode);
+        return PlaceUnit(newUnitType, placementNode);
     }
 
-    internal bool PlaceUnit(Unit unitPrefab, GridNode placementNode)
+    internal bool PlaceUnit(Unit.UnitTypeEnum newUnitType, GridNode placementNode)
     {
         if (placementNode == null)
         {
@@ -41,13 +41,28 @@ public class GridPlacement : MonoBehaviour
             return false;
         }
 
-        Unit newUnit = Instantiate(
+        /* Unit newUnit = Instantiate(
             unitPrefab,
+            placementNode.WorldPosition,
+            Quaternion.identity
+        ); */
+
+        //this.newUnit = newUnit;
+        Unit newUnit = new Unit(newUnitType, placementNode);
+
+        //newUnit.initializeUnit(placementNode, gridGenerator);
+        GameObject unitObject = Instantiate(
+            this.unitPrefab,
             placementNode.WorldPosition,
             Quaternion.identity
         );
 
-        newUnit.initializeUnit(placementNode, gridGenerator);
+        MoveUnit moveUnit = unitObject.GetComponent<MoveUnit>();
+        moveUnit.setUnit(newUnit);
+        newUnit.setMoveUnit(moveUnit);
+
+        placementNode.setOccupyingUnit(newUnit);
+        moveUnit.setGridGenerator(gridGenerator);
 
         return true;
     }

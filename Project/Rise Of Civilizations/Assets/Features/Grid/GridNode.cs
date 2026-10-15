@@ -19,7 +19,7 @@ public class GridNode
     public int movementCost;   //1 for grass, 2 for desert, 100 water (need boat)
     public bool isWalkable;
 
-    public GameObject occupyingUnit; // what unit is here
+    public Unit occupyingUnit; // what unit is here
     public GameObject POI; // what point of intrest is on tile Ex: Reasources, Forrest, Cave/Mine
     public BuildingBase placedBuilding; // what building is on tile
     public bool isOccupied => placedBuilding != null || occupyingUnit != null || POI != null; // Tracks if a unit, building, or POI is present
@@ -69,8 +69,8 @@ public class GridNode
     public void setWalkable(bool walk) {this.isWalkable = walk;}
     public bool getWalkable() {return this.isWalkable;}
 
-    public void setOccupyingUnit(GameObject Unit) {this.occupyingUnit = Unit;}
-    public GameObject getOccupyingUnit() {return this.occupyingUnit;}
+    public void setOccupyingUnit(Unit Unit) {this.occupyingUnit = Unit;}
+    public Unit getOccupyingUnit() {return this.occupyingUnit;}
 
     public void setPOI(GameObject poi) {this.POI = poi;}
     public GameObject getPOI() {return this.POI;}

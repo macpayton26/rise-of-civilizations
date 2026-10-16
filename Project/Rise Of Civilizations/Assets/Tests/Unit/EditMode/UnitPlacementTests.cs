@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using Unity.GraphToolkit.Editor;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -10,13 +11,9 @@ public class UnitPlacementTests
     private GameObject placementObject;
     private GridPlacement gridPlacement;
 
-    private GameObject unitObject;
-    private Unit unit;
-
     private GridNode node;
 
-    private GameObject placedUnitObject;
-    private GameObject existingUnitObject;
+    private GameObject unitPrefabObject;
 
     [SetUp]
     public void SetUp()
@@ -28,31 +25,30 @@ public class UnitPlacementTests
         gridPlacement = placementObject.AddComponent<GridPlacement>();
         gridPlacement.setGridGenerator(gridGenerator);
 
-        unitObject = new GameObject("Test Unit");
-        unit = unitObject.AddComponent<Unit>();
-        unitObject.AddComponent<MoveUnit>();
-
         node = new GridNode(
             5,
             5,
             new Vector3(5.5f, 5.5f, 0),
             TerrainType.Grass
         );
+
+        unitPrefabObject = new GameObject("Test Unit Prefab");
+        unitPrefabObject.AddComponent<MoveUnit>();
+        gridPlacement.setUnitPrefab(unitPrefabObject);
     }
 
     [Test]
     public void PlaceUnit_AssignsNodeAndOccupiesIt()
     {
-        bool placeUnitResult = gridPlacement.PlaceUnit(unit, node);
+        bool placeUnitResult = gridPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
 
-        placedUnitObject = node.getOccupyingUnit();
-        Unit placedUnit = placedUnitObject.GetComponent<Unit>();
+        Unit placedUnit = node.getOccupyingUnit();
 
         Assert.IsTrue(placeUnitResult);
         Assert.IsTrue(node.isOccupied);
-        Assert.AreSame(placedUnitObject, node.getOccupyingUnit());
+        Assert.IsNotNull(placedUnit);
         Assert.AreSame(node, placedUnit.getCurrentNode());
-        Assert.AreEqual(node.WorldPosition, placedUnitObject.transform.position);
+        Assert.AreEqual(node.WorldPosition, placedUnit.getMoveUnit().transform.position);
     }
 
     [Test]
@@ -63,7 +59,7 @@ public class UnitPlacementTests
             "Cannot place unit: GridNode does not exist."
         );
 
-        bool placeUnitResult = gridPlacement.PlaceUnit(unit, (GridNode)null);
+        bool placeUnitResult = gridPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, (GridNode)null);
 
         Assert.IsFalse(placeUnitResult);
     }
@@ -78,7 +74,7 @@ public class UnitPlacementTests
             $"Cannot place unit at ({node.X}, {node.Y}): GridNode is not walkable."
         );
 
-        bool placeUnitResult = gridPlacement.PlaceUnit(unit, node);
+        bool placeUnitResult = gridPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
 
         Assert.IsFalse(placeUnitResult);
         Assert.IsFalse(node.isOccupied);
@@ -88,38 +84,36 @@ public class UnitPlacementTests
     [Test]
     public void PlaceUnit_OccupiedNode_DoesNotPlaceUnit()
     {
-        existingUnitObject = new GameObject("ExistingUnit");
+        Unit existingUnit = new Unit(Unit.UnitTypeEnum.Swordsman, node);
 
-        node.setOccupyingUnit(existingUnitObject);
+        node.setOccupyingUnit(existingUnit);
 
         LogAssert.Expect(
             LogType.Error,
             $"Cannot place unit at ({node.X}, {node.Y}): GridNode is occupied by another unit."
         );
 
-        bool placeUnitResult = gridPlacement.PlaceUnit(unit, node);
+        bool placeUnitResult = gridPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
 
         Assert.IsFalse(placeUnitResult);
         Assert.IsTrue(node.isOccupied);
-        Assert.AreSame(existingUnitObject, node.getOccupyingUnit());
+        Assert.AreSame(existingUnit, node.getOccupyingUnit());
     }
 
     [TearDown]
     public void TearDown()
     {
-        if (existingUnitObject != null)
+        if (node.getOccupyingUnit() != null)
         {
-            Object.DestroyImmediate(existingUnitObject);
-        }
+            MoveUnit moveUnit = node.getOccupyingUnit().getMoveUnit();
 
-        if (placedUnitObject != null)
-        { 
-            Object.DestroyImmediate(placedUnitObject);
+            if (moveUnit != null)
+            {
+                Object.DestroyImmediate(moveUnit.gameObject);
+            }
         }
-
-        Object.DestroyImmediate(unitObject);
         Object.DestroyImmediate(placementObject);
         Object.DestroyImmediate(generatorObject);
-
+        Object.DestroyImmediate(unitPrefabObject);
     }
 }

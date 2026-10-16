@@ -17,6 +17,7 @@ public class TileSelectionManager : MonoBehaviour
     [SerializeField] private MovementRangeHighlightController movementRangeHighlight;
 
     private Unit selectedUnit;
+    private MoveUnit selectedMoveUnit;
     private MovementRangeCalculator rangeCalculator;
     private HashSet<GridNode> reachableNodes;
 
@@ -112,7 +113,7 @@ public class TileSelectionManager : MonoBehaviour
         else if (selectedUnit != null && reachableNodes.Contains(node))
         {
             // movement
-            MoveUnit moveUnit = selectedUnit.GetComponent<MoveUnit>();
+            MoveUnit moveUnit = selectedUnit.getMoveUnit();
             moveUnit.TryMove(node, rangeCalculator.GetMovementCostToNode(node));
         }
         else 
@@ -131,7 +132,7 @@ public class TileSelectionManager : MonoBehaviour
     {
         if (selectedUnit != null)
         {
-            MoveUnit moveUnit = selectedUnit.GetComponent<MoveUnit>();
+            MoveUnit moveUnit = selectedUnit.getMoveUnit();
             moveUnit.UnitMoved -= HandleUnitMoved;
 
             selectedUnit.setIsActive(false);
@@ -164,14 +165,14 @@ public class TileSelectionManager : MonoBehaviour
         {
             ClearSelectedUnit();
 
-            selectedUnit = node.getOccupyingUnit().GetComponent<Unit>();
+            selectedUnit = node.getOccupyingUnit();
             if (selectedUnit.getActiveMovementPoints() == 0)
             {
                 selectedUnit.resetActiveMovementPoints();
             }
             selectedUnit.setIsActive(true);
 
-            MoveUnit moveUnit = selectedUnit.GetComponent<MoveUnit>();
+            MoveUnit moveUnit = selectedUnit.getMoveUnit();
             moveUnit.UnitMoved += HandleUnitMoved;
 
             return true;

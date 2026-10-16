@@ -1,13 +1,14 @@
+using System;
 using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 
-public class Unit : MonoBehaviour
+public class Unit
 {
     // public int unitId -- needed to differentiate different units from each other
     private GridNode currentNode;
-    [SerializeField] private int totalMovementPoints; // split into total & available, with 0 <= available <= total
+    private int totalMovementPoints; // split into total & available, with 0 <= available <= total
     private int activeMovementPoints;
-    [SerializeField] private int ownerId;
+    private int ownerId;
     private bool isActive;
     private int totalHealth;
     private int currentHealth;
@@ -20,34 +21,61 @@ public class Unit : MonoBehaviour
         Cavalry
     }
     private string unitTypeString;
+    private MoveUnit moveUnit;
+
+    internal Unit(UnitTypeEnum unitType, GridNode currentNode)
+    {
+        this.currentNode = currentNode;
+        switch(unitType)
+        {
+            case UnitTypeEnum.Swordsman:
+                this.totalMovementPoints = 2;
+                this.totalHealth = 5;
+                this.attackRangePoints = 1;
+                this.attackStrengthPoints = 1;
+                this.unitTypeString = "Swordsman";
+                break;
+            case UnitTypeEnum.Archer:
+                this.totalMovementPoints = 2;
+                this.totalHealth = 3;
+                this.attackRangePoints = 2;
+                this.attackStrengthPoints = 2;
+                this.unitTypeString = "Archer";
+                break;
+            case UnitTypeEnum.Cavalry:
+                this.totalMovementPoints = 4;
+                this.totalHealth = 7;
+                this.attackRangePoints = 1;
+                this.attackStrengthPoints = 3;
+                this.unitTypeString = "Horsey Dude";
+                break;
+        }
+
+        this.activeMovementPoints = totalMovementPoints;
+        this.currentHealth = totalHealth;  
+    }
 
     // Getters and Setters
-    public GridNode getCurrentNode()
+    internal GridNode getCurrentNode()
     {
         return this.currentNode;
     }
-    public void setCurrentNode(GridNode node)
+    internal void setCurrentNode(GridNode node)
     {
         this.currentNode = node;
     }
 
-    public int getActiveMovementPoints()
+    internal int getActiveMovementPoints()
     {
         return this.activeMovementPoints;
     }
 
-    // maintained for testing
-    internal void setActiveMovementPoints(int activeMovementPoints)
-    {
-        this.activeMovementPoints = activeMovementPoints;        
-    }
-
-    public void resetActiveMovementPoints()
+    internal void resetActiveMovementPoints()
     {
         activeMovementPoints = totalMovementPoints;
     }
 
-    public void decreaseActiveMovementPoints(int movementCost)
+    internal void decreaseActiveMovementPoints(int movementCost)
     {
         activeMovementPoints -= movementCost;
 
@@ -89,7 +117,6 @@ public class Unit : MonoBehaviour
     public bool isAlive(){
         return currentHealth > 0;
     }
-
     public int getAttackRangePoints(){
         return this.attackRangePoints;
     }
@@ -97,9 +124,19 @@ public class Unit : MonoBehaviour
         return this.attackStrengthPoints;
     }
 
+    internal MoveUnit getMoveUnit()
+    {
+        return this.moveUnit;
+    }
+
+    internal void setMoveUnit(MoveUnit moveUnit)
+    {
+        this.moveUnit = moveUnit;
+    }
+
     // Utility functions
     // tracking Unit movement points
-    internal void initializeUnit(GridNode initialNode, GridGenerator generator)
+/*     internal void initializeUnit(GridNode initialNode, GridGenerator generator)
     {
         this.setCurrentNode(initialNode);
         this.activeMovementPoints = totalMovementPoints;
@@ -115,6 +152,26 @@ public class Unit : MonoBehaviour
         }
 
         moveUnit.setGridGenerator(generator);
+    } */
+
+    internal string getUnitTypeString()
+    {
+        return this.unitTypeString;
+    }
+
+    internal UnitTypeEnum getUnitType()
+    {
+        switch(this.unitTypeString)
+        {
+            case "Swordsman":
+                return UnitTypeEnum.Swordsman;
+            case "Archer":
+                return UnitTypeEnum.Archer;
+            case "Horsey Dude":
+                return UnitTypeEnum.Cavalry;
+        }
+
+        return UnitTypeEnum.Swordsman; // for clearing compile errors; how do I do this? possible throw exception?
     }
 
     internal string getUnitType()

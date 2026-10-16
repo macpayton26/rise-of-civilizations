@@ -41,16 +41,8 @@ public class GridPlacement : MonoBehaviour
             return false;
         }
 
-        /* Unit newUnit = Instantiate(
-            unitPrefab,
-            placementNode.WorldPosition,
-            Quaternion.identity
-        ); */
-
-        //this.newUnit = newUnit;
         Unit newUnit = new Unit(newUnitType, placementNode);
 
-        //newUnit.initializeUnit(placementNode, gridGenerator);
         GameObject unitObject = Instantiate(
             this.unitPrefab,
             placementNode.WorldPosition,
@@ -75,4 +67,8 @@ public class GridPlacement : MonoBehaviour
         return placementNode;
     }
 
+    internal void setUnitPrefab(GameObject prefab)
+    {
+        this.unitPrefab = prefab;
+    }
 }

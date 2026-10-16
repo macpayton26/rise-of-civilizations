@@ -1,3 +1,4 @@
+using System;
 using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 
@@ -153,8 +154,23 @@ public class Unit
         moveUnit.setGridGenerator(generator);
     } */
 
-    internal string getUnitType()
+    internal string getUnitTypeString()
     {
         return this.unitTypeString;
+    }
+
+    internal UnitTypeEnum getUnitType()
+    {
+        switch(this.unitTypeString)
+        {
+            case "Swordsman":
+                return UnitTypeEnum.Swordsman;
+            case "Archer":
+                return UnitTypeEnum.Archer;
+            case "Horsey Dude":
+                return UnitTypeEnum.Cavalry;
+        }
+
+        return UnitTypeEnum.Swordsman; // for clearing compile errors; how do I do this? possible throw exception?
     }
 }

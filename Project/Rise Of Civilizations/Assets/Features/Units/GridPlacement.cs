@@ -16,6 +16,7 @@ public class GridPlacement : MonoBehaviour
     {
         PlaceUnit(Unit.UnitTypeEnum.Swordsman, 2, 4);
         PlaceUnit(Unit.UnitTypeEnum.Cavalry, 5, 5);
+        PlaceUnit(Unit.UnitTypeEnum.Archer, 11, 10);
     }
 
     internal bool PlaceUnit(Unit.UnitTypeEnum newUnitType, int x, int y)

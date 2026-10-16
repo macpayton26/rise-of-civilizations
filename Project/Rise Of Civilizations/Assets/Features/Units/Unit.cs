@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class Unit
 {
-    // public int unitId -- needed to differentiate different units from each other
     private GridNode currentNode;
     private int totalMovementPoints; // split into total & available, with 0 <= available <= total
     private int activeMovementPoints;
@@ -55,7 +54,6 @@ public class Unit
         this.currentHealth = totalHealth;  
     }
 
-    // Getters and Setters
     internal GridNode getCurrentNode()
     {
         return this.currentNode;
@@ -134,26 +132,6 @@ public class Unit
         this.moveUnit = moveUnit;
     }
 
-    // Utility functions
-    // tracking Unit movement points
-/*     internal void initializeUnit(GridNode initialNode, GridGenerator generator)
-    {
-        this.setCurrentNode(initialNode);
-        this.activeMovementPoints = totalMovementPoints;
-        
-        initialNode.setOccupyingUnit(this.gameObject);
-
-        MoveUnit moveUnit = this.GetComponent<MoveUnit>();
-
-        if (moveUnit == null)
-        {
-            Debug.LogError("Error: This unit prefab does not have a MoveUnit component");
-            return;
-        }
-
-        moveUnit.setGridGenerator(generator);
-    } */
-
     internal string getUnitTypeString()
     {
         return this.unitTypeString;
@@ -172,10 +150,5 @@ public class Unit
         }
 
         return UnitTypeEnum.Swordsman; // for clearing compile errors; how do I do this? possible throw exception?
-    }
-
-    internal string getUnitType()
-    {
-        return this.unitTypeString;
     }
 }

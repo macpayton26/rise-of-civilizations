@@ -13,8 +13,7 @@ public class MovementRangeCalculatorTests_OneMovementPoint
     Dictionary<Vector3Int, GridNode> grid;
     TestGridProvider gridProvider;
     List<Vector3Int> excludedNodes;
-
-    GameObject occupyingUnitObject;
+    Unit occupyingUnit;
 
     [SetUp]
     public void SetUp()
@@ -95,8 +94,10 @@ public class MovementRangeCalculatorTests_OneMovementPoint
     {
         // Test-specific setup
         Vector3Int occupiedPosition = new Vector3Int(0, 1, 0);
-        occupyingUnitObject = new GameObject("Occupying Unit");
-        grid[occupiedPosition].setOccupyingUnit(occupyingUnitObject);
+        GridNode occupiedNode = grid[occupiedPosition];
+
+        occupyingUnit = new Unit(Unit.UnitTypeEnum.Swordsman, occupiedNode);
+        occupiedNode.setOccupyingUnit(occupyingUnit);
         excludedNodes.Add(occupiedPosition);
 
         HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 1);
@@ -125,10 +126,6 @@ public class MovementRangeCalculatorTests_OneMovementPoint
     [TearDown]
     public void TearDown()
     {
-        if (occupyingUnitObject != null)
-        {
-            Object.DestroyImmediate(occupyingUnitObject);
-        }
     }
 
     private HashSet<GridNode> GetExpectedReachableNodes_Excluding(List<Vector3Int> excludedNodes)

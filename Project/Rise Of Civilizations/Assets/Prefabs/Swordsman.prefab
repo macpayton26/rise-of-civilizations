@@ -126,7 +126,7 @@ GameObject:
   - component: {fileID: 1681987971219300884}
   - component: {fileID: 5452855901080085998}
   m_Layer: 0
-  m_Name: Warrior
+  m_Name: Swordsman
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

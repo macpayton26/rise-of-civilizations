@@ -34,7 +34,7 @@ public class UnitPlacementTests
 
         unitPrefabObject = new GameObject("Test Unit Prefab");
         unitPrefabObject.AddComponent<MoveUnit>();
-        gridPlacement.setUnitPrefab(unitPrefabObject);
+        gridPlacement.setUnitPrefab(Unit.UnitTypeEnum.Swordsman, unitPrefabObject);
     }
 
     [Test]

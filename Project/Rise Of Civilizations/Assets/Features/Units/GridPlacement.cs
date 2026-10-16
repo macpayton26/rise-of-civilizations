@@ -3,7 +3,9 @@ using UnityEngine;
 public class GridPlacement : MonoBehaviour
 {
     [SerializeField] private GridGenerator gridGenerator;
-    [SerializeField] private GameObject unitPrefab;
+    [SerializeField] private GameObject swordsmanPrefab;
+    [SerializeField] private GameObject archerPrefab;
+    [SerializeField] private GameObject cavalryPrefab;
 
     internal void setGridGenerator(GridGenerator generator)
     {
@@ -13,6 +15,7 @@ public class GridPlacement : MonoBehaviour
     public void PlaceInitialUnits()
     {
         PlaceUnit(Unit.UnitTypeEnum.Swordsman, 2, 4);
+        PlaceUnit(Unit.UnitTypeEnum.Cavalry, 5, 5);
     }
 
     internal bool PlaceUnit(Unit.UnitTypeEnum newUnitType, int x, int y)
@@ -42,9 +45,16 @@ public class GridPlacement : MonoBehaviour
         }
 
         Unit newUnit = new Unit(newUnitType, placementNode);
+        GameObject unitPrefab = getPrefabForUnitType(newUnitType);
+
+        if (unitPrefab == null)
+        {
+            Debug.LogError($"No prefab exists for unit type: {newUnitType}");
+            return false;
+        }
 
         GameObject unitObject = Instantiate(
-            this.unitPrefab,
+            unitPrefab,
             placementNode.WorldPosition,
             Quaternion.identity
         );
@@ -67,8 +77,32 @@ public class GridPlacement : MonoBehaviour
         return placementNode;
     }
 
-    internal void setUnitPrefab(GameObject prefab)
+    internal void setUnitPrefab(Unit.UnitTypeEnum unitType, GameObject prefab)
     {
-        this.unitPrefab = prefab;
+        switch(unitType)
+        {
+            case Unit.UnitTypeEnum.Swordsman:
+                swordsmanPrefab = prefab;
+                break;
+            case Unit.UnitTypeEnum.Archer:
+                archerPrefab = prefab;
+                break;
+            case Unit.UnitTypeEnum.Cavalry:
+                cavalryPrefab = prefab;
+                break;
+        }
+    }
+
+    private GameObject getPrefabForUnitType(Unit.UnitTypeEnum unitType)
+    {
+        switch (unitType)
+        {
+            case Unit.UnitTypeEnum.Swordsman: return swordsmanPrefab;
+            case Unit.UnitTypeEnum.Archer: return archerPrefab;
+            case Unit.UnitTypeEnum.Cavalry: return cavalryPrefab;
+            default:
+                Debug.LogError($"Unknown unit type: {unitType}");
+                return null;
+        }
     }
 }

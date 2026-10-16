@@ -8,12 +8,6 @@ public class MoveUnit : MonoBehaviour
     private Unit unit;
     internal event Action UnitMoved;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        unit = GetComponent<Unit>();
-    }
-
     internal void setGridGenerator(GridGenerator gridGenerator)
     {
         this.gridGenerator = gridGenerator;

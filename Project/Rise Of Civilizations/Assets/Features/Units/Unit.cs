@@ -99,7 +99,7 @@ public class Unit
     }
 
     public int getCurrentHealth(){
-            return this.currentHealth;
+        return this.currentHealth;
     }
     public void resetCurrentHealth(){
         this.currentHealth = totalHealth;
@@ -115,9 +115,11 @@ public class Unit
     public bool isAlive(){
         return currentHealth > 0;
     }
+
     public int getAttackRangePoints(){
         return this.attackRangePoints;
     }
+
     public int getAttackStrengthPoints(){
         return this.attackStrengthPoints;
     }

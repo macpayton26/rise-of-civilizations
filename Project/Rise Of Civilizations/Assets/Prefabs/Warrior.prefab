@@ -124,7 +124,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1681987971219300884}
-  - component: {fileID: 5599147586069559818}
   - component: {fileID: 5452855901080085998}
   m_Layer: 0
   m_Name: Warrior
@@ -149,20 +148,6 @@ Transform:
   - {fileID: 6696753680267198875}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5599147586069559818
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9212371140615493716}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 344f41f856a55f1499b8890370f23f82, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: RiseOfCivilizations::Unit
-  totalMovementPoints: 2
-  ownerId: 0
 --- !u!114 &5452855901080085998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175,5 +160,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84c8b52b2a6be9848a6465db9b244f37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: RiseOfCivilizations::MoveUnit
-  moveUnitAction: {fileID: 6834746367663927359, guid: 64d23cd0faa4e1a4383aa9b5963c1ae8, type: 3}
   gridGenerator: {fileID: 0}

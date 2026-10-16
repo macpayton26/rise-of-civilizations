@@ -3,22 +3,11 @@ using UnityEngine;
 
 public class CanMoveTests
 {
-
-    private MoveUnit moveUnit;
-
-    private GameObject unitObject;
-    private Unit unit;
-
-    private GameObject occupyingUnitObject;
-
     private GridNode destinationNode;
 
     [SetUp]
     public void SetUp()
     {
-        unitObject = new GameObject("Test Unit");
-        moveUnit = unitObject.AddComponent<MoveUnit>();
-
         destinationNode = new GridNode(
             5,
             5,
@@ -49,29 +38,23 @@ public class CanMoveTests
     [Test]
     public void CanMove_OccupiedNode()
     {
-        occupyingUnitObject = new GameObject("Occupying Unit");
-        destinationNode.setOccupyingUnit(occupyingUnitObject);
+        Unit occupyingUnit = new Unit(Unit.UnitTypeEnum.Swordsman, destinationNode);
+        destinationNode.setOccupyingUnit(occupyingUnit);
         Assert.IsFalse(MoveUnit.CanMove(destinationNode));
     }
 
     [TearDown]
     public void TearDown()
     {
-        if (occupyingUnitObject != null)
-        {
-            Object.DestroyImmediate(occupyingUnitObject);
-        }
-
-        Object.DestroyImmediate(unitObject);
     }
 }
 
 public class ValidMovementStateTests
 {
-    GridNode oldNode;
-    GridNode destinationNode;
+    private GridNode oldNode;
+    private GridNode destinationNode;
 
-    private GameObject unitObject;
+    private GameObject moveUnitObject;
     private Unit unit;
 
     private MoveUnit moveUnit;
@@ -79,13 +62,6 @@ public class ValidMovementStateTests
     [SetUp]
     public void SetUp()
     {
-        unitObject = new GameObject("Test Unit");
-        unit = unitObject.AddComponent<Unit>();
-        moveUnit = unitObject.AddComponent<MoveUnit>();
-        unit.setActiveMovementPoints(2);
-
-        moveUnit.setUnit(unit);
-
         oldNode = new GridNode(
             5, 
             4, 
@@ -100,9 +76,16 @@ public class ValidMovementStateTests
             TerrainType.Grass
         );
 
-        unit.setCurrentNode(oldNode);
-        oldNode.setOccupyingUnit(unitObject);
-        unitObject.transform.position = oldNode.WorldPosition;
+        moveUnitObject = new GameObject("Test Unit for MoveUnit");
+        moveUnitObject.transform.position = oldNode.WorldPosition;
+        moveUnit = moveUnitObject.AddComponent<MoveUnit>();
+
+        unit = new Unit(Unit.UnitTypeEnum.Swordsman, oldNode);
+
+        moveUnit.setUnit(unit);
+        unit.setMoveUnit(moveUnit);
+
+        oldNode.setOccupyingUnit(unit);
     }
 
     [Test]
@@ -134,7 +117,7 @@ public class ValidMovementStateTests
     {
         bool tryMove = moveUnit.TryMove(destinationNode);
         Assert.IsTrue(tryMove);
-        Assert.AreSame(unitObject, destinationNode.getOccupyingUnit());
+        Assert.AreSame(unit, destinationNode.getOccupyingUnit());
     }
 
     [Test]
@@ -156,31 +139,24 @@ public class ValidMovementStateTests
     [TearDown]
     public void TearDown()
     {
-        Object.DestroyImmediate(unitObject);
+        Object.DestroyImmediate(moveUnitObject);
     }
 }
 
 public class InvalidMovementStateTests
 {
-    GridNode oldNode;
-    GridNode destinationNode;
+    private GridNode oldNode;
+    private GridNode destinationNode;
 
-    private GameObject unitObject;
+    private GameObject moveUnitObject;
     private Unit unit;
-
     private MoveUnit moveUnit;
 
-    private GameObject occupyingUnitObject;
+    private Unit occupyingUnit;
 
     [SetUp]
     public void SetUp()
     {
-        unitObject = new GameObject("Test Unit");
-        unit = unitObject.AddComponent<Unit>();
-        moveUnit = unitObject.AddComponent<MoveUnit>();
-
-        moveUnit.setUnit(unit);
-
         oldNode = new GridNode(
             5, 
             4, 
@@ -195,9 +171,15 @@ public class InvalidMovementStateTests
             TerrainType.Grass
         );
 
-        unit.setCurrentNode(oldNode);
-        oldNode.setOccupyingUnit(unitObject);
-        unitObject.transform.position = oldNode.WorldPosition;
+        moveUnitObject = new GameObject("Test Unit for MoveUnit");
+        moveUnitObject.transform.position = oldNode.WorldPosition;
+        moveUnit = moveUnitObject.AddComponent<MoveUnit>();
+
+        unit = new Unit(Unit.UnitTypeEnum.Swordsman, oldNode);
+        moveUnit.setUnit(unit);
+        unit.setMoveUnit(moveUnit);
+
+        oldNode.setOccupyingUnit(unit);
     }
 
     [Test]
@@ -208,7 +190,7 @@ public class InvalidMovementStateTests
         Assert.IsFalse(tryMove);
 
         Assert.IsTrue(oldNode.isOccupied);
-        Assert.AreSame(unitObject, oldNode.getOccupyingUnit());
+        Assert.AreSame(unit, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
         Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
@@ -223,7 +205,7 @@ public class InvalidMovementStateTests
         Assert.IsFalse(tryMove);
 
         Assert.IsTrue(oldNode.isOccupied);
-        Assert.AreSame(unitObject, oldNode.getOccupyingUnit());
+        Assert.AreSame(unit, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
         Assert.IsFalse(destinationNode.isOccupied);
@@ -235,19 +217,19 @@ public class InvalidMovementStateTests
     [Test]
     public void InvalidMovementState_DestinationOccupied()
     {
-        occupyingUnitObject = new GameObject("Occupying Unit Object");
-        destinationNode.setOccupyingUnit(occupyingUnitObject);
+        occupyingUnit = new Unit(Unit.UnitTypeEnum.Swordsman, destinationNode);
+        destinationNode.setOccupyingUnit(occupyingUnit);
 
         bool tryMove = moveUnit.TryMove(destinationNode);
 
         Assert.IsFalse(tryMove);
 
         Assert.IsTrue(oldNode.isOccupied);
-        Assert.AreSame(unitObject, oldNode.getOccupyingUnit());
+        Assert.AreSame(unit, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
         Assert.IsTrue(destinationNode.isOccupied);
-        Assert.AreSame(occupyingUnitObject, destinationNode.getOccupyingUnit());
+        Assert.AreSame(occupyingUnit, destinationNode.getOccupyingUnit());
 
         Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
     }
@@ -255,12 +237,7 @@ public class InvalidMovementStateTests
     [TearDown]
     public void TearDown()
     {
-        if (occupyingUnitObject != null)
-        {
-            Object.DestroyImmediate(occupyingUnitObject);
-        }
-
-        Object.DestroyImmediate(unitObject);
+        Object.DestroyImmediate(moveUnitObject);
     }
 }
 
@@ -277,14 +254,14 @@ public class SingleSquareMovementTests
     private static readonly Vector3Int LEFT = new Vector3Int(-1, 0, 0);
     private static readonly Vector3Int UP_LEFT = new Vector3Int(-1, 1, 0);
 
-    private GameObject unitObject;
+    private GameObject moveUnitObject;
     private MoveUnit moveUnit;
 
     [SetUp]
     public void SetUp()
     {
-        unitObject = new GameObject("Unit");
-        moveUnit = unitObject.AddComponent<MoveUnit>();
+        moveUnitObject = new GameObject("Unit");
+        moveUnit = moveUnitObject.AddComponent<MoveUnit>();
     }
 
     [Test]
@@ -346,6 +323,6 @@ public class SingleSquareMovementTests
     [TearDown]
     public void TearDown()
     {
-        Object.DestroyImmediate(unitObject);
+        Object.DestroyImmediate(moveUnitObject);
     }
 }

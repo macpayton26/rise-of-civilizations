@@ -31,21 +31,20 @@ public class Player
         this.totalUnitsOwned = 0;
     }
     // getters and setters
-    // should the getters be public ?? im having issues with the test file with internal and private
     internal void setplayerID(int id){ this.playerID = id;}
-    public int getplayerID() {return this.playerID;}
+    internal int getplayerID() {return this.playerID;}
 
     internal void setisActive(bool active){ this.isActive = active;}
-    public bool getisActive(){ return this.isActive;}
+    internal bool getisActive(){ return this.isActive;}
 
     internal void setTotalWood(int total){ this.totalWood = total;}
-    public int getTotalWood(){ return this.totalWood;}
+    internal int getTotalWood(){ return this.totalWood;}
 
     internal void setTotalRocks(int total){ this.totalRocks = total;}
-    public int getTotalRocks(){ return this.totalRocks;}
+    internal int getTotalRocks(){ return this.totalRocks;}
 
     internal void setTotalUnits(int total){ this.totalUnitsOwned = total;}
-    public int getTotalUnits(){ return this.totalUnitsOwned;}
+    internal int getTotalUnits(){ return this.totalUnitsOwned;}
 
     
     // removing or adding resources from player object using string parameter and validating amount being withdrawn

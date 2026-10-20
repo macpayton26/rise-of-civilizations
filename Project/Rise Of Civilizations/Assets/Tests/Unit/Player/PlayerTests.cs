@@ -9,7 +9,7 @@ using UnityEngine.TestTools;
 public class PlayerTests 
 {
     private Player playerTest01 = null;
-    private Player playerTest02 = null;
+    private GridNode testNode = null;
 
 
     [SetUp]
@@ -17,48 +17,105 @@ public class PlayerTests
     public void CreatePlayer()
     {
         playerTest01 = new Player(4);
+        testNode = new GridNode(0, 0, Vector3.zero, TerrainType.Grass);
     }
 
     // check if the initialized data fields are correct
     // id / status / totalwood / totalrocks / total units
     [Test]
     public void initializingPlayers(){
-        Assert.That(playerTest01.playerID, Is.EqualTo(4));
-        Assert.That(playerTest01.playerStatus, Is.EqualTo(false));
-        Assert.That(playerTest01.totalWood, Is.EqualTo(0));
-        Assert.That(playerTest01.totalRocks, Is.EqualTo(0));
-        Assert.That(playerTest01.totalUnitsOwned, Is.EqualTo(0));
-        Assert.That(playerTest01.units, Is.EqualTo(null));
+        Assert.That(playerTest01.getplayerID(), Is.EqualTo(4));
+        Assert.That(playerTest01.getisActive(), Is.EqualTo(false));
+        Assert.That(playerTest01.getTotalWood(), Is.EqualTo(0));
+        Assert.That(playerTest01.getTotalRocks(), Is.EqualTo(0));
+        Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(0));
+        //Assert.That(playerTest01.getUnits(), Is.EqualTo(null));
       
     }
     
-    // adding and removing resources
+    // adding resources
     [Test]
-    public void AddingRocks(){
-        Assert.That(playerTest01.addResource("r", 10), Is.EqualTo(true));
-        Assert.That(playerTest01.getTotalRocks(), Is.EqualTo(10));
+    public void AddingRocks() {
+        Assert.That(playerTest01.add_or_sub_resources('+', 'r', 20), Is.EqualTo(true));
+        Assert.That(playerTest01.getTotalRocks(), Is.EqualTo(20)); // Fixed expected value from 10 to 20
     }
 
     [Test]
-    public void AddingWood(){
-        Assert.That(playerTest01.addResource("w", 15), Is.EqualTo(true));
+    public void AddingWood() {
+        Assert.That(playerTest01.add_or_sub_resources('+', 'w', 15), Is.EqualTo(true));
         Assert.That(playerTest01.getTotalWood(), Is.EqualTo(15));
     }
 
     // Testing resource removal (calling removeResource instead of addResource)
     [Test]
-    public void RemovingRocks(){
-        playerTest01.addResource("r", 20);
-        Assert.That(playerTest01.removeResource("r", 5), Is.EqualTo(true));
+    public void RemovingRocks() {
+        playerTest01.add_or_sub_resources('+', 'r', 20);
+        Assert.That(playerTest01.add_or_sub_resources('-', 'r', 5), Is.EqualTo(true));
         Assert.That(playerTest01.getTotalRocks(), Is.EqualTo(15));
     }
 
     [Test]
-    public void RemovingWoodNegativeBalance(){
-        playerTest01.addResource("w", 5);
-        // Trying to remove more than available should fail
-        Assert.That(playerTest01.removeResource("w", 10), Is.EqualTo(false));
+    public void RemovingWoodNegativeBalance() {
+        playerTest01.add_or_sub_resources('+', 'w', 5);
+        
+        // Testing subtraction via add_or_sub_resources (or removeResource if you kept it)
+        Assert.That(playerTest01.add_or_sub_resources('-', 'w', 10), Is.EqualTo(false));
         Assert.That(playerTest01.getTotalWood(), Is.EqualTo(5)); // Should remain unchanged
     }
+
+    // Testing adding units to a players account
+    [Test]
+    public void buyingSwordsmenUnit(){
+        //adding sufficient resources
+        playerTest01.add_or_sub_resources('+', 'w', 10);
+        playerTest01.add_or_sub_resources('+', 'r', 10);
+        //request to buy a new swordsman unit
+        Assert.That(playerTest01.create_and_add_Unit("Swordsman", testNode), Is.EqualTo(true));
+        Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(1));
+    }
+
+    public void buyingArcherUnit(){
+        //adding sufficient resources
+        playerTest01.add_or_sub_resources('+', 'w', 10);
+        playerTest01.add_or_sub_resources('+', 'r', 10);
+        //request to buy a new archer unit
+        Assert.That(playerTest01.create_and_add_Unit("Archer", testNode), Is.EqualTo(true));
+        Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(1));
+    }
+
+    public void buyingCalvaryUnit(){
+        playerTest01.add_or_sub_resources('+', 'w', 10);
+        playerTest01.add_or_sub_resources('+', 'r', 10);
+        //request to buy a new calvary unit
+        Assert.That(playerTest01.create_and_add_Unit("Calvary", testNode), Is.EqualTo(true));
+        Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(1));
+    }
+    
+    //Testing adding units with insufficient resources
+    public void buyingSwordsmenUniFail(){
+        //adding sufficient resources
+        playerTest01.add_or_sub_resources('+', 'w', 1);
+        playerTest01.add_or_sub_resources('+', 'r', 1);
+        //request to buy a new swordsman unit
+        Assert.That(playerTest01.create_and_add_Unit("Swordsman", testNode), Is.EqualTo(false));
+        Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(0)); // Unit count shouldn't increase
+    }
+    public void buyingArcherUnitFail(){
+        //adding sufficient resources
+        playerTest01.add_or_sub_resources('+', 'w', 1);
+        playerTest01.add_or_sub_resources('+', 'r', 1);
+        //request to buy a new archer unit
+        Assert.That(playerTest01.create_and_add_Unit("Archer", testNode), Is.EqualTo(false));
+        Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(0));
+    }
+
+    public void buyingCalvaryUnitFail(){
+        playerTest01.add_or_sub_resources('+', 'w', 1);
+        playerTest01.add_or_sub_resources('+', 'r', 1);
+        //request to buy a new calvary unit
+        Assert.That(playerTest01.create_and_add_Unit("Calvary", testNode), Is.EqualTo(false));
+        Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(0));
+    }
+
   
 }

@@ -83,6 +83,11 @@ public class Unit
         }
     }
 
+
+    internal void setOwnerId(int id){
+         this.ownerId = id;
+    }
+    
     public int getOwnerId()
     {
         return this.ownerId;

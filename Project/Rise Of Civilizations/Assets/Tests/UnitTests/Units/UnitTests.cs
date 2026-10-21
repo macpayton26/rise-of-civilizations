@@ -207,14 +207,70 @@ public class Unit_CavalryInitializationTests
 public class UnitFunctionTests
 {
     private Unit unit;
+    private GridNode node;
+
+    [SetUp]
+    public void SetUp()
+    {
+        node = new GridNode(1, 1, new Vector3(1.0f, 1.0f, 0.0f), TerrainType.Grass);
+        unit = new Unit(Unit.UnitTypeEnum.Cavalry, node);
+    }
+
+    [Test]
+    public void decreaseActiveMovementPointsTest()
+    {
+        unit.decreaseActiveMovementPoints(2);
+        Assert.AreEqual(2, unit.getActiveMovementPoints());
+    }
 
     [Test]
     public void resetActiveMovementPointsTest()
     {
+        unit.decreaseActiveMovementPoints(2);
+        Assert.AreEqual(2, unit.getActiveMovementPoints());
+
         unit.resetActiveMovementPoints();
-        Assert.IsTrue(false);
+        Assert.AreEqual(4, unit.getActiveMovementPoints());        
     }
 
-    // decrease activeMovementPoints;
-    // decreaseCurrentHealth / resetCurrentHealth / isAlive
+    [Test]
+    public void decreaseActiveMovementPoints_PastZero()
+    {
+        unit.decreaseActiveMovementPoints(5);
+        Assert.AreEqual(0, unit.getActiveMovementPoints());
+    }
+
+    [Test]
+    public void isAliveTest()
+    {
+        Assert.IsTrue(unit.isAlive());
+    }
+
+    [Test]
+    public void decreaseCurrentHealthTest()
+    {
+        unit.decreaseCurrentHealth(3);
+        Assert.AreEqual(4, unit.getCurrentHealth());
+        Assert.IsTrue(unit.isAlive());
+    }
+
+    [Test]
+    public void resetCurrentHealthTest()
+    {
+        unit.decreaseCurrentHealth(3);
+        Assert.AreEqual(4, unit.getCurrentHealth());
+        Assert.IsTrue(unit.isAlive());
+
+        unit.resetCurrentHealth();
+        Assert.AreEqual(7, unit.getCurrentHealth());
+        Assert.IsTrue(unit.isAlive());
+    }
+
+    [Test]
+    public void decreaseCurrentHealth_PastZero()
+    {
+        unit.decreaseCurrentHealth(8);
+        Assert.AreEqual(0, unit.getCurrentHealth());
+        Assert.IsFalse(unit.isAlive());
+    }
 }

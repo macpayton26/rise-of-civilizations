@@ -362,7 +362,63 @@ public class MovementRangeCalculator_FourMovementPoints
     [Test]
     public void GetReachableNodes_FourMovementPoints_MixedTerrain()
     {
-        Assert.IsTrue(false);
+        Vector3Int[] mountainPositions = 
+        {
+            new Vector3Int(3, 3, 0),
+            new Vector3Int(6, 3, 0),
+            new Vector3Int(3, 6, 0),
+            new Vector3Int(6, 6, 0)
+        };
+        foreach(Vector3Int pos in mountainPositions)
+        {
+            grid[pos] = new GridNode(pos.x, pos.y, pos, TerrainType.Mountain);
+            excludedNodes.Add(pos);
+        }
+
+        Vector3Int[] waterPositions =
+        {
+            new Vector3Int(2, 2, 0),
+            new Vector3Int(5, 2, 0),
+            new Vector3Int(2, 5, 0),
+            new Vector3Int(5, 5, 0)
+        };
+        foreach(Vector3Int pos in waterPositions)
+        {
+            grid[pos] = new GridNode(pos.x, pos.y, pos, TerrainType.Water);
+            excludedNodes.Add(pos);
+        }
+
+        Vector3Int[] desertPositions =
+        {
+            new Vector3Int(3, 1, 0), new Vector3Int(5, 1, 0),
+            new Vector3Int(3, 2, 0), new Vector3Int(6, 2, 0),
+            new Vector3Int(1, 3, 0), new Vector3Int(2, 3, 0), new Vector3Int(5, 3, 0), new Vector3Int(7, 3, 0),
+            new Vector3Int(1, 5, 0), new Vector3Int(3, 5, 0), new Vector3Int(6, 5, 0), new Vector3Int(7, 5, 0),
+            new Vector3Int(2, 6, 0), new Vector3Int(5, 6, 0),
+            new Vector3Int(3, 7, 0), new Vector3Int(5, 7, 0)
+        };
+        foreach(Vector3Int pos in desertPositions)
+        {
+            grid[pos] = new GridNode(pos.x, pos.y, pos, TerrainType.Desert);
+        }
+
+        Vector3Int[] additionalUnreachablePositions =
+        {
+            new Vector3Int(0, 0, 0), new Vector3Int(1, 0, 0), new Vector3Int(2, 0, 0), new Vector3Int(6, 0, 0), new Vector3Int(7, 0, 0), new Vector3Int(8, 0, 0),
+            new Vector3Int(0, 1, 0), new Vector3Int(1, 1, 0), new Vector3Int(6, 1, 0), new Vector3Int(7, 1, 0), new Vector3Int(8, 1, 0),
+            new Vector3Int(0, 2, 0), new Vector3Int(7, 2, 0), new Vector3Int(8, 2, 0),
+            new Vector3Int(0, 6, 0), new Vector3Int(1, 6, 0), new Vector3Int(8, 6, 0),
+            new Vector3Int(0, 7, 0), new Vector3Int(1, 7, 0), new Vector3Int(2, 7, 0), new Vector3Int(7, 7, 0), new Vector3Int(8, 7, 0),
+            new Vector3Int(0, 8, 0), new Vector3Int(1, 8, 0), new Vector3Int(2, 8, 0), new Vector3Int(6, 8, 0), new Vector3Int(7, 8, 0), new Vector3Int(8, 8, 0)
+        };
+        foreach (Vector3Int pos in additionalUnreachablePositions)
+        {
+            excludedNodes.Add(pos);
+        }
+
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 4);
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
     }
 
     [TearDown]

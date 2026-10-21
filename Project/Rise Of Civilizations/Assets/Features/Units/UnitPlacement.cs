@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class GridPlacement : MonoBehaviour
+public class UnitPlacement : MonoBehaviour
 {
     [SerializeField] private GridGenerator gridGenerator;
     [SerializeField] private GameObject swordsmanPrefab;

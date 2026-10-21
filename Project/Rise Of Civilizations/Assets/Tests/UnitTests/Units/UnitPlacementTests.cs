@@ -9,7 +9,7 @@ public class UnitPlacementTests
     private GridGenerator gridGenerator;
 
     private GameObject placementObject;
-    private GridPlacement gridPlacement;
+    private UnitPlacement unitPlacement;
 
     private GridNode node;
 
@@ -22,8 +22,8 @@ public class UnitPlacementTests
         gridGenerator = generatorObject.AddComponent<GridGenerator>();
 
         placementObject = new GameObject("Test GridPlacement");
-        gridPlacement = placementObject.AddComponent<GridPlacement>();
-        gridPlacement.setGridGenerator(gridGenerator);
+        unitPlacement = placementObject.AddComponent<UnitPlacement>();
+        unitPlacement.setGridGenerator(gridGenerator);
 
         node = new GridNode(
             5,
@@ -34,13 +34,13 @@ public class UnitPlacementTests
 
         unitPrefabObject = new GameObject("Test Unit Prefab");
         unitPrefabObject.AddComponent<MoveUnit>();
-        gridPlacement.setUnitPrefab(Unit.UnitTypeEnum.Swordsman, unitPrefabObject);
+        unitPlacement.setUnitPrefab(Unit.UnitTypeEnum.Swordsman, unitPrefabObject);
     }
 
     [Test]
     public void PlaceUnit_AssignsNodeAndOccupiesIt()
     {
-        bool placeUnitResult = gridPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
+        bool placeUnitResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
 
         Unit placedUnit = node.getOccupyingUnit();
 
@@ -59,7 +59,7 @@ public class UnitPlacementTests
             "Cannot place unit: GridNode does not exist."
         );
 
-        bool placeUnitResult = gridPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, (GridNode)null);
+        bool placeUnitResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, (GridNode)null);
 
         Assert.IsFalse(placeUnitResult);
     }
@@ -74,7 +74,7 @@ public class UnitPlacementTests
             $"Cannot place unit at ({node.X}, {node.Y}): GridNode is not walkable."
         );
 
-        bool placeUnitResult = gridPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
+        bool placeUnitResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
 
         Assert.IsFalse(placeUnitResult);
         Assert.IsFalse(node.isOccupied);
@@ -93,7 +93,7 @@ public class UnitPlacementTests
             $"Cannot place unit at ({node.X}, {node.Y}): GridNode is occupied by another unit."
         );
 
-        bool placeUnitResult = gridPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
+        bool placeUnitResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
 
         Assert.IsFalse(placeUnitResult);
         Assert.IsTrue(node.isOccupied);

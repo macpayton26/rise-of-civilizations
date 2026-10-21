@@ -786,7 +786,7 @@ GameObject:
   - component: {fileID: 1019880707}
   - component: {fileID: 1019880706}
   m_Layer: 0
-  m_Name: GridPlacement
+  m_Name: UnitPlacement
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -888,7 +888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartupManager
   gridGenerator: {fileID: 1358628433}
-  gridPlacement: {fileID: 1019880706}
+  unitPlacement: {fileID: 0}
   buildingManager: {fileID: 1038666810}
   cameraController: {fileID: 519420034}
 --- !u!114 &1038666810

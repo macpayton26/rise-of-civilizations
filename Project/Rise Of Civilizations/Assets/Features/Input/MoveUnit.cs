@@ -34,37 +34,35 @@ public class MoveUnit : MonoBehaviour
             && !destinationNode.isOccupied;
     }
 
-    internal bool TryMove(GridNode destinationNode)
+    internal bool TryMove(GridNode destinationNode, int movementCost)
     {
-        GridNode currentNode = unit.getCurrentNode();
-
-        if (CanMove(destinationNode))
+        if (movementCost <= 0)
         {
-            currentNode.setOccupyingUnit(null);
-
-            destinationNode.setOccupyingUnit(unit);
-            unit.setCurrentNode(destinationNode);
-
-            transform.position = destinationNode.WorldPosition;
-
-            return true;
+            Debug.LogError($"Movement cost must be positive. Attempted movement cost: {movementCost}");
+            return false;
         }
-        else
+
+        if (!CanMove(destinationNode))
         {
             return false;
         }
-    }
 
-    internal bool TryMove(GridNode destinationNode, int movementCost)
-    {
-        bool tryMove = (unit.getActiveMovementPoints() >= movementCost && TryMove(destinationNode));
-        
-        if (tryMove)
+        if (unit.getActiveMovementPoints() < movementCost) 
         {
-            unit.decreaseActiveMovementPoints(movementCost);
-            UnitMoved?.Invoke();
+            return false;
         }
 
-        return tryMove;
+        GridNode currentNode = unit.getCurrentNode();
+        currentNode.setOccupyingUnit(null);
+
+        destinationNode.setOccupyingUnit(unit);
+        unit.setCurrentNode(destinationNode);
+        unit.decreaseActiveMovementPoints(movementCost);
+
+        transform.position = destinationNode.WorldPosition;
+
+        UnitMoved?.Invoke();
+
+        return true;
     }
 }

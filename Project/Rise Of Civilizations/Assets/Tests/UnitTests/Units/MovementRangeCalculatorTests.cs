@@ -1,10 +1,8 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
+using System.Dynamic;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
 using UnityEngine;
-using UnityEngine.TestTools;
 
 public class MovementRangeCalculatorTests_OneMovementPoint
 {
@@ -286,6 +284,114 @@ public class MovementRangeCalculatorTests_TwoMovementPoints
 
         return expectedReachableNodes;
     }
+}
+
+[TestFixture]
+public class MovementRangeCalculator_FourMovementPoints
+{
+    Vector3Int currentPosition;
+    GridNode currentNode;
+    MovementRangeCalculator movementCalculator;
+    Dictionary<Vector3Int, GridNode> grid;
+    TestGridProvider gridProvider;
+    List<Vector3Int> excludedNodes;
+
+    [SetUp]
+    public void SetUp()
+    {
+        grid = new Dictionary<Vector3Int, GridNode>();
+
+        for (int x = 0; x < 9; x++)
+        {
+            for (int y = 0; y < 9; y++)
+            {
+                Vector3Int coordinates = new Vector3Int(x, y, 0);
+
+                grid.Add(
+                    coordinates, 
+                    new GridNode(
+                        x, 
+                        y, 
+                        new Vector3(x, y, 0), 
+                        TerrainType.Grass
+                    )
+                );
+            }
+        }
+
+        currentPosition = new Vector3Int(4, 4, 0);
+        excludedNodes = new List<Vector3Int>{currentPosition};
+        currentNode = grid[currentPosition];
+
+        movementCalculator = new MovementRangeCalculator();
+
+        gridProvider = new TestGridProvider(grid);
+        movementCalculator.setGridProvider(gridProvider);
+    }
+
+    [Test]
+    public void GetReachableNodes_FourMovementPoints_SimpleGrassland()
+    {
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 4);
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
+    }
+
+    [Test]
+    public void GetReachableNodes_FourMovementPoints_MovementBudgetExceeded()
+    {
+        int movementPoints = 3;
+
+        for(int x = 0; x < 9; x++)
+        {
+            excludedNodes.Add(new Vector3Int(x, 0, 0));
+            excludedNodes.Add(new Vector3Int(x, 8, 0));
+        }
+
+        for (int y = 1; y < 8; y++)
+        {
+            excludedNodes.Add(new Vector3Int(0, y, 0));
+            excludedNodes.Add(new Vector3Int(8, y, 0));
+        }
+
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, movementPoints);
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
+    }
+
+    [Test]
+    public void GetReachableNodes_FourMovementPoints_MixedTerrain()
+    {
+        Assert.IsTrue(false);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        
+    }
+
+    private HashSet<GridNode> GetExpectedReachableNodes_Excluding(List<Vector3Int> excludedNodes)
+    {
+        HashSet<GridNode> expectedReachableNodes = new HashSet<GridNode>();
+
+        for (int x = 0; x < 9; x++)
+        {
+            for (int y = 0; y < 9; y++)
+            {
+                Vector3Int position = new Vector3Int(x, y, 0);
+
+                if (excludedNodes.Contains(position))
+                {
+                    continue;
+                }
+
+                expectedReachableNodes.Add(grid[position]);
+            }
+        }
+
+        return expectedReachableNodes;
+    }    
 }
 
 internal class TestGridProvider : IGridProvider

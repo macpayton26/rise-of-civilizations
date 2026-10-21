@@ -70,52 +70,56 @@ public class PlayerTests
         playerTest01.add_or_sub_resources('+', 'w', 10);
         playerTest01.add_or_sub_resources('+', 'r', 10);
         //request to buy a new swordsman unit
-        Assert.That(playerTest01.create_and_add_Unit("Swordsman", testNode), Is.EqualTo(true));
+        Assert.That(playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Swordsman, testNode), Is.EqualTo(true));
         Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(1));
     }
 
+    [Test]
     public void buyingArcherUnit(){
         //adding sufficient resources
         playerTest01.add_or_sub_resources('+', 'w', 10);
         playerTest01.add_or_sub_resources('+', 'r', 10);
         //request to buy a new archer unit
-        Assert.That(playerTest01.create_and_add_Unit("Archer", testNode), Is.EqualTo(true));
+        Assert.That(playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode), Is.EqualTo(true));
         Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(1));
     }
 
+    [Test]
     public void buyingCalvaryUnit(){
         playerTest01.add_or_sub_resources('+', 'w', 10);
         playerTest01.add_or_sub_resources('+', 'r', 10);
         //request to buy a new calvary unit
-        Assert.That(playerTest01.create_and_add_Unit("Calvary", testNode), Is.EqualTo(true));
+        Assert.That(playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Cavalry, testNode), Is.EqualTo(true));
         Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(1));
     }
     
     //Testing adding units with insufficient resources
+    [Test]
     public void buyingSwordsmenUniFail(){
         //adding sufficient resources
         playerTest01.add_or_sub_resources('+', 'w', 1);
         playerTest01.add_or_sub_resources('+', 'r', 1);
         //request to buy a new swordsman unit
-        Assert.That(playerTest01.create_and_add_Unit("Swordsman", testNode), Is.EqualTo(false));
+        Assert.That(playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Swordsman, testNode), Is.EqualTo(false));
         Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(0)); // Unit count shouldn't increase
     }
+
+    [Test]
     public void buyingArcherUnitFail(){
         //adding sufficient resources
         playerTest01.add_or_sub_resources('+', 'w', 1);
         playerTest01.add_or_sub_resources('+', 'r', 1);
         //request to buy a new archer unit
-        Assert.That(playerTest01.create_and_add_Unit("Archer", testNode), Is.EqualTo(false));
+        Assert.That(playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode), Is.EqualTo(false));
         Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(0));
     }
 
+    [Test]
     public void buyingCalvaryUnitFail(){
         playerTest01.add_or_sub_resources('+', 'w', 1);
         playerTest01.add_or_sub_resources('+', 'r', 1);
         //request to buy a new calvary unit
-        Assert.That(playerTest01.create_and_add_Unit("Calvary", testNode), Is.EqualTo(false));
+        Assert.That(playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Cavalry, testNode), Is.EqualTo(false));
         Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(0));
     }
-
-  
 }

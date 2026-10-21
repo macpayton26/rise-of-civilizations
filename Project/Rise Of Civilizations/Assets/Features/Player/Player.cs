@@ -95,42 +95,36 @@ public class Player
     }
 
     // building units by spending resources based on a char literal representing the type of unit to build
-    public bool buyUnit(string unit_type){
-        switch(unit_type)
+    public bool buyUnit(Unit.UnitTypeEnum unitEnum){
+        switch(unitEnum)
         {
-            case "Swordsman":
+            case Unit.UnitTypeEnum.Swordsman:
                 // check if player has enough resources to build a unit
                 if ((this.add_or_sub_resources('-', 'r', S_Rocks_Requirement) == true) && 
-                    (this.add_or_sub_resources('-', 'w', S_Wood_Requirement) == true))
-                {
+                    (this.add_or_sub_resources('-', 'w', S_Wood_Requirement) == true)){
                     return true;
                 } 
-                else 
-                {
+                else {
                     Debug.Log("Invalid Operation: Not enough resources to build a Swordsman Unit");
                     return false;
                 }
 
-            case "Archer":
+            case Unit.UnitTypeEnum.Archer:
                 if ((this.add_or_sub_resources('-', 'r', A_Rocks_Requirement) == true) && 
-                    (this.add_or_sub_resources('-', 'w', A_Wood_Requirement) == true))
-                {
+                    (this.add_or_sub_resources('-', 'w', A_Wood_Requirement) == true)){
                     return true;
                 } 
-                else 
-                {
+                else {
                     Debug.Log("Invalid Operation: Not enough resources to build an Archer Unit");
                     return false;
                 }
 
-            case "Calvary":
+            case Unit.UnitTypeEnum.Cavalry:
                 if ((this.add_or_sub_resources('-', 'r', C_Rocks_Requirement) == true) && 
-                    (this.add_or_sub_resources('-', 'w', C_Wood_Requirement) == true))
-                {
+                    (this.add_or_sub_resources('-', 'w', C_Wood_Requirement) == true)){
                     return true;
                 } 
-                else 
-                {
+                else {
                     Debug.Log("Invalid Operation: Not enough resources to build a Calvary Unit");
                     return false;
                 }
@@ -142,55 +136,28 @@ public class Player
     }
 
     // function for adding new units to individual unit array
-    public bool create_and_add_Unit(string unit_type, GridNode currentNode){
+    public bool create_and_add_Unit(Unit.UnitTypeEnum unitEnum, GridNode currentNode){
         // check if player has enough resources to buy the unit
-        if (this.buyUnit(unit_type) == true)
-        {
-            // map string to UnitTypeEnum
-            Unit.UnitTypeEnum unitEnum;
-            switch (unit_type)
-            {
-                case "Swordsman":
-                    unitEnum = Unit.UnitTypeEnum.Swordsman;
-                    break;
-                case "Archer":
-                    unitEnum = Unit.UnitTypeEnum.Archer;
-                    break;
-                case "Calvary": 
-                    unitEnum = Unit.UnitTypeEnum.Cavalry;
-                    break;
-                default:
-                    Debug.Log("Unknown Unit Type");
-                    return false;
-            }
-
+        if (this.buyUnit(unitEnum) == true){
             // create a new unit 
             Unit newUnit = new Unit(unitEnum, currentNode);
-
             // link the new unit to current player
             newUnit.setOwnerId(this.playerID);
-
             // initialize units array if it is null
-            if (this.units == null)
-            {
+            if (this.units == null){
                 this.units = new Unit[0];
             }
-
             // resize the units array to accommodate the new unit
             System.Array.Resize(ref this.units, this.totalUnitsOwned + 1);
 
-            // Add unit to the array
             this.units[this.totalUnitsOwned] = newUnit;
-
-            // increment total units owned
             this.setTotalUnits(this.getTotalUnits() + 1);
-
             return true;
         }
-
         Debug.Log("Unable to build and add Unit");
         return false;
     }
 
+    // function to communicate 
 
 }

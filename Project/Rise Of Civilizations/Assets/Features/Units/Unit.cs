@@ -13,7 +13,7 @@ public class Unit
     private int currentHealth;
     private int attackRangePoints;
     private int attackStrengthPoints;
-    internal enum UnitTypeEnum
+    public enum UnitTypeEnum
     {
         Swordsman,
         Archer,

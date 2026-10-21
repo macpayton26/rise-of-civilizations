@@ -1,7 +1,9 @@
 using NUnit.Framework;
+using Unity.GraphToolkit.Editor;
 using UnityEngine;
+using UnityEngine.TestTools;
 
-public class CanMoveTests
+public class MoveUnit_CanMoveTests
 {
     private GridNode destinationNode;
 
@@ -49,7 +51,7 @@ public class CanMoveTests
     }
 }
 
-public class ValidMovementStateTests
+public class MoveUnit_ValidMovementStateTests
 {
     private GridNode oldNode;
     private GridNode destinationNode;
@@ -91,7 +93,7 @@ public class ValidMovementStateTests
     [Test]
     public void OldNodeIsNoLongerOccupied()
     {
-        bool tryMove = moveUnit.TryMove(destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode, 1);
         Assert.IsTrue(tryMove);
         Assert.IsFalse(oldNode.isOccupied);
     }
@@ -99,7 +101,7 @@ public class ValidMovementStateTests
     [Test]
     public void OldNodeOccupyingUnitIsNull()
     {
-        bool tryMove = moveUnit.TryMove(destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode, 1);
         Assert.IsTrue(tryMove);
         Assert.IsNull(oldNode.getOccupyingUnit());
     }
@@ -107,7 +109,7 @@ public class ValidMovementStateTests
     [Test]
     public void NewCurrentNodeIsOccupied()
     {
-        bool tryMove = moveUnit.TryMove(destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode, 1);
         Assert.IsTrue(tryMove);
         Assert.IsTrue(destinationNode.isOccupied);
     }
@@ -115,7 +117,7 @@ public class ValidMovementStateTests
     [Test]
     public void MovedUnitOccupiesNewCurrentNode()
     {
-        bool tryMove = moveUnit.TryMove(destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode, 1);
         Assert.IsTrue(tryMove);
         Assert.AreSame(unit, destinationNode.getOccupyingUnit());
     }
@@ -123,7 +125,7 @@ public class ValidMovementStateTests
     [Test]
     public void DestinationNodeBecomesCurrent()
     {
-        bool tryMove = moveUnit.TryMove(destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode, 1);
         Assert.IsTrue(tryMove);
         Assert.AreSame(unit.getCurrentNode(), destinationNode);
     }
@@ -131,9 +133,64 @@ public class ValidMovementStateTests
     [Test]
     public void TransformMovesToDestinationWorldPosition()
     {
-        bool tryMove = moveUnit.TryMove(destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode, 1);
         Assert.IsTrue(tryMove);
         Assert.AreEqual(moveUnit.transform.position, destinationNode.WorldPosition);
+    }
+
+    [Test]
+    public void Move_WithMovementCost()
+    {
+        bool tryMove = moveUnit.TryMove(destinationNode, 1);
+        Assert.AreEqual(1, unit.getActiveMovementPoints());
+        Assert.IsTrue(tryMove);
+
+        Assert.IsNull(oldNode.getOccupyingUnit());
+        Assert.AreSame(unit, destinationNode.getOccupyingUnit());
+        Assert.AreSame(destinationNode, unit.getCurrentNode());
+        Assert.AreEqual(moveUnit.transform.position, destinationNode.WorldPosition);
+    }
+
+    public void Move_UsingAllMovementPoints()
+    {
+        bool tryMove = moveUnit.TryMove(destinationNode, unit.getActiveMovementPoints());
+
+        Assert.IsTrue(tryMove);
+        Assert.AreEqual(0, unit.getActiveMovementPoints());
+
+        Assert.IsNull(oldNode.getOccupyingUnit());
+        Assert.AreSame(unit, destinationNode.getOccupyingUnit());
+        Assert.AreSame(destinationNode, unit.getCurrentNode());
+        Assert.AreEqual(moveUnit.transform.position, destinationNode.WorldPosition);
+    }
+
+    [Test]
+    public void Move_MultipleUnits()
+    {
+        GridNode stationaryNode = new GridNode(5, 6, new Vector3(5.5f, 6.5f, 0.0f), TerrainType.Grass);
+        Unit stationaryUnit = new Unit(Unit.UnitTypeEnum.Cavalry, stationaryNode);
+        stationaryNode.setOccupyingUnit(stationaryUnit);
+
+        GameObject stationaryMoveUnitObject = new GameObject("Test Stationary Unit for MoveUnit");
+        stationaryMoveUnitObject.transform.position = stationaryNode.WorldPosition;
+        MoveUnit stationaryMove = stationaryMoveUnitObject.AddComponent<MoveUnit>();
+
+        int stationaryUnitMovementPoints = stationaryUnit.getActiveMovementPoints();
+
+        bool tryMove = moveUnit.TryMove(destinationNode, 1);
+
+        Assert.IsTrue(tryMove);
+        Assert.IsNull(oldNode.getOccupyingUnit());
+        Assert.AreSame(unit, destinationNode.getOccupyingUnit());
+        Assert.AreSame(destinationNode, unit.getCurrentNode());
+        Assert.AreEqual(moveUnit.transform.position, destinationNode.WorldPosition);
+
+        Assert.AreSame(stationaryNode, stationaryUnit.getCurrentNode());
+        Assert.AreEqual(stationaryUnitMovementPoints, stationaryUnit.getActiveMovementPoints());
+        Assert.AreSame(stationaryUnit, stationaryNode.getOccupyingUnit());
+        Assert.AreEqual(stationaryMove.transform.position, stationaryNode.WorldPosition);
+
+        Object.DestroyImmediate(stationaryMoveUnitObject);
     }
 
     [TearDown]
@@ -143,13 +200,14 @@ public class ValidMovementStateTests
     }
 }
 
-public class InvalidMovementStateTests
+public class MoveUnit_InvalidMovementStateTests
 {
     private GridNode oldNode;
     private GridNode destinationNode;
 
     private GameObject moveUnitObject;
     private Unit unit;
+    int beforeMovementPoints;
     private MoveUnit moveUnit;
 
     private Unit occupyingUnit;
@@ -178,6 +236,7 @@ public class InvalidMovementStateTests
         unit = new Unit(Unit.UnitTypeEnum.Swordsman, oldNode);
         moveUnit.setUnit(unit);
         unit.setMoveUnit(moveUnit);
+        beforeMovementPoints = unit.getActiveMovementPoints();
 
         oldNode.setOccupyingUnit(unit);
     }
@@ -185,7 +244,7 @@ public class InvalidMovementStateTests
     [Test]
     public void InvalidMovementState_DestinationNull()
     {
-        bool tryMove = moveUnit.TryMove(null);
+        bool tryMove = moveUnit.TryMove(null, 1);
 
         Assert.IsFalse(tryMove);
 
@@ -194,13 +253,15 @@ public class InvalidMovementStateTests
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
         Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
+
+        Assert.AreEqual(beforeMovementPoints, unit.getActiveMovementPoints());
     }
 
     [Test]
     public void InvalidMovementState_DestinationUnwalkable()
     {
         destinationNode.setWalkable(false);
-        bool tryMove = moveUnit.TryMove(destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode, 1);
 
         Assert.IsFalse(tryMove);
 
@@ -211,7 +272,9 @@ public class InvalidMovementStateTests
         Assert.IsFalse(destinationNode.isOccupied);
         Assert.IsNull(destinationNode.getOccupyingUnit());
 
-        Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);    
+        Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
+
+        Assert.AreEqual(beforeMovementPoints, unit.getActiveMovementPoints());
     }
 
     [Test]
@@ -220,7 +283,7 @@ public class InvalidMovementStateTests
         occupyingUnit = new Unit(Unit.UnitTypeEnum.Swordsman, destinationNode);
         destinationNode.setOccupyingUnit(occupyingUnit);
 
-        bool tryMove = moveUnit.TryMove(destinationNode);
+        bool tryMove = moveUnit.TryMove(destinationNode, 1);
 
         Assert.IsFalse(tryMove);
 
@@ -232,6 +295,66 @@ public class InvalidMovementStateTests
         Assert.AreSame(occupyingUnit, destinationNode.getOccupyingUnit());
 
         Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
+
+        Assert.AreEqual(beforeMovementPoints, unit.getActiveMovementPoints());
+    }
+
+    [Test]
+    public void InvalidMovementState_DestinationTooExpensive()
+    {
+        bool tryMove = moveUnit.TryMove(destinationNode, 5);
+
+        Assert.IsFalse(tryMove);
+
+        Assert.IsTrue(oldNode.isOccupied);
+        Assert.AreSame(unit, oldNode.getOccupyingUnit());
+        Assert.AreSame(unit.getCurrentNode(), oldNode);
+
+        Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
+
+        Assert.AreEqual(beforeMovementPoints, unit.getActiveMovementPoints());
+    }
+
+    [Test]
+    public void InvalidMovementState_ZeroMovementCost()
+    {
+        LogAssert.Expect(
+            LogType.Error,
+            "Movement cost must be positive. Attempted movement cost: 0"
+        );
+
+        bool tryMove = moveUnit.TryMove(destinationNode, 0);
+
+        Assert.IsFalse(tryMove);
+
+        Assert.IsTrue(oldNode.isOccupied);
+        Assert.AreSame(unit, oldNode.getOccupyingUnit());
+        Assert.AreSame(unit.getCurrentNode(), oldNode);
+
+        Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
+
+        Assert.AreEqual(beforeMovementPoints, unit.getActiveMovementPoints());
+    }
+
+    [Test]
+    public void InvalidMovementState_NegativeMovementCost()
+    {
+        LogAssert.Expect(
+            LogType.Error,
+            "Movement cost must be positive. Attempted movement cost: -5"
+        );
+
+        bool tryMove = moveUnit.TryMove(destinationNode, -5);
+
+        Assert.IsFalse(tryMove);
+
+        Assert.IsTrue(oldNode.isOccupied);
+        Assert.AreSame(unit, oldNode.getOccupyingUnit());
+        Assert.AreSame(unit.getCurrentNode(), oldNode);
+
+        Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
+
+        Assert.AreEqual(beforeMovementPoints, unit.getActiveMovementPoints());
     }
 
     [TearDown]
@@ -241,7 +364,7 @@ public class InvalidMovementStateTests
     }
 }
 
-public class SingleSquareMovementTests
+public class MoveUnit_SingleSquareMovementTests
 {
     private Vector2 moveInput;
     

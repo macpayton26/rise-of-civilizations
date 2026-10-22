@@ -158,4 +158,16 @@ public class Unit
 
         return UnitTypeEnum.Swordsman; // for clearing compile errors; how do I do this? possible throw exception?
     }
+
+    // For testing
+    internal int getTotalMovementPoints()
+    {
+        return this.totalMovementPoints;
+    }
+
+    internal int getTotalHealth()
+    {
+        return this.totalHealth;
+    }
+
 }

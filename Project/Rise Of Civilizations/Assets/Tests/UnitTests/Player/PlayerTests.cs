@@ -25,6 +25,7 @@ public class PlayerTests
     [Test]
     public void initializingPlayers(){
         Assert.That(playerTest01.getplayerID(), Is.EqualTo(4));
+        // Assert.AreEqual(4, playerTest01.getPlayerId)
         Assert.That(playerTest01.getisActive(), Is.EqualTo(false));
         Assert.That(playerTest01.getTotalWood(), Is.EqualTo(0));
         Assert.That(playerTest01.getTotalRocks(), Is.EqualTo(0));

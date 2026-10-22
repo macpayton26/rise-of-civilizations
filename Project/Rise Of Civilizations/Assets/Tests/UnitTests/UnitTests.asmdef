@@ -1,5 +1,5 @@
 {
-    "name": "EditMode",
+    "name": "UnitTests",
     "rootNamespace": "",
     "references": [
         "UnityEngine.TestRunner",

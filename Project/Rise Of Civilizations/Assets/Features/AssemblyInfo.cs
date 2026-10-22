@@ -1,4 +1,3 @@
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("EditMode")]
-[assembly: InternalsVisibleTo("Player")]
+[assembly: InternalsVisibleTo("UnitTests")]

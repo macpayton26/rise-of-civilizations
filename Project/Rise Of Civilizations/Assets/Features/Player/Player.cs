@@ -34,6 +34,8 @@ public class Player
     internal void setplayerID(int id){ this.playerID = id;}
     internal int getplayerID() {return this.playerID;}
 
+    // Dictionary<Resources.TypeEnum, int> resourceCount resourceCount["Wood"]
+
     internal void setisActive(bool active){ this.isActive = active;}
     internal bool getisActive(){ return this.isActive;}
 

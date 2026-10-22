@@ -1,0 +1,181 @@
+using NUnit.Framework;
+using Unity.GraphToolkit.Editor;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+public class UnitPlacementTests
+{
+    private GameObject generatorObject;
+    private GridGenerator gridGenerator;
+
+    private GameObject placementObject;
+    private UnitPlacement unitPlacement;
+
+    private GridNode node;
+
+    private GameObject unitPrefabObject;
+
+    private GameObject swordsmanPrefabObject;
+    private GameObject archerPrefabObject;
+    private GameObject cavalryPrefabObject;
+
+    [SetUp]
+    public void SetUp()
+    {
+        generatorObject = new GameObject("Test GridGenerator");
+        gridGenerator = generatorObject.AddComponent<GridGenerator>();
+
+        placementObject = new GameObject("Test UnitPlacement");
+        unitPlacement = placementObject.AddComponent<UnitPlacement>();
+        unitPlacement.setGridGenerator(gridGenerator);
+
+        node = new GridNode(
+            5,
+            5,
+            new Vector3(5.5f, 5.5f, 0),
+            TerrainType.Grass
+        );
+
+        unitPrefabObject = new GameObject("Test Unit Prefab");
+        unitPrefabObject.AddComponent<MoveUnit>();
+        unitPlacement.setUnitPrefab(Unit.UnitTypeEnum.Swordsman, unitPrefabObject);
+
+        swordsmanPrefabObject = new GameObject("Test Swordsman Prefab");
+        archerPrefabObject = new GameObject("Test Archer Prefab");
+        cavalryPrefabObject = new GameObject("Test Cavalry Prefab");
+
+        swordsmanPrefabObject.AddComponent<MoveUnit>();
+        archerPrefabObject.AddComponent<MoveUnit>();
+        cavalryPrefabObject.AddComponent<MoveUnit>();
+
+        unitPlacement.setUnitPrefab(Unit.UnitTypeEnum.Swordsman, swordsmanPrefabObject);
+        unitPlacement.setUnitPrefab(Unit.UnitTypeEnum.Archer, archerPrefabObject);
+        unitPlacement.setUnitPrefab(Unit.UnitTypeEnum.Cavalry, cavalryPrefabObject);
+    }
+
+    [Test]
+    public void PlaceUnit_AssignsNodeAndOccupiesIt()
+    {
+        bool placeUnitResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
+
+        Unit placedUnit = node.getOccupyingUnit();
+
+        Assert.IsTrue(placeUnitResult);
+        Assert.IsTrue(node.isOccupied);
+        Assert.IsNotNull(placedUnit);
+        Assert.AreSame(node, placedUnit.getCurrentNode());
+        Assert.AreEqual(node.WorldPosition, placedUnit.getMoveUnit().transform.position);
+    }
+
+    [Test]
+    public void PlaceUnit_NullNode_DoesNotPlaceUnit()
+    {
+        LogAssert.Expect(
+            LogType.Error,
+            "Cannot place unit: GridNode does not exist."
+        );
+
+        bool placeUnitResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, (GridNode)null);
+
+        Assert.IsFalse(placeUnitResult);
+    }
+
+    [Test]
+    public void PlaceUnit_UnwalkableNode_DoesNotPlaceUnit()
+    {
+        node.setWalkable(false);
+
+        LogAssert.Expect(
+            LogType.Error,
+            $"Cannot place unit at ({node.X}, {node.Y}): GridNode is not walkable."
+        );
+
+        bool placeUnitResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
+
+        Assert.IsFalse(placeUnitResult);
+        Assert.IsFalse(node.isOccupied);
+        Assert.IsNull(node.getOccupyingUnit());
+    }
+
+    [Test]
+    public void PlaceUnit_OccupiedNode_DoesNotPlaceUnit()
+    {
+        Unit existingUnit = new Unit(Unit.UnitTypeEnum.Swordsman, node);
+
+        node.setOccupyingUnit(existingUnit);
+
+        LogAssert.Expect(
+            LogType.Error,
+            $"Cannot place unit at ({node.X}, {node.Y}): GridNode is occupied by another unit."
+        );
+
+        bool placeUnitResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
+
+        Assert.IsFalse(placeUnitResult);
+        Assert.IsTrue(node.isOccupied);
+        Assert.AreSame(existingUnit, node.getOccupyingUnit());
+    }
+
+    [Test]
+    public void UnitPlacement_Swordsman_UsesCorrectPrefab()
+    {
+        unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
+        GameObject spawnedObject = node.getOccupyingUnit().getMoveUnit().gameObject;
+
+        Assert.AreEqual("Test Swordsman Prefab(Clone)", spawnedObject.name);
+    }
+
+    [Test]
+    public void UnitPlacement_Archer_UsesCorrectPrefab()
+    {
+        unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Archer, node);
+        GameObject spawnedObject = node.getOccupyingUnit().getMoveUnit().gameObject;
+
+        Assert.AreEqual("Test Archer Prefab(Clone)", spawnedObject.name);
+    }
+
+    [Test]
+    public void UnitPlacement_Cavalry_UsesCorrectPrefab()
+    {
+        unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Cavalry, node);
+        GameObject spawnedObject = node.getOccupyingUnit().getMoveUnit().gameObject;
+
+        Assert.AreEqual("Test Cavalry Prefab(Clone)", spawnedObject.name);
+    }
+
+    [Test]
+    public void UnitPlacement_NullPrefab()
+    {
+        unitPlacement.setUnitPrefab(Unit.UnitTypeEnum.Cavalry, null);
+
+        LogAssert.Expect(
+            LogType.Error,
+            "No prefab exists for unit type: Cavalry"
+        );
+
+        bool placeUnitResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Cavalry, node);
+
+        Assert.IsFalse(placeUnitResult);
+        Assert.IsNull(node.getOccupyingUnit());
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        if (node.getOccupyingUnit() != null)
+        {
+            MoveUnit moveUnit = node.getOccupyingUnit().getMoveUnit();
+
+            if (moveUnit != null)
+            {
+                Object.DestroyImmediate(moveUnit.gameObject);
+            }
+        }
+        Object.DestroyImmediate(placementObject);
+        Object.DestroyImmediate(generatorObject);
+        Object.DestroyImmediate(unitPrefabObject);
+        Object.DestroyImmediate(swordsmanPrefabObject);
+        Object.DestroyImmediate(archerPrefabObject);
+        Object.DestroyImmediate(cavalryPrefabObject);
+    }
+}

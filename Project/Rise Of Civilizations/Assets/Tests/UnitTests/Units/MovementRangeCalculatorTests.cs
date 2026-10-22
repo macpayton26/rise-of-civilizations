@@ -1,10 +1,8 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
+using System.Dynamic;
 using NUnit.Framework;
 using NUnit.Framework.Internal;
 using UnityEngine;
-using UnityEngine.TestTools;
 
 public class MovementRangeCalculatorTests_OneMovementPoint
 {
@@ -286,6 +284,170 @@ public class MovementRangeCalculatorTests_TwoMovementPoints
 
         return expectedReachableNodes;
     }
+}
+
+[TestFixture]
+public class MovementRangeCalculator_FourMovementPoints
+{
+    Vector3Int currentPosition;
+    GridNode currentNode;
+    MovementRangeCalculator movementCalculator;
+    Dictionary<Vector3Int, GridNode> grid;
+    TestGridProvider gridProvider;
+    List<Vector3Int> excludedNodes;
+
+    [SetUp]
+    public void SetUp()
+    {
+        grid = new Dictionary<Vector3Int, GridNode>();
+
+        for (int x = 0; x < 9; x++)
+        {
+            for (int y = 0; y < 9; y++)
+            {
+                Vector3Int coordinates = new Vector3Int(x, y, 0);
+
+                grid.Add(
+                    coordinates, 
+                    new GridNode(
+                        x, 
+                        y, 
+                        new Vector3(x, y, 0), 
+                        TerrainType.Grass
+                    )
+                );
+            }
+        }
+
+        currentPosition = new Vector3Int(4, 4, 0);
+        excludedNodes = new List<Vector3Int>{currentPosition};
+        currentNode = grid[currentPosition];
+
+        movementCalculator = new MovementRangeCalculator();
+
+        gridProvider = new TestGridProvider(grid);
+        movementCalculator.setGridProvider(gridProvider);
+    }
+
+    [Test]
+    public void GetReachableNodes_FourMovementPoints_SimpleGrassland()
+    {
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 4);
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
+    }
+
+    [Test]
+    public void GetReachableNodes_FourMovementPoints_MovementBudgetExceeded()
+    {
+        int movementPoints = 3;
+
+        for(int x = 0; x < 9; x++)
+        {
+            excludedNodes.Add(new Vector3Int(x, 0, 0));
+            excludedNodes.Add(new Vector3Int(x, 8, 0));
+        }
+
+        for (int y = 1; y < 8; y++)
+        {
+            excludedNodes.Add(new Vector3Int(0, y, 0));
+            excludedNodes.Add(new Vector3Int(8, y, 0));
+        }
+
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, movementPoints);
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
+    }
+
+    [Test]
+    public void GetReachableNodes_FourMovementPoints_MixedTerrain()
+    {
+        Vector3Int[] mountainPositions = 
+        {
+            new Vector3Int(3, 3, 0),
+            new Vector3Int(6, 3, 0),
+            new Vector3Int(3, 6, 0),
+            new Vector3Int(6, 6, 0)
+        };
+        foreach(Vector3Int pos in mountainPositions)
+        {
+            grid[pos] = new GridNode(pos.x, pos.y, pos, TerrainType.Mountain);
+            excludedNodes.Add(pos);
+        }
+
+        Vector3Int[] waterPositions =
+        {
+            new Vector3Int(2, 2, 0),
+            new Vector3Int(5, 2, 0),
+            new Vector3Int(2, 5, 0),
+            new Vector3Int(5, 5, 0)
+        };
+        foreach(Vector3Int pos in waterPositions)
+        {
+            grid[pos] = new GridNode(pos.x, pos.y, pos, TerrainType.Water);
+            excludedNodes.Add(pos);
+        }
+
+        Vector3Int[] desertPositions =
+        {
+            new Vector3Int(3, 1, 0), new Vector3Int(5, 1, 0),
+            new Vector3Int(3, 2, 0), new Vector3Int(6, 2, 0),
+            new Vector3Int(1, 3, 0), new Vector3Int(2, 3, 0), new Vector3Int(5, 3, 0), new Vector3Int(7, 3, 0),
+            new Vector3Int(1, 5, 0), new Vector3Int(3, 5, 0), new Vector3Int(6, 5, 0), new Vector3Int(7, 5, 0),
+            new Vector3Int(2, 6, 0), new Vector3Int(5, 6, 0),
+            new Vector3Int(3, 7, 0), new Vector3Int(5, 7, 0)
+        };
+        foreach(Vector3Int pos in desertPositions)
+        {
+            grid[pos] = new GridNode(pos.x, pos.y, pos, TerrainType.Desert);
+        }
+
+        Vector3Int[] additionalUnreachablePositions =
+        {
+            new Vector3Int(0, 0, 0), new Vector3Int(1, 0, 0), new Vector3Int(2, 0, 0), new Vector3Int(6, 0, 0), new Vector3Int(7, 0, 0), new Vector3Int(8, 0, 0),
+            new Vector3Int(0, 1, 0), new Vector3Int(1, 1, 0), new Vector3Int(6, 1, 0), new Vector3Int(7, 1, 0), new Vector3Int(8, 1, 0),
+            new Vector3Int(0, 2, 0), new Vector3Int(7, 2, 0), new Vector3Int(8, 2, 0),
+            new Vector3Int(0, 6, 0), new Vector3Int(1, 6, 0), new Vector3Int(8, 6, 0),
+            new Vector3Int(0, 7, 0), new Vector3Int(1, 7, 0), new Vector3Int(2, 7, 0), new Vector3Int(7, 7, 0), new Vector3Int(8, 7, 0),
+            new Vector3Int(0, 8, 0), new Vector3Int(1, 8, 0), new Vector3Int(2, 8, 0), new Vector3Int(6, 8, 0), new Vector3Int(7, 8, 0), new Vector3Int(8, 8, 0)
+        };
+        foreach (Vector3Int pos in additionalUnreachablePositions)
+        {
+            excludedNodes.Add(pos);
+        }
+
+        HashSet<GridNode> reachableNodes = movementCalculator.GetReachableNodes(currentNode, 4);
+        HashSet<GridNode> expectedReachableNodes = GetExpectedReachableNodes_Excluding(excludedNodes);
+        Assert.IsTrue(expectedReachableNodes.SetEquals(reachableNodes));
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        
+    }
+
+    private HashSet<GridNode> GetExpectedReachableNodes_Excluding(List<Vector3Int> excludedNodes)
+    {
+        HashSet<GridNode> expectedReachableNodes = new HashSet<GridNode>();
+
+        for (int x = 0; x < 9; x++)
+        {
+            for (int y = 0; y < 9; y++)
+            {
+                Vector3Int position = new Vector3Int(x, y, 0);
+
+                if (excludedNodes.Contains(position))
+                {
+                    continue;
+                }
+
+                expectedReachableNodes.Add(grid[position]);
+            }
+        }
+
+        return expectedReachableNodes;
+    }    
 }
 
 internal class TestGridProvider : IGridProvider

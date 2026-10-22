@@ -888,7 +888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartupManager
   gridGenerator: {fileID: 1358628433}
-  unitPlacement: {fileID: 0}
+  unitPlacement: {fileID: 1019880706}
   buildingManager: {fileID: 1038666810}
   cameraController: {fileID: 519420034}
 --- !u!114 &1038666810

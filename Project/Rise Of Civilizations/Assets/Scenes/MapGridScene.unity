@@ -1372,6 +1372,7 @@ GameObject:
   - component: {fileID: 1038666807}
   - component: {fileID: 1038666809}
   - component: {fileID: 1038666810}
+  - component: {fileID: 1038666811}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1442,6 +1443,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: RiseOfCivilizations::BuildingManager
   gridGenerator: {fileID: 1358628433}
   buildingPrefab: {fileID: 5148608421451534053, guid: 7afafafe164bcfd46bb50e1145bdcf0f, type: 3}
+--- !u!114 &1038666811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1038666806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5271b449b7662748a840df270a2784c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::ResourceNodeManager
+  forestPrefab: {fileID: 7260124494648062537, guid: 3c0a63b65378dfa458e9daf8dd853c68, type: 3}
+  rockPrefab: {fileID: 8990777086351837897, guid: e191dde830e69fa4896c577b5aa46cfd, type: 3}
+  forestLocations:
+  - {x: 6, y: 3}
+  rockLocations:
+  - {x: 8, y: 5}
 --- !u!1 &1103921566
 GameObject:
   m_ObjectHideFlags: 0

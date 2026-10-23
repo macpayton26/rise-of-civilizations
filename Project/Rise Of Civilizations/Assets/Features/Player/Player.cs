@@ -4,7 +4,10 @@ public class Player
 {   
     // private data fields
     private int playerID;
+    private string username;
     private bool isActive;
+    private string rank;
+    private int civilizationSize;
     private int totalWood;
     private int totalRocks;
     private int totalUnitsOwned;
@@ -25,6 +28,9 @@ public class Player
     //constructor with parameters
     public Player(int id){
         this.playerID = id; 
+        this.username = "Daniel_The_Xavier_The_Third";
+        this.rank = "noob";
+        this.civilizationSize = 1;
         this.isActive = false;
         this.totalWood = 0;
         this.totalRocks = 0;
@@ -33,6 +39,15 @@ public class Player
     // getters and setters
     internal void setplayerID(int id){ this.playerID = id;}
     internal int getplayerID() {return this.playerID;}
+
+    internal void setUsername(string username){this.username = username;}
+    internal string getUsername(){return this.username;}
+
+    internal void setRank(string rank){ this.rank = rank;}
+    internal string getRank(){return this.rank;}
+
+    internal void setCivilizationSize(int size){this.civilizationSize = size;}
+    internal int getCivilizationSize(){return this.civilizationSize;}
 
     // Dictionary<Resources.TypeEnum, int> resourceCount resourceCount["Wood"]
 
@@ -160,6 +175,6 @@ public class Player
         return false;
     }
 
-    // function to communicate 
+
 
 }

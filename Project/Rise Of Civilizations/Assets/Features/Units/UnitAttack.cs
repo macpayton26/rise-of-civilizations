@@ -1,21 +1,36 @@
+using System;
 using UnityEngine;
 
 public static class UnitAttack
 {
     public static bool Attack(Unit attacker, Unit target)
     {
+        String debugLog = "";
+
         if (!ValidateAttack(attacker, target.getCurrentNode()))
         {
+            debugLog += "Invalid attack.";
+            Debug.Log(debugLog);
             return false;
         }
 
+        debugLog += "Valid attack.\n\n" +
+                    "BEFORE ATTACK\n" +
+                    $"Attacking unit: {attacker.getUnitTypeString()} with strength {attacker.getAttackStrengthPoints()}\n" +
+                    $"Defending unit: {target.getUnitTypeString()} with current health {target.getCurrentHealth()}\n"; 
+
         target.decreaseCurrentHealth(attacker.getAttackStrengthPoints());
+
+        debugLog += "\nAFTER ATTACK\n" +
+                    $"Defending unit: {target.getUnitTypeString()} with current health {target.getCurrentHealth()}\n" +
+                    $"Is defending unit alive? {target.isAlive}";
 
         if (!target.isAlive)
         {
             UnitPlacement.RemoveUnit(target);
         }
 
+        Debug.Log(debugLog);
         return true;
     }
 
@@ -46,9 +61,12 @@ public static class UnitAttack
 
     private static bool ValidateAttack(Unit attacker, GridNode targetNode)
     {
+        String debugLog = "";
         // targetNode is occupied?
         if (targetNode == null)
         {
+            debugLog += "The target node is null.";
+            Debug.Log(debugLog);
             return false;
         }
         // Is in range?

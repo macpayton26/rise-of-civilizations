@@ -33,7 +33,20 @@ public class UnitAttackTests
         Assert.IsTrue(UnitAttack.Attack(attacker, defender));
         Assert.IsTrue(UnitAttack.Attack(attacker, defender));
         Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+        
+        Assert.AreEqual(0, defender.getCurrentHealth());
+        Assert.IsFalse(defender.isAlive());
+    }
 
+    [Test]
+    public void Overkill()
+    {
+        Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+        Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+        Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+        Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+
+        Assert.AreEqual(0, defender.getCurrentHealth());
         Assert.IsFalse(defender.isAlive());
     }
 }

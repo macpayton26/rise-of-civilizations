@@ -158,6 +158,12 @@ public class UnitPlacementTests
         Assert.IsNull(node.getOccupyingUnit());
     }
 
+    [Test]
+    public void UnitPlacement_RemoveUnit()
+    {
+        Assert.IsTrue(false); // stub
+    }
+
     [TearDown]
     public void TearDown()
     {

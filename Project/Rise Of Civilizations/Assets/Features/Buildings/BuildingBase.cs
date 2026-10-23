@@ -12,7 +12,7 @@ public abstract class BuildingBase : MonoBehaviour
     [Header("Placement Data")]
     public Vector3Int gridCoordinates;
     private GridNode gridNode;
-    [SerializeField] private GridGenerator gridGen;
+    [SerializeField] private GridGenerator gridGenerator;
 
     [Header("Health & Combat")]
     public int maxHealth = 100;
@@ -34,10 +34,11 @@ public abstract class BuildingBase : MonoBehaviour
         spriteRenderer.sortingOrder = 5; // 2D graphics layering
     }
 
-    public virtual void InitializeBuilding(Vector3Int cellCoords, Vector3 spawnWorldPos)
+    public virtual void InitializeBuilding(GridNode node)
     {
-        gridCoordinates = cellCoords;
-        transform.position = spawnWorldPos;
+        this.gridNode = node;
+        gridCoordinates = new Vector3Int(node.X, node.Y, 0);
+        transform.position = node.WorldPosition;
         currentHealth = maxHealth;
     }
 
@@ -86,4 +87,9 @@ public abstract class BuildingBase : MonoBehaviour
 
     public abstract void OnTurn();
     public abstract void Upgrade();
+
+    internal void setGridGenerator(GridGenerator gridGenerator)
+    {
+        this.gridGenerator = gridGenerator;
+    }
 }

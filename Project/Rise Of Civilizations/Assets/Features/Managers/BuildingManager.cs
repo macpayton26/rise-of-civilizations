@@ -35,7 +35,7 @@ public class BuildingManager : MonoBehaviour
 
         if (building != null)
         {
-            building.InitializeBuilding(cellPos, node.WorldPosition);
+            building.InitializeBuilding(node);
             node.setPlacedBuilding(building); // Assign to memory node
             Debug.Log($"Successfully constructed {building.buildingName} at ({cellPos.x}, {cellPos.y})");
             return building;

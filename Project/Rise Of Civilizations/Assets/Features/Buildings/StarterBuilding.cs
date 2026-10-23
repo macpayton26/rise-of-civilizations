@@ -9,9 +9,9 @@ public class StarterBuilding : BuildingBase
     [Tooltip("Assign sprites for Level 1, Level 2, Level 3, etc.")]
     public Sprite[] levelSprites;
 
-    public override void InitializeBuilding(Vector3Int cellCoords, Vector3 spawnWorldPos)
+    public override void InitializeBuilding(GridNode node)
     {
-        base.InitializeBuilding(cellCoords, spawnWorldPos);
+        base.InitializeBuilding(node);
         UpdateVisuals();
     }
 

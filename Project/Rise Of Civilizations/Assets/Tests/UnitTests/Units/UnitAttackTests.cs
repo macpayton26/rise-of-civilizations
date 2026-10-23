@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 
 [TestFixture]
 public class UnitAttackTests
@@ -10,6 +11,9 @@ public class UnitAttackTests
     private GridNode attackerNode;
     private GridNode defenderNode;
 
+    private GameObject moveUnitObject;
+    private MoveUnit moveUnit;
+
     [SetUp]
     public void SetUp()
     {
@@ -18,6 +22,15 @@ public class UnitAttackTests
 
         attacker = new Unit(Unit.UnitTypeEnum.Swordsman, attackerNode);
         defender = new Unit(Unit.UnitTypeEnum.Archer, defenderNode);
+
+        attackerNode.setOccupyingUnit(attacker);
+        defenderNode.setOccupyingUnit(defender);
+
+        moveUnitObject = new GameObject("Test MoveUnit object");
+        moveUnit = moveUnitObject.AddComponent<MoveUnit>();
+
+        attacker.setMoveUnit(moveUnit);
+        defender.setMoveUnit(moveUnit);
     }
 
     [Test]
@@ -36,18 +49,33 @@ public class UnitAttackTests
         }
         
         Assert.AreEqual(0, defender.getCurrentHealth());
-        Assert.IsFalse(defender.isAlive());
+        Assert.IsFalse(defender.isAlive);
+        Assert.IsNull(defender.getCurrentNode());
+        Assert.IsNull(defenderNode.getOccupyingUnit());
     }
 
     [Test]
     public void Overkill()
     {
-        for (int i = 1; i <= defender.getTotalHealth()+1; i++)
+        for (int i = 1; i <= defender.getTotalHealth(); i++)
         {
             Assert.IsTrue(UnitAttack.Attack(attacker, defender));
         }
-        
+
         Assert.AreEqual(0, defender.getCurrentHealth());
-        Assert.IsFalse(defender.isAlive());
+        Assert.IsFalse(defender.isAlive);
+        Assert.IsNull(defender.getCurrentNode());
+        Assert.IsNull(defenderNode.getOccupyingUnit());
+
+        Assert.IsFalse(UnitAttack.Attack(attacker, defender));
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        if(moveUnitObject != null)
+        {
+            Object.DestroyImmediate(moveUnitObject);
+        }
     }
 }

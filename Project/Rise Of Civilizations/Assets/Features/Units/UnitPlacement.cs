@@ -106,4 +106,37 @@ public class UnitPlacement : MonoBehaviour
                 return null;
         }
     }
+
+    internal static void RemoveUnit(Unit unit)
+    {
+        GridNode currentNode = unit.getCurrentNode();
+        MoveUnit moveUnit = unit.getMoveUnit();
+
+        if (currentNode == null)
+        {
+            Debug.LogError("Error: Unit does not belong to a node.");
+            return;
+        }
+        if (moveUnit == null)
+        {
+            Debug.LogError("Error: Unit does not have a MoveUnit component.");
+            return;
+        }
+        if (!Object.ReferenceEquals(unit, currentNode.getOccupyingUnit()))
+        {
+            Debug.LogError("Error: Node contains a different unit.");
+            return;
+        }
+
+        currentNode.setOccupyingUnit(null);
+        unit.setCurrentNode(null);
+        if (Application.isPlaying)
+        {
+            Object.Destroy(moveUnit.gameObject);
+        }
+        else
+        {
+            Object.DestroyImmediate(moveUnit.gameObject);
+        }
+    }
 }

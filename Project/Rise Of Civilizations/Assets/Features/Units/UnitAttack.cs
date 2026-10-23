@@ -11,10 +11,9 @@ public static class UnitAttack
 
         target.decreaseCurrentHealth(attacker.getAttackStrengthPoints());
 
-        if (target.getCurrentHealth() == 0)
+        if (!target.isAlive)
         {
-            // remove unit
-            // I like how BuildingBase.TakeDamage() handles removal; maybe I should do that in Unit.decreaseCurrentHealth().
+            UnitPlacement.RemoveUnit(target);
         }
 
         return true;
@@ -47,6 +46,11 @@ public static class UnitAttack
 
     private static bool ValidateAttack(Unit attacker, GridNode targetNode)
     {
+        // targetNode is occupied?
+        if (targetNode == null)
+        {
+            return false;
+        }
         // Is in range?
             // Need AttackRangeCalculator, largely based on Dijkstra's?
             // If attacker.getAttackRangePoints = 1, get neighbors; if 2, get neighbors 2 nodes out - neighbor.1

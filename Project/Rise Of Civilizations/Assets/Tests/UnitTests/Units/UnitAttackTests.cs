@@ -30,9 +30,10 @@ public class UnitAttackTests
     [Test]
     public void KillingBlow()
     {
-        Assert.IsTrue(UnitAttack.Attack(attacker, defender));
-        Assert.IsTrue(UnitAttack.Attack(attacker, defender));
-        Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+        for (int i = 1; i <= defender.getTotalHealth(); i++)
+        {
+            Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+        }
         
         Assert.AreEqual(0, defender.getCurrentHealth());
         Assert.IsFalse(defender.isAlive());
@@ -41,11 +42,11 @@ public class UnitAttackTests
     [Test]
     public void Overkill()
     {
-        Assert.IsTrue(UnitAttack.Attack(attacker, defender));
-        Assert.IsTrue(UnitAttack.Attack(attacker, defender));
-        Assert.IsTrue(UnitAttack.Attack(attacker, defender));
-        Assert.IsTrue(UnitAttack.Attack(attacker, defender));
-
+        for (int i = 1; i <= defender.getTotalHealth()+1; i++)
+        {
+            Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+        }
+        
         Assert.AreEqual(0, defender.getCurrentHealth());
         Assert.IsFalse(defender.isAlive());
     }

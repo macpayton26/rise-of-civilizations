@@ -37,11 +37,13 @@ public class PlayerTests
     // adding resources
     [Test]
     public void AddingRocks() {
+        playerTest01.AddResource(ResourceType.Rocks, 20);
         Assert.That(playerTest01.GetResource(ResourceType.Rocks), Is.EqualTo(20)); // Fixed expected value from 10 to 20
     }
 
     [Test]
     public void AddingWood() {
+        playerTest01.AddResource(ResourceType.Wood, 15);
         Assert.That(playerTest01.GetResource(ResourceType.Wood), Is.EqualTo(15));
     }
 

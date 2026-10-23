@@ -31,7 +31,7 @@ public class MoveUnit : MonoBehaviour
     {
         return destinationNode != null 
             && destinationNode.isWalkable 
-            && !destinationNode.isOccupied;
+            && !destinationNode.isUnitPresent;
     }
 
     internal bool TryMove(GridNode destinationNode, int movementCost)

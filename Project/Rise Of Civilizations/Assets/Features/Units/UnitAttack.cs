@@ -1,0 +1,60 @@
+using UnityEngine;
+
+public static class UnitAttack
+{
+    public static bool Attack(Unit attacker, Unit target)
+    {
+        if (!ValidateAttack(attacker, target.getCurrentNode()))
+        {
+            return false;
+        }
+
+        target.decreaseCurrentHealth(attacker.getAttackStrengthPoints());
+
+        if (target.getCurrentHealth() == 0)
+        {
+            // remove unit
+            // I like how BuildingBase.TakeDamage() handles removal; maybe I should do that in Unit.decreaseCurrentHealth().
+        }
+
+        return true;
+    }
+
+    public static bool Attack(Unit attacker, BuildingBase target)
+    {
+        // if (!ValidateAttack(attacker, target.getNode())) { return false; }
+            // I need a way to get the node from BuildingBase, which only stores gridCoordinates : Vector3Int.
+            // Obvious path forward is GridGenerator.getNodeFromPos(gridCoordinates), but that would require getting GridGenerator; how would I do that?
+            // Pipe through: attacker.getMoveUnit().getComponent<GridGenerator>().getNodeFromPos(target.gridCoordinates); jfc that's confusing.
+
+        target.TakeDamage(attacker.getAttackStrengthPoints());
+        // remove from battlefield is handled by BuildingBase.TakeDamage();
+        
+        // Player attackingPlayer = attacker.getOwner();
+        // Player defendingPlayer = target.getOwner();
+        //
+        // If defending player's resource count is less than attack strength, then everything is transferred. Otherwise, it's equal to attack strength.
+        // int rockAmount = defendingPlayer.getTotalRock() < attacker.getAttackStrengthPoints() ? defendingPlayer.getTotalRock() : attacker.getAttackStrengthPoints;
+        // defendingPlayer.add_or_sub_resources('-', 'r', rockAmount);
+        // attackingPlayer.add_or_sub_resources('+', 'r', rockAmount);
+        //
+        // int woodAmount = defendingPlayer.getTotalWood() < attacker.getAttackStrengthPoints() ? defendingPlayer.getTotalWood() : attacker.getAttackStrengthPoints;
+        // defendingPlayer.add_or_sub_resources('-', 'w', woodAmount);
+        // attackingPlayer.add_or_sub_resources('+', 'w', woodAmount);
+
+        return true;
+    }
+
+    private static bool ValidateAttack(Unit attacker, GridNode targetNode)
+    {
+        // Is in range?
+            // Need AttackRangeCalculator, largely based on Dijkstra's?
+            // If attacker.getAttackRangePoints = 1, get neighbors; if 2, get neighbors 2 nodes out - neighbor.1
+        // Controlled by different players?
+            // Need way of getting players
+            // Using node here complicates that - I could overload this method again, or we could make Unit and BuildingBase inherit from a shared class.
+            // For as the code currently stands: overload
+
+        return true;
+    }
+}

@@ -22,7 +22,8 @@ public class GridNode
     public Unit occupyingUnit; // what unit is here
     public GameObject POI; // what point of intrest is on tile Ex: Reasources, Forrest, Cave/Mine
     public BuildingBase placedBuilding; // what building is on tile
-    public bool isOccupied => placedBuilding != null || occupyingUnit != null || POI != null; // Tracks if a unit, building, or POI is present
+    public bool isOccupied => placedBuilding != null || POI != null; // Tracks if a building, or POI is present
+    public bool isUnitPresent => occupyingUnit != null; // Tracks if a unit is present
 
     // Constructor
     public GridNode(int x, int y, Vector3 worldPosition, TerrainType terrainType)

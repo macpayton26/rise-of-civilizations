@@ -12,7 +12,6 @@ public abstract class BuildingBase : MonoBehaviour
     [Header("Placement Data")]
     public Vector3Int gridCoordinates;
     private GridNode gridNode;
-    [SerializeField] private GridGenerator gridGenerator;
 
     [Header("Health & Combat")]
     public int maxHealth = 100;
@@ -87,9 +86,4 @@ public abstract class BuildingBase : MonoBehaviour
 
     public abstract void OnTurn();
     public abstract void Upgrade();
-
-    internal void setGridGenerator(GridGenerator gridGenerator)
-    {
-        this.gridGenerator = gridGenerator;
-    }
 }

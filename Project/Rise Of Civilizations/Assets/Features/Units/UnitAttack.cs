@@ -58,3 +58,11 @@ public static class UnitAttack
         return true;
     }
 }
+
+/* PROGRESS:
+ * Step 1: Units attack each other
+ *    I don't want to worry about range right now; if unit is "active" and another unit is double left clicked, call UnitAttack.Attack().
+ *    Task 1.1: show green/red heath bar
+ *    Task 1.2: add unit removal logic for when currentHealth = 0;
+ *    
+ */

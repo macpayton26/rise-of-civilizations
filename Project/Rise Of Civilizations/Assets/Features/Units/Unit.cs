@@ -22,6 +22,8 @@ public class Unit
     private string unitTypeString;
     private MoveUnit moveUnit;
 
+    internal bool isAlive => currentHealth > 0;
+
     internal Unit(UnitTypeEnum unitType, GridNode currentNode)
     {
         this.currentNode = currentNode;
@@ -117,9 +119,9 @@ public class Unit
             this.currentHealth = 0;
         }
     }
-    public bool isAlive(){
+    /* public bool isAlive(){
         return currentHealth > 0;
-    }
+    } */
 
     public int getAttackRangePoints(){
         return this.attackRangePoints;

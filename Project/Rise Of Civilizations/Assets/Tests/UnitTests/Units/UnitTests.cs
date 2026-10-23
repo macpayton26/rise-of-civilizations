@@ -243,7 +243,7 @@ public class UnitFunctionTests
     [Test]
     public void isAliveTest()
     {
-        Assert.IsTrue(unit.isAlive());
+        Assert.IsTrue(unit.isAlive);
     }
 
     [Test]
@@ -251,7 +251,7 @@ public class UnitFunctionTests
     {
         unit.decreaseCurrentHealth(3);
         Assert.AreEqual(4, unit.getCurrentHealth());
-        Assert.IsTrue(unit.isAlive());
+        Assert.IsTrue(unit.isAlive);
     }
 
     [Test]
@@ -259,11 +259,11 @@ public class UnitFunctionTests
     {
         unit.decreaseCurrentHealth(3);
         Assert.AreEqual(4, unit.getCurrentHealth());
-        Assert.IsTrue(unit.isAlive());
+        Assert.IsTrue(unit.isAlive);
 
         unit.resetCurrentHealth();
         Assert.AreEqual(7, unit.getCurrentHealth());
-        Assert.IsTrue(unit.isAlive());
+        Assert.IsTrue(unit.isAlive);
     }
 
     [Test]
@@ -271,6 +271,6 @@ public class UnitFunctionTests
     {
         unit.decreaseCurrentHealth(8);
         Assert.AreEqual(0, unit.getCurrentHealth());
-        Assert.IsFalse(unit.isAlive());
+        Assert.IsFalse(unit.isAlive);
     }
 }

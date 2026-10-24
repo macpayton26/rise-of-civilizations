@@ -94,7 +94,7 @@ public class MoveUnit_ValidMovementStateTests
     {
         bool tryMove = moveUnit.TryMove(destinationNode, 1);
         Assert.IsTrue(tryMove);
-        Assert.IsFalse(oldNode.isOccupied);
+        Assert.IsFalse(oldNode.isUnitPresent);
     }
 
     [Test]
@@ -106,11 +106,11 @@ public class MoveUnit_ValidMovementStateTests
     }
 
     [Test]
-    public void NewCurrentNodeIsOccupied()
+    public void NewCurrentNode_UnitIsPresent()
     {
         bool tryMove = moveUnit.TryMove(destinationNode, 1);
         Assert.IsTrue(tryMove);
-        Assert.IsTrue(destinationNode.isOccupied);
+        Assert.IsTrue(destinationNode.isUnitPresent);
     }
 
     [Test]
@@ -247,7 +247,7 @@ public class MoveUnit_InvalidMovementStateTests
 
         Assert.IsFalse(tryMove);
 
-        Assert.IsTrue(oldNode.isOccupied);
+        Assert.IsTrue(oldNode.isUnitPresent);
         Assert.AreSame(unit, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
@@ -264,11 +264,11 @@ public class MoveUnit_InvalidMovementStateTests
 
         Assert.IsFalse(tryMove);
 
-        Assert.IsTrue(oldNode.isOccupied);
+        Assert.IsTrue(oldNode.isUnitPresent);
         Assert.AreSame(unit, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
-        Assert.IsFalse(destinationNode.isOccupied);
+        Assert.IsFalse(destinationNode.isUnitPresent);
         Assert.IsNull(destinationNode.getOccupyingUnit());
 
         Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
@@ -286,11 +286,11 @@ public class MoveUnit_InvalidMovementStateTests
 
         Assert.IsFalse(tryMove);
 
-        Assert.IsTrue(oldNode.isOccupied);
+        Assert.IsTrue(oldNode.isUnitPresent);
         Assert.AreSame(unit, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
-        Assert.IsTrue(destinationNode.isOccupied);
+        Assert.IsTrue(destinationNode.isUnitPresent);
         Assert.AreSame(occupyingUnit, destinationNode.getOccupyingUnit());
 
         Assert.AreEqual(moveUnit.transform.position, oldNode.WorldPosition);
@@ -305,7 +305,7 @@ public class MoveUnit_InvalidMovementStateTests
 
         Assert.IsFalse(tryMove);
 
-        Assert.IsTrue(oldNode.isOccupied);
+        Assert.IsTrue(oldNode.isUnitPresent);
         Assert.AreSame(unit, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
@@ -326,7 +326,7 @@ public class MoveUnit_InvalidMovementStateTests
 
         Assert.IsFalse(tryMove);
 
-        Assert.IsTrue(oldNode.isOccupied);
+        Assert.IsTrue(oldNode.isUnitPresent);
         Assert.AreSame(unit, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 
@@ -347,7 +347,7 @@ public class MoveUnit_InvalidMovementStateTests
 
         Assert.IsFalse(tryMove);
 
-        Assert.IsTrue(oldNode.isOccupied);
+        Assert.IsTrue(oldNode.isUnitPresent);
         Assert.AreSame(unit, oldNode.getOccupyingUnit());
         Assert.AreSame(unit.getCurrentNode(), oldNode);
 

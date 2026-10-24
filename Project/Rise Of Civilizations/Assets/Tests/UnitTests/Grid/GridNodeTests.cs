@@ -28,7 +28,7 @@ public class GridNode_UnitPlacementTests
 
         Assert.IsNotNull(node.getOccupyingUnit());
         Assert.AreSame(occupyingUnit, node.getOccupyingUnit());
-        Assert.IsTrue(node.isOccupied);
+        Assert.IsTrue(node.isUnitPresent);
     }
 
     [Test]
@@ -37,10 +37,10 @@ public class GridNode_UnitPlacementTests
         occupyingUnit = new Unit(Unit.UnitTypeEnum.Archer, node);
         node.setOccupyingUnit(occupyingUnit);
 
-        Assert.IsTrue(node.isOccupied);
+        Assert.IsTrue(node.isUnitPresent);
 
         node.setOccupyingUnit(null);
         Assert.IsNull(node.getOccupyingUnit());
-        Assert.IsFalse(node.isOccupied);
+        Assert.IsFalse(node.isUnitPresent);
     }
 }

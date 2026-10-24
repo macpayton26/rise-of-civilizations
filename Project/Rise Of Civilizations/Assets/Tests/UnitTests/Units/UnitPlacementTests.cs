@@ -1,3 +1,4 @@
+using System.Deployment.Internal;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -60,7 +61,7 @@ public class UnitPlacementTests
         Unit placedUnit = node.getOccupyingUnit();
 
         Assert.IsTrue(placeUnitResult);
-        Assert.IsTrue(node.isOccupied);
+        Assert.IsTrue(node.isUnitPresent);
         Assert.IsNotNull(placedUnit);
         Assert.AreSame(node, placedUnit.getCurrentNode());
         Assert.AreEqual(node.WorldPosition, placedUnit.getMoveUnit().transform.position);
@@ -92,7 +93,7 @@ public class UnitPlacementTests
         bool placeUnitResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
 
         Assert.IsFalse(placeUnitResult);
-        Assert.IsFalse(node.isOccupied);
+        Assert.IsFalse(node.isUnitPresent);
         Assert.IsNull(node.getOccupyingUnit());
     }
 
@@ -111,7 +112,7 @@ public class UnitPlacementTests
         bool placeUnitResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
 
         Assert.IsFalse(placeUnitResult);
-        Assert.IsTrue(node.isOccupied);
+        Assert.IsTrue(node.isUnitPresent);
         Assert.AreSame(existingUnit, node.getOccupyingUnit());
     }
 
@@ -161,7 +162,107 @@ public class UnitPlacementTests
     [Test]
     public void UnitPlacement_RemoveUnit()
     {
-        Assert.IsTrue(false); // stub
+        bool unitPlacementResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
+        Unit unit = node.getOccupyingUnit();
+
+        Assert.IsTrue(unitPlacementResult);
+        Assert.IsTrue(node.isUnitPresent);
+        Assert.IsNotNull(unit);
+        Assert.AreSame(node, unit.getCurrentNode());
+        Assert.AreEqual(node.WorldPosition, unit.getMoveUnit().transform.position);
+
+        UnitPlacement.RemoveUnit(unit);
+
+        Assert.IsNull(node.getOccupyingUnit());
+        Assert.IsFalse(node.isUnitPresent);
+        Assert.IsNull(unit.getCurrentNode());
+        Assert.IsNull(unit.getMoveUnit());
+    }
+
+    [Test]
+    public void UnitPlacement_RemoveUnit_NullNode()
+    {
+        bool unitPlacementResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
+        Unit unit = node.getOccupyingUnit();
+
+        Assert.IsTrue(unitPlacementResult);
+        Assert.IsTrue(node.isUnitPresent);
+        Assert.IsNotNull(unit);
+        Assert.AreSame(node, unit.getCurrentNode());
+        Assert.AreEqual(node.WorldPosition, unit.getMoveUnit().transform.position);
+
+        unit.setCurrentNode(null);
+
+        LogAssert.Expect(
+            LogType.Error,
+            "Error: Unit does not belong to a node."
+        );
+
+        UnitPlacement.RemoveUnit(unit);
+
+        Assert.IsTrue(node.isUnitPresent);
+        Assert.AreSame(unit, node.getOccupyingUnit());
+        Assert.IsNull(unit.getCurrentNode());
+        Assert.IsNotNull(unit.getMoveUnit());
+    }
+
+    [Test]
+    public void UnitPlacement_RemoveUnit_NullMoveUnit()
+    {
+        bool unitPlacementResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
+        Unit unit = node.getOccupyingUnit();
+
+        Assert.IsTrue(unitPlacementResult);
+        Assert.IsTrue(node.isUnitPresent);
+        Assert.IsNotNull(unit);
+        Assert.AreSame(node, unit.getCurrentNode());
+        Assert.AreEqual(node.WorldPosition, unit.getMoveUnit().transform.position);
+
+        unit.setMoveUnit(null);
+
+        LogAssert.Expect(
+            LogType.Error,
+            "Error: Unit does not have a MoveUnit component."
+        );
+
+        UnitPlacement.RemoveUnit(unit);
+
+        Assert.IsTrue(node.isUnitPresent);
+        Assert.AreSame(unit, node.getOccupyingUnit());
+        Assert.IsNotNull(unit.getCurrentNode());
+        Assert.IsNull(unit.getMoveUnit());
+    }
+
+    [Test]
+    public void UnitPlacement_RemoveUnit_SecondUnit()
+    {
+        bool unitPlacementResult = unitPlacement.PlaceUnit(Unit.UnitTypeEnum.Swordsman, node);
+        Unit unit1 = node.getOccupyingUnit();
+
+        Assert.IsTrue(unitPlacementResult);
+        Assert.IsTrue(node.isUnitPresent);
+        Assert.IsNotNull(unit1);
+        Assert.AreSame(node, unit1.getCurrentNode());
+        Assert.AreEqual(node.WorldPosition, unit1.getMoveUnit().transform.position);
+
+        Unit unit2 = new Unit(Unit.UnitTypeEnum.Archer, node);
+        unit2.setCurrentNode(node);
+        node.setOccupyingUnit(unit2);
+
+        LogAssert.Expect(
+            LogType.Error,
+            "Error: Node contains a different unit."
+        );
+
+        UnitPlacement.RemoveUnit(unit1);
+
+        Assert.IsTrue(node.isUnitPresent);
+        Assert.AreNotSame(unit1, node.getOccupyingUnit());
+        Assert.AreSame(unit2, node.getOccupyingUnit());
+        Assert.AreSame(node, unit1.getCurrentNode());
+        Assert.AreSame(node, unit2.getCurrentNode());
+        Assert.AreSame(unit1.getCurrentNode(), unit2.getCurrentNode());
+        Assert.IsNotNull(unit1.getMoveUnit());
     }
 
     [TearDown]

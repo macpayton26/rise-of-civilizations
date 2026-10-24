@@ -39,7 +39,7 @@ public class UnitPlacement : MonoBehaviour
             return false;
         }
 
-        if (placementNode.isOccupied)
+        if (placementNode.isUnitPresent)
         {
             Debug.LogError($"Cannot place unit at ({placementNode.X}, {placementNode.Y}): GridNode is occupied by another unit.");
             return false;
@@ -130,6 +130,9 @@ public class UnitPlacement : MonoBehaviour
 
         currentNode.setOccupyingUnit(null);
         unit.setCurrentNode(null);
+        unit.setMoveUnit(null);
+
+        // if/else needed for testing
         if (Application.isPlaying)
         {
             Object.Destroy(moveUnit.gameObject);

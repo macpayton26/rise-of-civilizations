@@ -27,14 +27,6 @@ public class Player
     // Projected income per turn
     private Dictionary<ResourceType, int> income;
 
-    // constants 
-    // public const int S_Rocks_Requirement = 3;
-    // public const int S_Wood_Requirement = 3;
-    // public const int A_Rocks_Requirement = 5;
-    // public const int A_Wood_Requirement = 6;
-    // public const int C_Rocks_Requirement = 7;
-    // public const int C_Wood_Requirement = 9;
-
     // Constants for unit costs 
     public static readonly Dictionary<ResourceType, int> SwordsmanCost = new Dictionary<ResourceType, int> {
         { ResourceType.Rocks, 3 }, { ResourceType.Wood, 3 }
@@ -53,7 +45,7 @@ public class Player
     //constructor with parameters
     public Player(int id){
         this.playerID = id; 
-        this.username = "Daniel_The_Xavier_The_Third";
+        this.username = "Daniel_The_Third";
         this.rank = "noob";
         this.civilizationSize = 1;
         this.isActive = false;
@@ -173,19 +165,12 @@ public class Player
     internal void setCivilizationSize(int size){this.civilizationSize = size;}
     internal int getCivilizationSize(){return this.civilizationSize;}
 
-    // Dictionary<Resources.TypeEnum, int> resourceCount resourceCount["Wood"]
-
     internal void setisActive(bool active){ this.isActive = active;}
     internal bool getisActive(){ return this.isActive;}
 
-    // internal void setTotalWood(int total){ this.totalWood = total;}
-    // internal int getTotalWood(){ return this.totalWood;}
-
-    // internal void setTotalRocks(int total){ this.totalRocks = total;}
-    // internal int getTotalRocks(){ return this.totalRocks;}
-
     internal void setTotalUnits(int total){ this.totalUnitsOwned = total;}
     internal int getTotalUnits(){ return this.totalUnitsOwned;}
+
 
     
     // removing or adding resources from player object using string parameter and validating amount being withdrawn

@@ -1,0 +1,6 @@
+{
+    "name": "Player_Status_Panel",
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

@@ -16,7 +16,7 @@ public class PlayerTests
     // creating a player class object 
     public void CreatePlayer()
     {
-        playerTest01 = new Player(4);
+        playerTest01 = new Player(4, "TestPlayer", Color.white);
         testNode = new GridNode(0, 0, Vector3.zero, TerrainType.Grass);
     }
 

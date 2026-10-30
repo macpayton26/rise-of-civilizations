@@ -5,8 +5,9 @@ public class BuildingManager : MonoBehaviour
     [SerializeField] private GridGenerator gridGenerator;
     [SerializeField] public GameObject buildingPrefab;
 
+
     // Spawns a building prefab at specific grid coordinates
-    public BuildingBase SpawnBuilding(GameObject buildingPrefab, Vector3Int cellPos)
+    public BuildingBase SpawnBuilding(GameObject buildingPrefab, Vector3Int cellPos, int PlayerID)
     {
         GridNode node = gridGenerator.GetNodeFromPosition(cellPos);
 
@@ -16,9 +17,9 @@ public class BuildingManager : MonoBehaviour
             return null;
         }
 
-        if (node.isOccupied)
+        if (node.isOccupied || node.isUnitPresent)
         {
-            Debug.LogWarning("Node is already occupied by a building!");
+            Debug.LogWarning("Node is occupied!");
             return null;
         }
 
@@ -35,8 +36,8 @@ public class BuildingManager : MonoBehaviour
 
         if (building != null)
         {
-            building.InitializeBuilding(node);
-            node.setPlacedBuilding(building); // Assign to memory node
+            building.InitializeBuilding(node, PlayerID);
+            node.setPlacedBuilding(building);
             Debug.Log($"Successfully constructed {building.buildingName} at ({cellPos.x}, {cellPos.y})");
             return building;
         }

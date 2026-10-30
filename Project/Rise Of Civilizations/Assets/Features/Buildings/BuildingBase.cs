@@ -8,6 +8,7 @@ public abstract class BuildingBase : MonoBehaviour
     public string buildingName = "Base Building";
     public int currentLevel = 1;
     public int maxLevel = 3;
+    public int PlayerID; // ID of the player who owns this building
 
     [Header("Placement Data")]
     public Vector3Int gridCoordinates;
@@ -33,12 +34,14 @@ public abstract class BuildingBase : MonoBehaviour
         spriteRenderer.sortingOrder = 5; // 2D graphics layering
     }
 
-    public virtual void InitializeBuilding(GridNode node)
+    public virtual void InitializeBuilding(GridNode node, int PlayerID)
     {
         this.gridNode = node;
+        this.PlayerID = PlayerID;
         gridCoordinates = new Vector3Int(node.X, node.Y, 0);
         transform.position = node.WorldPosition;
         currentHealth = maxHealth;
+        spriteRenderer.color = PlayerManager.GetPlayerByID(PlayerID).GetPlayerColor();
     }
 
     // Called when an enemy attacks this building

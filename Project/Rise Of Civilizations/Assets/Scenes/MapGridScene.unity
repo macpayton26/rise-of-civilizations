@@ -1108,16 +1108,16 @@ MonoBehaviour:
     m_ActionName: 'Controls/MouseClick[/Mouse/leftButton]'
   - m_PersistentCalls:
       m_Calls: []
-    m_ActionId: 49e68b98-8d5d-4c64-8451-46ac7dcc73ce
-    m_ActionName: 'Controls/MoveUnit[/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow]'
-  - m_PersistentCalls:
-      m_Calls: []
     m_ActionId: 50d0460f-44a1-4017-863a-9d23cb7fc4fe
     m_ActionName: 'Controls/ScrollZoom[/Mouse/scroll]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 1ef172c7-db8f-4639-b621-326e6bd38474
     m_ActionName: 'Controls/KeyZoom[/Keyboard/minus,/Keyboard/equals]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: ac94a944-cde4-4f58-9b2c-baae6ac3220f
+    m_ActionName: 'Controls/exitEsc[/Keyboard/escape]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Controls
@@ -1427,6 +1427,8 @@ MonoBehaviour:
   unitPlacement: {fileID: 1019880706}
   buildingManager: {fileID: 1038666810}
   cameraController: {fileID: 519420034}
+  player1BuildingSpawn: {x: 6, y: 6, z: 0}
+  player2BuildingSpawn: {x: 13, y: 15, z: 0}
 --- !u!114 &1038666810
 MonoBehaviour:
   m_ObjectHideFlags: 0

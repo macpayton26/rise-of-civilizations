@@ -6,16 +6,22 @@ public class StartupManager : MonoBehaviour
     [SerializeField] private UnitPlacement unitPlacement;
     [SerializeField] private BuildingManager buildingManager;
     [SerializeField] private CameraController cameraController;
+
+    [Header("Building Spawn Settings")]
+    public Vector3Int player1BuildingSpawn = new Vector3Int(6, 6, 0);
+    public Vector3Int player2BuildingSpawn = new Vector3Int(13, 15, 0);
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Player player1 = new Player(1, "PlayerOne", Color.blue);
+        Player player2 = new Player(2, "PlayerTwo", Color.red);
         gridGenerator.InitializeGrid();
-        Vector3Int startBuildCords = new Vector3Int(6, 6, 0);
-        buildingManager.SpawnBuilding(buildingManager.buildingPrefab, startBuildCords);
+        buildingManager.SpawnBuilding(buildingManager.buildingPrefab, player1BuildingSpawn, player1.getplayerID());
+        buildingManager.SpawnBuilding(buildingManager.buildingPrefab, player2BuildingSpawn, player2.getplayerID());
         //Hard Coded starting point for premade map (need to change spawning method)
         unitPlacement.PlaceInitialUnits();
         cameraController.SetMapBounds(gridGenerator.width,gridGenerator.height,gridGenerator.terrainTilemap);
-        cameraController.CenterOnWorldPosition(startBuildCords);
+        cameraController.CenterOnWorldPosition(player1BuildingSpawn);
     }
 }

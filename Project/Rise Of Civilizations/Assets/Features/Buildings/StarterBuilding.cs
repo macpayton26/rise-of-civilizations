@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class StarterBuilding : BuildingBase
 {
+    // [Header("Building Stats")]
+    // public int maxLevel = 3;
+    // public int currentLevel = 1;
+    // public int PlayerID;
+
     [Header("Starter House Settings")]
     public int advProductionPerTurn = 1;
     
@@ -9,10 +14,12 @@ public class StarterBuilding : BuildingBase
     [Tooltip("Assign sprites for Level 1, Level 2, Level 3, etc.")]
     public Sprite[] levelSprites;
 
-    public override void InitializeBuilding(GridNode node)
+    public override void InitializeBuilding(GridNode node, int PlayerID)
     {
-        base.InitializeBuilding(node);
+        this.PlayerID = PlayerID;
+        base.InitializeBuilding(node, PlayerID);
         UpdateVisuals();
+
     }
 
     public override void OnTurn()

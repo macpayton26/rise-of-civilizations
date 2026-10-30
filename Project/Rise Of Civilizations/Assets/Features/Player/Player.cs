@@ -14,6 +14,7 @@ public class Player
     // private data fields
     private int playerID;
     private string username;
+    private Color playerColor;
     private bool isActive;
     private string rank;
     private int civilizationSize;
@@ -40,12 +41,13 @@ public class Player
     
 
     //empty constructor
-    public Player() : this(0){}
+    public Player() : this(0, "Player", Color.white){}
 
     //constructor with parameters
-    public Player(int id){
+    public Player(int id, string username, Color color){
         this.playerID = id; 
-        this.username = "Daniel_The_Third";
+        this.username = username;
+        this.playerColor = color;
         this.rank = "noob";
         this.civilizationSize = 1;
         this.isActive = false;
@@ -66,6 +68,8 @@ public class Player
             { ResourceType.Food, 0 },
             { ResourceType.TechPoints, 0 }
         };
+
+        PlayerManager.RegisterPlayer(id, this);
     }
 
     // --- Resource Management ---
@@ -158,6 +162,9 @@ public class Player
 
     internal void setUsername(string username){this.username = username;}
     internal string getUsername(){return this.username;}
+
+    internal void setPlayerColor(Color color){this.playerColor = color;}
+    internal Color GetPlayerColor(){return this.playerColor;}
 
     internal void setRank(string rank){ this.rank = rank;}
     internal string getRank(){return this.rank;}

@@ -27,6 +27,8 @@ public abstract class BuildingBase : MonoBehaviour
 
     // Event fired when destroyed (notifies BuildingManager)
     public event Action<BuildingBase, bool> OnBuildingDestroyed; // bool = isDeconstructedByPlayer
+    public event Action<int, int> HealthChanged;
+    [SerializeField] private UnitHealthBar healthBar;
 
     protected virtual void Awake()
     {
@@ -38,16 +40,25 @@ public abstract class BuildingBase : MonoBehaviour
     {
         this.gridNode = node;
         this.PlayerID = PlayerID;
+        node.setPlacedBuilding(this);
         gridCoordinates = new Vector3Int(node.X, node.Y, 0);
         transform.position = node.WorldPosition;
         currentHealth = maxHealth;
         spriteRenderer.color = PlayerManager.GetPlayerByID(PlayerID).GetPlayerColor();
+        if (healthBar != null)
+        {
+            healthBar.UpdateHealth(currentHealth, maxHealth);
+            HealthChanged += healthBar.UpdateHealth;
+        }
+
     }
 
     // Called when an enemy attacks this building
     public virtual void TakeDamage(int damageAmount)
     {
         currentHealth -= damageAmount;
+        HealthChanged?.Invoke(currentHealth, maxHealth);
+
         Debug.Log($"{buildingName} took {damageAmount} damage! Current HP: {currentHealth}/{maxHealth}");
 
         if (currentHealth <= 0)
@@ -73,6 +84,15 @@ public abstract class BuildingBase : MonoBehaviour
         // 1. Notify BuildingManager to free up the grid cell
         OnBuildingDestroyed?.Invoke(this, isDeconstructedByPlayer);
 
+        if (gridNode != null)
+        {
+            if (gridNode.placedBuilding == this)
+            {
+                gridNode.setPlacedBuilding(null);
+            }
+            gridNode = null;
+        }
+
         // 2. Play destruction effect or spawn rubble/ruins
         if (isDeconstructedByPlayer)
         {
@@ -87,6 +107,23 @@ public abstract class BuildingBase : MonoBehaviour
         Destroy(gameObject);
     }
 
+    internal GridNode getCurrentNode()
+    {
+        return this.gridNode;
+    }
+
+    internal int getCurrentHealth()
+    {
+        return this.currentHealth;
+    }
+
     public abstract void OnTurn();
     public abstract void Upgrade();
+    public virtual void OnDestroy()
+    {
+        if (healthBar != null)
+        {
+            HealthChanged -= healthBar.UpdateHealth;
+        }
+    }
 }

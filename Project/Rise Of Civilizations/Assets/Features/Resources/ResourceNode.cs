@@ -23,14 +23,14 @@ public class ResourceNode : MonoBehaviour
     }
 
     // Called when a unit steps on this node's tile
-    public void CaptureNode(int newOwnerID, Color playerColor)
+    public void CaptureNode(int newOwnerID)
     {
         ownerPlayerID = newOwnerID;
-        
+        PlayerManager.GetPlayerByID(ownerPlayerID).AddResource(resourceType, 10); //grant 10 resources immediately upon capture
         // Optional: Tint the sprite so the player knows they own it
-        spriteRenderer.color = playerColor; 
+        spriteRenderer.color = PlayerManager.GetPlayerByID(ownerPlayerID).GetPlayerColor(); 
         
-        Debug.Log($"Node at {gridCoordinates} captured by Player {newOwnerID}");
+        Debug.Log($"Node at {gridCoordinates} captured by {PlayerManager.GetPlayerByID(ownerPlayerID).getUsername()} (ID: {ownerPlayerID})");
     }
 
     // Returns the yield, but ONLY if a player owns it

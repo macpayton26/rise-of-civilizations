@@ -1459,8 +1459,16 @@ MonoBehaviour:
   rockPrefab: {fileID: 8990777086351837897, guid: e191dde830e69fa4896c577b5aa46cfd, type: 3}
   forestLocations:
   - {x: 6, y: 3}
+  - {x: 3, y: 9}
+  - {x: 10, y: 8}
+  - {x: 9, y: 15}
+  - {x: 12, y: 12}
   rockLocations:
   - {x: 8, y: 5}
+  - {x: 2, y: 6}
+  - {x: 15, y: 7}
+  - {x: 16, y: 13}
+  - {x: 13, y: 17}
 --- !u!1 &1103921566
 GameObject:
   m_ObjectHideFlags: 0

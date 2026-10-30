@@ -114,7 +114,7 @@ public class TileSelectionManager : MonoBehaviour
 
                 lastClickedCell = null;
 
-                if (TryAttackUnit(node))
+                if (TryAttackTarget(node))
                 {
                     return;
                 }
@@ -246,7 +246,7 @@ public class TileSelectionManager : MonoBehaviour
         GetSelectedUnitsRange();
     }
 
-    private bool TryAttackUnit(GridNode node)
+    private bool TryAttackTarget(GridNode node)
     {
         if (selectedUnit == null || node == null)
         {
@@ -255,12 +255,24 @@ public class TileSelectionManager : MonoBehaviour
 
         Unit targetUnit = node.getOccupyingUnit();
 
-        if (targetUnit == null || ReferenceEquals(selectedUnit, targetUnit))
+        if (targetUnit != null)
         {
-            return false;
+            if (ReferenceEquals(selectedUnit, targetUnit))
+            {
+                return false;
+            }
+    
+            return UnitAttack.Attack(selectedUnit, targetUnit);
         }
 
-        return UnitAttack.Attack(selectedUnit, targetUnit);
+        BuildingBase targetBuilding = node.getPlacedBuilding();
+
+        if (targetBuilding != null)
+        {
+            return UnitAttack.Attack(selectedUnit, targetBuilding);
+        }
+
+        return false;
     }
 
     private IEnumerator ProcessDelayedClick(Vector3Int cellPosition, GridNode node)

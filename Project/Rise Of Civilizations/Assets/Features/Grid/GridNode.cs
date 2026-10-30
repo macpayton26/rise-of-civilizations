@@ -77,5 +77,6 @@ public class GridNode
     public GameObject getPOI() {return this.POI;}
 
     public void setPlacedBuilding(BuildingBase building) {this.placedBuilding = building;}
+    public BuildingBase getPlacedBuilding() {return this.placedBuilding;}
 
 }

@@ -36,10 +36,19 @@ public static class UnitAttack
 
     public static bool Attack(Unit attacker, BuildingBase target)
     {
-        // if (!ValidateAttack(attacker, target.getNode())) { return false; }
-            // I need a way to get the node from BuildingBase, which only stores gridCoordinates : Vector3Int.
-            // Obvious path forward is GridGenerator.getNodeFromPos(gridCoordinates), but that would require getting GridGenerator; how would I do that?
-            // Pipe through: attacker.getMoveUnit().getComponent<GridGenerator>().getNodeFromPos(target.gridCoordinates); jfc that's confusing.
+        String debugLog = "";
+
+        if (!ValidateAttack(attacker, target.getCurrentNode()))
+        {
+            debugLog += "Invalid attack.";
+            Debug.Log(debugLog);
+            return false;
+        }
+
+        debugLog += "Valid attack.\n\n" +
+                    "BEFORE ATTACK\n" +
+                    $"Attacking unit: {attacker.getUnitTypeString()} with strength {attacker.getAttackStrengthPoints()}\n" +
+                    $"Defending building: Building with current health {target.getCurrentHealth()}\n";
 
         target.TakeDamage(attacker.getAttackStrengthPoints());
         // remove from battlefield is handled by BuildingBase.TakeDamage();
@@ -56,6 +65,10 @@ public static class UnitAttack
         // defendingPlayer.add_or_sub_resources('-', 'w', woodAmount);
         // attackingPlayer.add_or_sub_resources('+', 'w', woodAmount);
 
+        debugLog += "\nAFTER ATTACK\n" +
+                    $"Defending building: Building with current health {target.getCurrentHealth()}\n";
+
+        Debug.Log(debugLog);
         return true;
     }
 

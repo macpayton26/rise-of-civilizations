@@ -5,6 +5,7 @@ using UnityEngine;
 public class MoveUnit : MonoBehaviour
 {
     [SerializeField] private GridGenerator gridGenerator;
+    [SerializeField] private UnitHealthBar healthBar;
     private Unit unit;
     internal event Action UnitMoved;
 
@@ -16,6 +17,13 @@ public class MoveUnit : MonoBehaviour
     internal void setUnit(Unit unit)
     {
         this.unit = unit;
+
+        healthBar.UpdateHealth(
+            this.unit.getCurrentHealth(),
+            this.unit.getTotalHealth()
+        );
+
+        this.unit.HealthChanged += healthBar.UpdateHealth;
     }
 
     internal Vector3Int GetDirection(Vector2 moveInput)
@@ -64,5 +72,13 @@ public class MoveUnit : MonoBehaviour
         UnitMoved?.Invoke();
 
         return true;
+    }
+
+    private void OnDestroy()
+    {
+        if (unit != null && healthBar != null)
+        {
+            unit.HealthChanged -= healthBar.UpdateHealth;
+        }
     }
 }

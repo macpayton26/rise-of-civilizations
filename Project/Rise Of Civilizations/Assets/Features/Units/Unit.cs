@@ -24,6 +24,8 @@ public class Unit
 
     internal bool isAlive => currentHealth > 0;
 
+    public event Action<int, int> HealthChanged;
+
     internal Unit(UnitTypeEnum unitType, GridNode currentNode)
     {
         this.currentNode = currentNode;
@@ -112,16 +114,10 @@ public class Unit
         this.currentHealth = totalHealth;
     }
     public void decreaseCurrentHealth(int attackStrength){
-        this.currentHealth -= attackStrength;
+        this.currentHealth = Math.Max(0, currentHealth - attackStrength);
 
-        if (currentHealth < 0)
-        {
-            this.currentHealth = 0;
-        }
+        HealthChanged?.Invoke(this.currentHealth, this.totalHealth);
     }
-    /* public bool isAlive(){
-        return currentHealth > 0;
-    } */
 
     public int getAttackRangePoints(){
         return this.attackRangePoints;

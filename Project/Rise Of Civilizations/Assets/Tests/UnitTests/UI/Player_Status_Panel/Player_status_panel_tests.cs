@@ -21,7 +21,7 @@ public class Player_status_panel_tests
     public void SetUp()
     {
         playerTest01 = new Player(4,"TestPlayer", Color.white);
-        testNode = new GridNode(0,0, Vector3.zero, TerrianType.Grass);
+        testNode = new GridNode(0,0, Vector3.zero, TerrainType.Grass);
 
         // build a runtime gameobject matching PLayer Status Panel structure
         panelGameObject = new GameObject("PlayerStatusPanel");

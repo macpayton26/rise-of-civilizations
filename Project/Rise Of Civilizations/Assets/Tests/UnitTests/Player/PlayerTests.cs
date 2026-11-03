@@ -47,24 +47,6 @@ public class PlayerTests
         Assert.That(playerTest01.GetResource(ResourceType.Wood), Is.EqualTo(15));
     }
 
-    // Deprecated: resources are only subtracted when player spends them to buy units or buildings, so this test is no longer relevant
-    
-    // Testing resource removal (calling removeResource instead of addResource)
-    // [Test]
-    // public void RemovingRocks() {
-    //     playerTest01.add_or_sub_resources('+', 'r', 20);
-    //     Assert.That(playerTest01.add_or_sub_resources('-', 'r', 5), Is.EqualTo(true));
-    //     Assert.That(playerTest01.GetResource(ResourceType.Rocks), Is.EqualTo(15));
-    // }
-
-    // [Test]
-    // public void RemovingWoodNegativeBalance() {
-    //     playerTest01.add_or_sub_resources('+', 'w', 5);
-        
-    //     // Testing subtraction via add_or_sub_resources (or removeResource if you kept it)
-    //     Assert.That(playerTest01.add_or_sub_resources('-', 'w', 10), Is.EqualTo(false));
-    //     Assert.That(playerTest01.GetResource(ResourceType.Wood), Is.EqualTo(5)); // Should remain unchanged
-    // }
 
     // Testing adding units to a players account
     [Test]

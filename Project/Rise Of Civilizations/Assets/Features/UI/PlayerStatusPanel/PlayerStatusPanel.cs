@@ -1,5 +1,5 @@
 // Stephanie Beltran
-// creaing a class to upate the student panel text from the provided player
+// creaing a class to upate the player panel text from the provided player
 
 using UnityEngine;
 using UnityEngine.UI;

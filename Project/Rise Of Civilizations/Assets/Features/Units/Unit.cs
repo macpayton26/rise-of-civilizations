@@ -13,6 +13,8 @@ public class Unit
     private int currentHealth;
     private int attackRangePoints;
     private int attackStrengthPoints;
+    private int level; // upgrade level through the main building
+
     public enum UnitTypeEnum
     {
         Swordsman,
@@ -126,6 +128,16 @@ public class Unit
     public int getAttackStrengthPoints(){
         return this.attackStrengthPoints;
     }
+    
+    // added a getter and setter for unit level
+
+    public int getLevel(){
+        return this.level;
+    }
+
+    internal void setLevel(int level){
+        this.level = level;
+    }
 
     internal MoveUnit getMoveUnit()
     {
@@ -137,12 +149,12 @@ public class Unit
         this.moveUnit = moveUnit;
     }
 
-    internal string getUnitTypeString()
+    public string getUnitTypeString()
     {
         return this.unitTypeString;
     }
 
-    internal UnitTypeEnum getUnitType()
+    public UnitTypeEnum getUnitType()
     {
         switch(this.unitTypeString)
         {
@@ -167,5 +179,6 @@ public class Unit
     {
         return this.totalHealth;
     }
+    
 
 }

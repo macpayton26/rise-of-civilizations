@@ -1,5 +1,5 @@
 {
-    "name": "Player_Status_Panel",
+    "name": "GamePlay",
     "optionalUnityReferences": [
         "TestAssemblies"
     ]

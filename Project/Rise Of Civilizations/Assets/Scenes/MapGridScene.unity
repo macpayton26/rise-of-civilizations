@@ -463,7 +463,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4174666005521775862, guid: 3b4467c93c2c34e20b472dfa6b8577ea, type: 3}
+  m_Sprite: {fileID: 5453890884843698597, guid: 3b4467c93c2c34e20b472dfa6b8577ea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1443,6 +1443,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: RiseOfCivilizations::BuildingManager
   gridGenerator: {fileID: 1358628433}
   buildingPrefab: {fileID: 5148608421451534053, guid: 7afafafe164bcfd46bb50e1145bdcf0f, type: 3}
+  swordsmanPrefab: {fileID: 9212371140615493716, guid: d09ed144542484540a0f2dac41d94c39, type: 3}
+  archerPrefab: {fileID: 5995333803740783878, guid: e2e50e7b2a65bad41bff862ed17ef597, type: 3}
+  cavalryPrefab: {fileID: 4273728629003376024, guid: ac31d8c93e155a543a4d4e7952dd06f9, type: 3}
 --- !u!114 &1038666811
 MonoBehaviour:
   m_ObjectHideFlags: 0

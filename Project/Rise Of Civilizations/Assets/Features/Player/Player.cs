@@ -135,11 +135,9 @@ public class Player
         }
     }
 
-    public bool create_and_add_Unit(Unit.UnitTypeEnum unitEnum, GridNode currentNode)
-    {
+    public bool create_and_add_Unit(Unit.UnitTypeEnum unitEnum, GridNode currentNode){
         if (this.buyUnit(unitEnum))
         {
-            //need to call PlaceUnit to place on grid
             Unit newUnit = new Unit(unitEnum, currentNode);
             newUnit.setOwnerId(this.playerID);
             
@@ -150,24 +148,34 @@ public class Player
             System.Array.Resize(ref this.units, this.totalUnitsOwned + 1);
             this.units[this.totalUnitsOwned] = newUnit;
             this.totalUnitsOwned++;
+
+            // Find the BuildingManager in the scene and spawn the visual unit
+            BuildingManager buildingMgr = Object.FindFirstObjectByType<BuildingManager>();
+            if (buildingMgr != null)
+            {
+                buildingMgr.SpawnUnitVisual(newUnit, currentNode, this.playerColor);
+            }
+
             return true;
         }
         Debug.Log("Unable to build and add Unit");
         return false;
     }
 
+
+
     // getters and setters
     internal void setplayerID(int id){ this.playerID = id;}
     internal int getplayerID() {return this.playerID;}
 
     internal void setUsername(string username){this.username = username;}
-    internal string getUsername(){return this.username;}
+    public string getUsername(){return this.username;}
 
     internal void setPlayerColor(Color color){this.playerColor = color;}
-    internal Color GetPlayerColor(){return this.playerColor;}
+    public Color GetPlayerColor(){return this.playerColor;}
 
     internal void setRank(string rank){ this.rank = rank;}
-    internal string getRank(){return this.rank;}
+    public string getRank(){return this.rank;}
 
     internal void setCivilizationSize(int size){this.civilizationSize = size;}
     internal int getCivilizationSize(){return this.civilizationSize;}
@@ -177,6 +185,8 @@ public class Player
 
     internal void setTotalUnits(int total){ this.totalUnitsOwned = total;}
     internal int getTotalUnits(){ return this.totalUnitsOwned;}
+
+    public Unit[] GetUnits(){ return this.units ?? new Unit[0];}
 }
 
     

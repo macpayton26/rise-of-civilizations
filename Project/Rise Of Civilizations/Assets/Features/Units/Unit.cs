@@ -11,7 +11,7 @@ public class Unit
     private bool isActive;
     private int totalHealth;
     private int currentHealth;
-    private int attackRangePoints;
+    private (int min, int max) attackRangePoints;
     private int attackStrengthPoints;
     public enum UnitTypeEnum
     {
@@ -34,21 +34,21 @@ public class Unit
             case UnitTypeEnum.Swordsman:
                 this.totalMovementPoints = 2;
                 this.totalHealth = 5;
-                this.attackRangePoints = 1;
+                this.attackRangePoints = (1, 1);
                 this.attackStrengthPoints = 1;
                 this.unitTypeString = "Swordsman";
                 break;
             case UnitTypeEnum.Archer:
                 this.totalMovementPoints = 2;
                 this.totalHealth = 3;
-                this.attackRangePoints = 2;
+                this.attackRangePoints = (2, 2);
                 this.attackStrengthPoints = 2;
                 this.unitTypeString = "Archer";
                 break;
             case UnitTypeEnum.Cavalry:
                 this.totalMovementPoints = 4;
                 this.totalHealth = 7;
-                this.attackRangePoints = 1;
+                this.attackRangePoints = (1, 1);
                 this.attackStrengthPoints = 3;
                 this.unitTypeString = "Horsey Dude";
                 break;
@@ -119,7 +119,7 @@ public class Unit
         HealthChanged?.Invoke(this.currentHealth, this.totalHealth);
     }
 
-    public int getAttackRangePoints(){
+    public (int min, int max) getAttackRangePoints(){
         return this.attackRangePoints;
     }
 

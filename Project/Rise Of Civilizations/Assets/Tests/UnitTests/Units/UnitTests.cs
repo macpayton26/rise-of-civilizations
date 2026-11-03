@@ -35,7 +35,8 @@ public class Unit_SwordsmanInitializationTests
     [Test]
     public void Swordsman_AttackRangePoints()
     {
-        Assert.AreEqual(1, swordsman.getAttackRangePoints());
+        Assert.AreEqual(1, swordsman.getAttackRangePoints().min);
+        Assert.AreEqual(1, swordsman.getAttackRangePoints().max);
     }
 
     [Test]
@@ -102,7 +103,8 @@ public class Unit_ArcherInitializationTests
     [Test]
     public void Archer_AttackRangePoints()
     {
-        Assert.AreEqual(2, archer.getAttackRangePoints());
+        Assert.AreEqual(2, archer.getAttackRangePoints().min);
+        Assert.AreEqual(2, archer.getAttackRangePoints().max);
     }
 
     [Test]
@@ -169,7 +171,8 @@ public class Unit_CavalryInitializationTests
     [Test]
     public void Cavalry_AttackRangePoints()
     {
-        Assert.AreEqual(1, cavalry.getAttackRangePoints());
+        Assert.AreEqual(1, cavalry.getAttackRangePoints().min);
+        Assert.AreEqual(1, cavalry.getAttackRangePoints().max);
     }
 
     [Test]

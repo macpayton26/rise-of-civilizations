@@ -5,6 +5,11 @@ public class BuildingManager : MonoBehaviour
     [SerializeField] private GridGenerator gridGenerator;
     [SerializeField] public GameObject buildingPrefab;
 
+    [Header("Unit Visual Prefabs")]
+    public GameObject swordsmanPrefab;
+    public GameObject archerPrefab;
+    public GameObject cavalryPrefab;
+
 
     // Spawns a building prefab at specific grid coordinates
     public BuildingBase SpawnBuilding(GameObject buildingPrefab, Vector3Int cellPos, int PlayerID)
@@ -57,6 +62,37 @@ public class BuildingManager : MonoBehaviour
         else
         {
             Debug.LogWarning("No building exists at this location to upgrade!");
+        }
+    }
+
+    // Call this to visually instantiate a unit onto the grid scene
+    public GameObject SpawnUnitVisual(Unit unit, GridNode targetNode, Color playerColor){
+        GameObject prefabToSpawn = GetPrefabForUnitType(unit.getUnitType());
+        if (prefabToSpawn == null){
+            Debug.LogWarning($"No visual prefab assigned for unit type: {unit.getUnitTypeString()}");
+            return null;
+        }
+
+        // Instantiate at the node's world position
+        GameObject unitObj = Instantiate(prefabToSpawn, targetNode.WorldPosition, Quaternion.identity);
+        
+        // Tint the sprite to match the player's color
+        SpriteRenderer sr = unitObj.GetComponent<SpriteRenderer>();
+        if (sr != null)
+        {
+            sr.color = playerColor;
+        }
+
+        Debug.Log($"Spawned visual {unit.getUnitTypeString()} at Grid ({targetNode.X}, {targetNode.Y})");
+        return unitObj;
+    }
+
+    private GameObject GetPrefabForUnitType(Unit.UnitTypeEnum type){
+        switch (type){
+            case Unit.UnitTypeEnum.Swordsman: return swordsmanPrefab;
+            case Unit.UnitTypeEnum.Archer: return archerPrefab;
+            case Unit.UnitTypeEnum.Cavalry: return cavalryPrefab;
+            default: return null;
         }
     }
 }

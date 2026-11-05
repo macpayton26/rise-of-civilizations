@@ -14,9 +14,9 @@ public class UnitPlacement : MonoBehaviour
 
     public void PlaceInitialUnits()
     {
-        PlaceUnit(Unit.UnitTypeEnum.Swordsman, 2, 4);
-        PlaceUnit(Unit.UnitTypeEnum.Cavalry, 5, 5);
-        PlaceUnit(Unit.UnitTypeEnum.Archer, 11, 10);
+        PlaceUnit(Unit.UnitTypeEnum.Swordsman, 2, 4, 1);
+        PlaceUnit(Unit.UnitTypeEnum.Cavalry, 5, 5, 1);
+        PlaceUnit(Unit.UnitTypeEnum.Archer, 11, 10, 2);
     }
 
     internal bool PlaceUnit(Unit.UnitTypeEnum newUnitType, int x, int y)
@@ -66,6 +66,32 @@ public class UnitPlacement : MonoBehaviour
 
         placementNode.setOccupyingUnit(newUnit);
         moveUnit.setGridGenerator(gridGenerator);
+
+        return true;
+    }
+
+    internal bool PlaceUnit(Unit.UnitTypeEnum newUnitType, GridNode placementNode, int playerID)
+    {
+        bool wasPlaced = PlaceUnit(newUnitType, placementNode);
+
+        if(!wasPlaced) {return false;}
+
+        Unit placedUnit = placementNode.getOccupyingUnit();
+
+        if (placedUnit != null) {placedUnit.setOwnerId(playerID);}
+
+        return true;
+    }
+
+    internal bool PlaceUnit(Unit.UnitTypeEnum newUnitType, int x, int y, int playerID)
+    {
+        bool wasPlaced = PlaceUnit(newUnitType, x, y);
+
+        if(!wasPlaced) {return false;}
+
+        Unit placedUnit = getPlacementNode(x,y).getOccupyingUnit();
+
+        if (placedUnit != null) {placedUnit.setOwnerId(playerID);}
 
         return true;
     }

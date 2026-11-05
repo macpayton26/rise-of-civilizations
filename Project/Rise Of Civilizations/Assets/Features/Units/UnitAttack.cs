@@ -16,6 +16,13 @@ public static class UnitAttack
             return false;
         }
 
+        if(attacker.getOwnerId() == target.getOwnerId())
+        {
+            debugLog += "Owned by same player. Invalid attack.";
+            Debug.Log(debugLog);
+            return false;
+        }
+
         debugLog += "Valid attack.\n\n" +
                     "BEFORE ATTACK\n" +
                     $"Attacking unit: {attacker.getUnitTypeString()} with strength {attacker.getAttackStrengthPoints()}\n" +
@@ -44,6 +51,13 @@ public static class UnitAttack
         {
             debugLog += "Invalid attack.";
             Debug.LogError(debugLog);
+            return false;
+        }
+
+        if(attacker.getOwnerId() == target.PlayerID)
+        {
+            debugLog += "Owned by same player. Invalid attack.";
+            Debug.Log(debugLog);
             return false;
         }
 

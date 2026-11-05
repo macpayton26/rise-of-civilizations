@@ -150,7 +150,7 @@ public class Player
             this.totalUnitsOwned++;
 
             // Find the BuildingManager in the scene and spawn the visual unit
-            BuildingManager buildingMgr = Object.FindFirstObjectByType<BuildingManager>();
+            BuildingManager buildingMgr = Object.FindAnyObjectByType<BuildingManager>();
             if (buildingMgr != null)
             {
                 buildingMgr.SpawnUnitVisual(newUnit, currentNode, this.playerColor);

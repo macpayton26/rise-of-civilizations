@@ -30,6 +30,7 @@ public class Unit
 
     internal Unit(UnitTypeEnum unitType, GridNode currentNode)
     {
+        this.ownerId = -1;
         this.currentNode = currentNode;
         switch(unitType)
         {
@@ -58,6 +59,11 @@ public class Unit
 
         this.activeMovementPoints = totalMovementPoints;
         this.currentHealth = totalHealth;  
+    }
+
+    internal Unit(UnitTypeEnum unitType, GridNode currentNode, int playerID) : this(unitType,currentNode)
+    {
+        this.ownerId = playerID;
     }
 
     internal GridNode getCurrentNode()

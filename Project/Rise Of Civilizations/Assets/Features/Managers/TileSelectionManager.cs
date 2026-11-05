@@ -271,6 +271,13 @@ public class TileSelectionManager : MonoBehaviour
         {
             return UnitAttack.Attack(selectedUnit, targetBuilding);
         }
+        
+        GameObject targetResource = node.getPOI();
+
+        if(targetResource != null)
+        {
+            targetResource.GetComponent<ResourceNode>().CaptureNode(selectedUnit.getOwnerId());
+        }
 
         return false;
     }

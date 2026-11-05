@@ -262,14 +262,14 @@ public class TileSelectionManager : MonoBehaviour
                 return false;
             }
     
-            return UnitAttack.Attack(selectedUnit, targetUnit);
+            return UnitAttack.Attack(selectedUnit, targetUnit, gridGenScript);
         }
 
         BuildingBase targetBuilding = node.getPlacedBuilding();
 
         if (targetBuilding != null)
         {
-            return UnitAttack.Attack(selectedUnit, targetBuilding);
+            return UnitAttack.Attack(selectedUnit, targetBuilding, gridGenScript);
         }
 
         return false;

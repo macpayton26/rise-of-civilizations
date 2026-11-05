@@ -5,11 +5,11 @@ using UnityEngine;
 
 public static class UnitAttack
 {
-    public static bool Attack(Unit attacker, Unit target)
+    public static bool Attack(Unit attacker, Unit target, GridGenerator gridGen)
     {
         String debugLog = "";
 
-        if (!ValidateAttack(attacker, target.getCurrentNode()))
+        if (!ValidateAttack(attacker, target.getCurrentNode(), gridGen))
         {
             debugLog += "Invalid attack.";
             Debug.LogError(debugLog);
@@ -36,11 +36,11 @@ public static class UnitAttack
         return true;
     }
 
-    public static bool Attack(Unit attacker, BuildingBase target)
+    public static bool Attack(Unit attacker, BuildingBase target, GridGenerator gridGen)
     {
         String debugLog = "";
 
-        if (!ValidateAttack(attacker, target.getCurrentNode()))
+        if (!ValidateAttack(attacker, target.getCurrentNode(), gridGen))
         {
             debugLog += "Invalid attack.";
             Debug.LogError(debugLog);
@@ -74,7 +74,7 @@ public static class UnitAttack
         return true;
     }
 
-    private static bool ValidateAttack(Unit attacker, GridNode targetNode)
+    private static bool ValidateAttack(Unit attacker, GridNode targetNode, GridGenerator gridGen)
     {
         if (targetNode == null)
         {
@@ -83,7 +83,7 @@ public static class UnitAttack
         }
 
         AttackRangeCalculator rangeCalculator = new AttackRangeCalculator();
-        //need to get gridprovider / set it for rangeCalculator
+        rangeCalculator.setGridProvider(gridGen);
         HashSet<GridNode> attackRange = rangeCalculator.GetAttackableNodes(attacker.getCurrentNode());
         if (!(attackRange.Contains(targetNode)))
         {

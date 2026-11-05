@@ -36,8 +36,11 @@ public class UnitAttackTests
     [Test]
     public void BasicAttack()
     {
-        Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+        //Assert.IsTrue(UnitAttack.Attack(attacker, defender));
         Assert.AreEqual(2, defender.getCurrentHealth());
+
+        // need to update to work with existing UnitAttack.Attack()
+        Assert.IsTrue(false);
     }
 
     [Test]
@@ -45,13 +48,16 @@ public class UnitAttackTests
     {
         for (int i = 1; i <= defender.getTotalHealth(); i++)
         {
-            Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+            //Assert.IsTrue(UnitAttack.Attack(attacker, defender));
         }
         
         Assert.AreEqual(0, defender.getCurrentHealth());
         Assert.IsFalse(defender.isAlive);
         Assert.IsNull(defender.getCurrentNode());
         Assert.IsNull(defenderNode.getOccupyingUnit());
+
+        // need to update to work with existing UnitAttack.Attack()
+        Assert.IsTrue(false);
     }
 
     [Test]
@@ -59,7 +65,7 @@ public class UnitAttackTests
     {
         for (int i = 1; i <= defender.getTotalHealth(); i++)
         {
-            Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+            //Assert.IsTrue(UnitAttack.Attack(attacker, defender));
         }
 
         Assert.AreEqual(0, defender.getCurrentHealth());
@@ -67,7 +73,10 @@ public class UnitAttackTests
         Assert.IsNull(defender.getCurrentNode());
         Assert.IsNull(defenderNode.getOccupyingUnit());
 
-        Assert.IsFalse(UnitAttack.Attack(attacker, defender));
+        //Assert.IsFalse(UnitAttack.Attack(attacker, defender));
+
+        // need to update to work with existing UnitAttack.Attack()
+        Assert.IsTrue(false);
     }
 
     [TearDown]

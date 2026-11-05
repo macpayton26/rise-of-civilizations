@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using TextMateSharp.Themes;
 using UnityEngine;
 
 public static class UnitAttack
@@ -10,7 +12,7 @@ public static class UnitAttack
         if (!ValidateAttack(attacker, target.getCurrentNode()))
         {
             debugLog += "Invalid attack.";
-            Debug.Log(debugLog);
+            Debug.LogError(debugLog);
             return false;
         }
 
@@ -41,7 +43,7 @@ public static class UnitAttack
         if (!ValidateAttack(attacker, target.getCurrentNode()))
         {
             debugLog += "Invalid attack.";
-            Debug.Log(debugLog);
+            Debug.LogError(debugLog);
             return false;
         }
 
@@ -74,17 +76,29 @@ public static class UnitAttack
 
     private static bool ValidateAttack(Unit attacker, GridNode targetNode)
     {
-        String debugLog = "";
-        // targetNode is occupied?
         if (targetNode == null)
         {
-            debugLog += "The target node is null.";
-            Debug.Log(debugLog);
+            Debug.LogError("The target node is null.");
             return false;
         }
-        // Is in range?
-            // Need AttackRangeCalculator, largely based on Dijkstra's?
-            // If attacker.getAttackRangePoints = 1, get neighbors; if 2, get neighbors 2 nodes out - neighbor.1
+
+        AttackRangeCalculator rangeCalculator = new AttackRangeCalculator();
+        //need to get gridprovider / set it for rangeCalculator
+        HashSet<GridNode> attackRange = rangeCalculator.GetAttackableNodes(attacker.getCurrentNode());
+        if (!(attackRange.Contains(targetNode)))
+        {
+            Debug.LogError("The target node is not in range for the selected unit.");
+            return false;
+        }
+
+        Unit targetUnit = targetNode.getOccupyingUnit();
+        BuildingBase targetBuilding = targetNode.getPlacedBuilding();
+        if (targetUnit == null && targetBuilding == null)
+        {
+            Debug.LogError("The targeted node does not contain a valid target (no unit or building.)");
+            return false;
+        }
+
         // Controlled by different players?
             // Need way of getting players
             // Using node here complicates that - I could overload this method again, or we could make Unit and BuildingBase inherit from a shared class.

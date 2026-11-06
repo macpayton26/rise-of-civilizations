@@ -65,32 +65,32 @@ public class BuildingManager : MonoBehaviour
         }
     }
 
-    // Call this to visually instantiate a unit onto the grid scene
-    public void SpawnUnitVisual(Unit unit, GridNode targetNode, Color playerColor)
-    {
-        GameObject prefabToSpawn = GetPrefabForUnitType(unit.getUnitType());
-        if (prefabToSpawn == null) return;
+    // Unnecessary method for spawning units visually, as unit placement is handled by UnitPlacement
+    // public void SpawnUnitVisual(Unit unit, GridNode targetNode, Color playerColor)
+    // {
+    //     GameObject prefabToSpawn = GetPrefabForUnitType(unit.getUnitType());
+    //     if (prefabToSpawn == null) return;
 
-        GameObject unitObj = Instantiate(prefabToSpawn, targetNode.WorldPosition, Quaternion.identity);
+    //     GameObject unitObj = Instantiate(prefabToSpawn, targetNode.WorldPosition, Quaternion.identity);
         
-        // Apply the player's color to the unit's SpriteRenderer
-        SpriteRenderer sr = unitObj.GetComponent<SpriteRenderer>();
-        if (sr != null)
-        {
-            sr.color = playerColor;
-        }
+    //     // Apply the player's color to the unit's SpriteRenderer
+    //     SpriteRenderer sr = unitObj.GetComponent<SpriteRenderer>();
+    //     if (sr != null)
+    //     {
+    //         sr.color = playerColor;
+    //     }
 
-        // Also apply to any child owner indicator if your prefabs use one
-        UnitOwnerIndicator indicator = unitObj.GetComponentInChildren<UnitOwnerIndicator>(true);
-        if (indicator != null)
-        {
-            SpriteRenderer indicatorSr = indicator.GetComponent<SpriteRenderer>();
-            if (indicatorSr != null)
-            {
-                indicatorSr.color = playerColor;
-            }
-        }
-    }
+    //     // Also apply to any child owner indicator if your prefabs use one
+    //     UnitOwnerIndicator indicator = unitObj.GetComponentInChildren<UnitOwnerIndicator>(true);
+    //     if (indicator != null)
+    //     {
+    //         SpriteRenderer indicatorSr = indicator.GetComponent<SpriteRenderer>();
+    //         if (indicatorSr != null)
+    //         {
+    //             indicatorSr.color = playerColor;
+    //         }
+    //     }
+    // }
 
     private GameObject GetPrefabForUnitType(Unit.UnitTypeEnum type){
         switch (type){

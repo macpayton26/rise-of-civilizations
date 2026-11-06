@@ -160,11 +160,11 @@ public class Player
             this.totalUnitsOwned++;
 
             // Properly declare buildingMgr before calling methods on it
-            BuildingManager buildingMgr = UnityEngine.Object.FindAnyObjectByType<BuildingManager>();
-            if (buildingMgr != null)
-            {
-                buildingMgr.SpawnUnitVisual(newUnit, currentNode, this.playerColor);
-            }
+            // BuildingManager buildingMgr = UnityEngine.Object.FindAnyObjectByType<BuildingManager>();
+            // if (buildingMgr != null)
+            // {
+            //     buildingMgr.SpawnUnitVisual(newUnit, currentNode, this.playerColor);
+            // }
 
             return true;
         }

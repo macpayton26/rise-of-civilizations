@@ -3265,7 +3265,7 @@ MonoBehaviour:
   targetTilemap: {fileID: 1809974488}
   mainCamera: {fileID: 519420031}
   movementRangeHighlight: {fileID: 1483753793}
-  attackRangeHighlight: {fileID: 0}
+  attackRangeHighlight: {fileID: 1483753794}
 --- !u!4 &1038666808
 Transform:
   m_ObjectHideFlags: 0
@@ -5399,6 +5399,7 @@ GameObject:
   - component: {fileID: 1483753791}
   - component: {fileID: 1483753790}
   - component: {fileID: 1483753793}
+  - component: {fileID: 1483753794}
   m_Layer: 0
   m_Name: GridHighlight
   m_TagString: Untagged
@@ -5509,6 +5510,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: RiseOfCivilizations::MovementRangeHighlightController
   movementHighlightPrefab: {fileID: 3564743600219327336, guid: 318f836740e39cc4884dbaef4a468b0e, type: 3}
+--- !u!114 &1483753794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1483753789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 276d850c92b3a4b46b154084c3e83335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::AttackRangeHighlightController
+  attackRangeHighlightPrefab: {fileID: 3564743600219327336, guid: bca19e813f0f386489b93d4f78688bab, type: 3}
 --- !u!1 &1495632126
 GameObject:
   m_ObjectHideFlags: 0

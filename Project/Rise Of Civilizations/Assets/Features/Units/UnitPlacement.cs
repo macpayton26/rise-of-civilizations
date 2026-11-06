@@ -83,22 +83,29 @@ public class UnitPlacement : MonoBehaviour
 
         Unit placedUnit = placementNode.getOccupyingUnit();
 
-        if (placedUnit != null) {placedUnit.setOwnerId(playerID);}
+        if (placedUnit != null) 
+        {
+            placedUnit.setOwnerId(playerID);
+
+            UnitOwnerIndicator indicator = placedUnit.getMoveUnit().GetComponentInChildren<UnitOwnerIndicator>(true);
+
+            if (indicator != null)
+            {
+                indicator.SetOnwer(playerID);
+            }
+            else
+            {
+                Debug.LogWarning($"Unit prefab is missing an owner indicator: {newUnitType}");
+            }
+        }
 
         return true;
     }
 
     internal bool PlaceUnit(Unit.UnitTypeEnum newUnitType, int x, int y, int playerID)
     {
-        bool wasPlaced = PlaceUnit(newUnitType, x, y);
-
-        if(!wasPlaced) {return false;}
-
-        Unit placedUnit = getPlacementNode(x,y).getOccupyingUnit();
-
-        if (placedUnit != null) {placedUnit.setOwnerId(playerID);}
-
-        return true;
+        GridNode placementNode = getPlacementNode(x, y);
+        return PlaceUnit(newUnitType, placementNode, playerID);
     }
 
     private GridNode getPlacementNode(int x, int y)

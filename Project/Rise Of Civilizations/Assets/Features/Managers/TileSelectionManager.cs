@@ -3,11 +3,12 @@ using UnityEngine.Tilemaps;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using System.Collections;
-using UnityEditor; // Required for Unity 6 New Input System
 
 public class TileSelectionManager : MonoBehaviour
 {
     public GridGenerator gridGenScript;
+
+    private int currentPlayerId = 1;
 
     [Header("Input Action References")]
     [SerializeField] private InputActionReference pointActionReference;  // Your Vector2 position action
@@ -35,6 +36,12 @@ public class TileSelectionManager : MonoBehaviour
     }
 
     SelectionModes currentMode = SelectionModes.Movement;
+
+    public void SetCurrentPlayerId(int playerId)
+    {
+        currentPlayerId = playerId;
+        ClearSelectedUnit();
+    }
 
     void Awake()
     {
@@ -168,24 +175,6 @@ public class TileSelectionManager : MonoBehaviour
 
     private void ProcessTileSelection(Vector3Int coordinates, GridNode node)
     {
-        BuildingBase building = node.getPlacedBuilding();
-        if (building != null)
-        {
-            StarterBuilding starterBuilding = building as StarterBuilding;
-            if (starterBuilding != null)
-            {
-                if (UnitCatalogUI.Instance != null)
-                {
-                    UnitCatalogUI.Instance.OpenPanel(starterBuilding);
-                    Debug.Log($"Opened Unit Catalog for Starter Building at {coordinates}");
-                }
-                return; // Stop further selection logic (like selecting units or moving)
-            }
-        }
-
-        string debugTileSelection = $"Successfully selected GridNode: '{node.getTerrainType()}' at Grid Coordinates: {coordinates}\n" +
-                                    $"Current selection mode: {currentMode.ToString()}";
-        
         if (currentMode == SelectionModes.Attack)
         {
             if ((node.getOccupyingUnit() == null) && (node.getPlacedBuilding() == null) && (node.getPOI() == null)) 
@@ -199,6 +188,24 @@ public class TileSelectionManager : MonoBehaviour
 
             return;
         }
+
+        BuildingBase building = node.getPlacedBuilding();
+        if (building != null)
+        {
+            if (building.PlayerID == currentPlayerId && building is StarterBuilding starterBuilding)
+            {
+                if (UnitCatalogUI.Instance != null)
+                {
+                    UnitCatalogUI.Instance.OpenPanel(starterBuilding);
+                    Debug.Log($"Opened Unit Catalog for Starter Building at {coordinates}");
+                }
+                return; // Stop further selection logic (like selecting units or moving)
+            }
+        }
+
+        string debugTileSelection = $"Successfully selected GridNode: '{node.getTerrainType()}' at Grid Coordinates: {coordinates}\n" +
+                                    $"Current selection mode: {currentMode.ToString()}";
+        
 
         bool tryToSelectUnit = TrySelectUnit(node);
 
@@ -272,7 +279,7 @@ public class TileSelectionManager : MonoBehaviour
 
     private bool TrySelectUnit(GridNode node)
     {
-        if (node.getOccupyingUnit() != null)
+        if (node.getOccupyingUnit() != null && node.getOccupyingUnit().getOwnerId() == currentPlayerId)
         {
             ClearSelectedUnit();
 

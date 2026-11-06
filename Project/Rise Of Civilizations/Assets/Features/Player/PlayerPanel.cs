@@ -5,6 +5,7 @@ public class PlayerPanel : MonoBehaviour
 {
     [Header("UI Text References")]
     public TextMeshProUGUI playerNameText;
+    public TextMeshProUGUI rankText;
     public TextMeshProUGUI woodText;
     public TextMeshProUGUI rocksText;
     //public TextMeshProUGUI foodText;
@@ -31,6 +32,8 @@ public class PlayerPanel : MonoBehaviour
             
             if (playerNameText != null)
                 playerNameText.text = currentPlayer.getUsername();
+            if (rankText != null)
+                rankText.text = ""; //currentPlayer.getRank();
 
             RefreshAllResources();
         }

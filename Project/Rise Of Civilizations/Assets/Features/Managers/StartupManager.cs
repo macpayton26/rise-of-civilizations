@@ -17,7 +17,7 @@ public class StartupManager : MonoBehaviour
     {
         Player player1 = new Player(1, "PLAYER ONE", Color.blue);
         panel.SetTargetPlayer(1);
-        Player player2 = new Player(2, "PlayerTwo", Color.red);
+        Player player2 = new Player(2, "PLAYER TWO", Color.red);
         gridGenerator.InitializeGrid();
         buildingManager.SpawnBuilding(buildingManager.buildingPrefab, player1BuildingSpawn, player1.getplayerID());
         buildingManager.SpawnBuilding(buildingManager.buildingPrefab, player2BuildingSpawn, player2.getplayerID());

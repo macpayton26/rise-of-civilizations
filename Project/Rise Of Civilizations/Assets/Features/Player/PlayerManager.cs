@@ -3,8 +3,10 @@ using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
 {
+    //public static PlayerManager Instance { get; private set; }
     // A global look-up dictionary mapping Player ID to their Player object
     public static Dictionary<int, Player> Players = new Dictionary<int, Player>();
+
 
     public static void RegisterPlayer(int id, Player playerObj)
     {
@@ -40,4 +42,5 @@ public class PlayerManager : MonoBehaviour
         Debug.LogWarning($"Player with ID {id} not found.");
         return null;
     }
+
 }

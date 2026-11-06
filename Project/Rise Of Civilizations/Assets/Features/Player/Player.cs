@@ -142,10 +142,14 @@ public class Player
     }
 
     public bool create_and_add_Unit(Unit.UnitTypeEnum unitEnum, GridNode currentNode){
-        if (this.buyUnit(unitEnum))
+        //UnitPlacement unitPlacement = new UnitPlacement();
+        UnitPlacement unitPlacement = UnityEngine.Object.FindAnyObjectByType<UnitPlacement>();
+
+
+        if (this.buyUnit(unitEnum) && unitPlacement.PlaceUnit(unitEnum, currentNode, this.playerID))
         {
-            Unit newUnit = new Unit(unitEnum, currentNode);
-            newUnit.setOwnerId(this.playerID);
+            Unit newUnit = currentNode.getOccupyingUnit();
+            //newUnit.setOwnerId(this.playerID);
             
             if (this.units == null){
                 this.units = new Unit[0];

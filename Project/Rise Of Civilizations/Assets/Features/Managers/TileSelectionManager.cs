@@ -173,7 +173,7 @@ public class TileSelectionManager : MonoBehaviour
         
         if (currentMode == SelectionModes.Attack)
         {
-            if ((node.getOccupyingUnit() == null) && (node.getPlacedBuilding() == null)) 
+            if ((node.getOccupyingUnit() == null) && (node.getPlacedBuilding() == null) && (node.getPOI() == null)) 
             {
                 ClearSelectedUnit();
             }

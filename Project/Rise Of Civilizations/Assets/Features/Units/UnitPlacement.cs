@@ -12,12 +12,6 @@ public class UnitPlacement : MonoBehaviour
         this.gridGenerator = generator;
     }
 
-    public void PlaceInitialUnits()
-    {
-        PlaceUnit(Unit.UnitTypeEnum.Swordsman, 2, 4, 1);
-        PlaceUnit(Unit.UnitTypeEnum.Cavalry, 5, 5, 1);
-        PlaceUnit(Unit.UnitTypeEnum.Archer, 11, 10, 2);
-    }
 
     internal bool PlaceUnit(Unit.UnitTypeEnum newUnitType, int x, int y)
     {

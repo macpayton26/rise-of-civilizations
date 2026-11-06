@@ -9,12 +9,9 @@ public class UnitCatalogUI : MonoBehaviour
     public GameObject unitCatalogPanel;
 
     [Header("Active Unit Count Texts")]
-    public Text archerCountText;
-    public Text swordsmanCountText;
-    public Text cavalryCountText;
-
-    [Header("Feedback Message Text (Optional)")]
-    public Text feedbackMessageText;
+    public Text total_active_archer_text;
+    public Text total_active_swordman_text;
+    public Text total_active_cavalry_text;
 
     private StarterBuilding currentBuilding;
     private Player currentPlayer;
@@ -33,10 +30,9 @@ public class UnitCatalogUI : MonoBehaviour
             unitCatalogPanel.SetActive(false);
         }
 
-        // Automatically find and assign text components by child object name if not wired in Inspector
-        if (archerCountText == null) archerCountText = FindChildText("total_active_archer");
-        if (swordsmanCountText == null) swordsmanCountText = FindChildText("total_active_swordsmen");
-        if (cavalryCountText == null) cavalryCountText = FindChildText("total_active_cavalry");
+        if (total_active_archer_text == null) total_active_archer_text = FindChildText("total_active_archer_text");
+        if (total_active_swordman_text == null) total_active_swordman_text = FindChildText("total_active_swordman_text");
+        if (total_active_cavalry_text == null) total_active_cavalry_text = FindChildText("total_active_cavalry_text");
     }
 
     public void OpenPanel(StarterBuilding building)
@@ -64,124 +60,69 @@ public class UnitCatalogUI : MonoBehaviour
     // --- Button Click Handlers for Archer ---
     public void OnClickAddArcher()
     {
-        if (currentPlayer == null || currentBuilding == null) return;
-
-        GridNode spawnNode = FindValidSpawnNode();
-        if (spawnNode == null)
-        {
-            ShowMessage("not enough resources / no army unit available");
-            return;
-        }
-
-        bool success = currentPlayer.create_and_add_Unit(Unit.UnitTypeEnum.Archer, spawnNode);
-        if (success)
-        {
-            RefreshUI();
-            ShowMessage("");
-        }
-        else
-        {
-            ShowMessage("not enough resources / no army unit available");
-        }
+        SpawnUnit(Unit.UnitTypeEnum.Archer);
     }
 
     public void OnClickRemoveArcher()
     {
-        if (currentPlayer == null) return;
-
-        bool success = currentPlayer.remove_and_delete_Unit(Unit.UnitTypeEnum.Archer);
-        if (success)
-        {
-            RefreshUI();
-            ShowMessage("");
-        }
-        else
-        {
-            ShowMessage("not enough resources / no army unit available");
-        }
+        RemoveUnit(Unit.UnitTypeEnum.Archer);
     }
 
     // --- Button Click Handlers for Swordsman ---
     public void OnClickAddSwordsman()
     {
-        if (currentPlayer == null || currentBuilding == null) return;
-
-        GridNode spawnNode = FindValidSpawnNode();
-        if (spawnNode == null)
-        {
-            ShowMessage("not enough resources / no army unit available");
-            return;
-        }
-
-        bool success = currentPlayer.create_and_add_Unit(Unit.UnitTypeEnum.Swordsman, spawnNode);
-        if (success)
-        {
-            RefreshUI();
-            ShowMessage("");
-        }
-        else
-        {
-            ShowMessage("not enough resources / no army unit available");
-        }
+        SpawnUnit(Unit.UnitTypeEnum.Swordsman);
     }
 
     public void OnClickRemoveSwordsman()
     {
-        if (currentPlayer == null) return;
-
-        bool success = currentPlayer.remove_and_delete_Unit(Unit.UnitTypeEnum.Swordsman);
-        if (success)
-        {
-            RefreshUI();
-            ShowMessage("");
-        }
-        else
-        {
-            ShowMessage("not enough resources / no army unit available");
-        }
+        RemoveUnit(Unit.UnitTypeEnum.Swordsman);
     }
 
     // --- Button Click Handlers for Cavalry ---
     public void OnClickAddCavalry()
     {
-        if (currentPlayer == null || currentBuilding == null) return;
-
-        GridNode spawnNode = FindValidSpawnNode();
-        if (spawnNode == null)
-        {
-            ShowMessage("not enough resources / no army unit available");
-            return;
-        }
-
-        bool success = currentPlayer.create_and_add_Unit(Unit.UnitTypeEnum.Cavalry, spawnNode);
-        if (success)
-        {
-            RefreshUI();
-            ShowMessage("");
-        }
-        else
-        {
-            ShowMessage("not enough resources / no army unit available");
-        }
+        SpawnUnit(Unit.UnitTypeEnum.Cavalry);
     }
 
     public void OnClickRemoveCavalry()
     {
-        if (currentPlayer == null) return;
+        RemoveUnit(Unit.UnitTypeEnum.Cavalry);
+    }
 
-        bool success = currentPlayer.remove_and_delete_Unit(Unit.UnitTypeEnum.Cavalry);
-        if (success)
+    // --- Core Spawning & Removal Logic via UnitPlacement ---
+
+    private void SpawnUnit(Unit.UnitTypeEnum unitType)
+    {
+        if (currentPlayer == null || currentBuilding == null) return;
+
+        GridNode spawnNode = FindValidSpawnNode();
+        if (spawnNode == null) return;
+
+        UnitPlacement unitPlacement = FindFirstObjectByType<UnitPlacement>();
+        if (unitPlacement != null)
         {
-            RefreshUI();
-            ShowMessage("");
-        }
-        else
-        {
-            ShowMessage("not enough resources / no army unit available");
+            // Use UnitPlacement to validate, check resources, and place the unit visually
+            bool success = unitPlacement.PlaceUnit(unitType, spawnNode, currentPlayer.getplayerID());
+            if (success)
+            {
+                // Ensure player data tracks the unit and deducts resources
+                currentPlayer.create_and_add_Unit(unitType, spawnNode);
+                RefreshUI();
+            }
         }
     }
 
-    // --- Helper Methods ---
+    private void RemoveUnit(Unit.UnitTypeEnum unitType)
+    {
+        if (currentPlayer == null) return;
+
+        bool success = currentPlayer.remove_and_delete_Unit(unitType);
+        if (success)
+        {
+            RefreshUI();
+        }
+    }
 
     private GridNode FindValidSpawnNode()
     {
@@ -216,12 +157,10 @@ public class UnitCatalogUI : MonoBehaviour
             }
         }
 
-        // Update Catalog active counts with "Active : X" format
-        if (archerCountText) archerCountText.text = $"Active : {archerCount}";
-        if (swordsmanCountText) swordsmanCountText.text = $"Active : {swordsmanCount}";
-        if (cavalryCountText) cavalryCountText.text = $"Active : {cavalryCount}";
+        if (total_active_archer_text) total_active_archer_text.text = $"Active : {archerCount}";
+        if (total_active_swordman_text) total_active_swordman_text.text = $"Active : {swordsmanCount}";
+        if (total_active_cavalry_text) total_active_cavalry_text.text = $"Active : {cavalryCount}";
 
-        // Update Player Profile Panel resources automatically
         PlayerStatusPanel statusPanel = FindFirstObjectByType<PlayerStatusPanel>();
         if (statusPanel != null)
         {
@@ -239,17 +178,5 @@ public class UnitCatalogUI : MonoBehaviour
             }
         }
         return null;
-    }
-
-    private void ShowMessage(string message)
-    {
-        if (feedbackMessageText != null)
-        {
-            feedbackMessageText.text = message;
-        }
-        else if (!string.IsNullOrEmpty(message))
-        {
-            Debug.Log(message);
-        }
     }
 }

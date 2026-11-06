@@ -4740,7 +4740,7 @@ GameObject:
   - component: {fileID: 1353649092}
   - component: {fileID: 1353649091}
   m_Layer: 5
-  m_Name: total_active_archer
+  m_Name: total_active_archer_text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4953,7 +4953,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 04019e29bdaef4fc5a10f21761e10355, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -6012,7 +6012,7 @@ GameObject:
   - component: {fileID: 1547237540}
   - component: {fileID: 1547237539}
   m_Layer: 5
-  m_Name: remove_swordsmen
+  m_Name: remove_swordsman
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6607,7 +6607,7 @@ GameObject:
   - component: {fileID: 1796542291}
   - component: {fileID: 1796542290}
   m_Layer: 5
-  m_Name: total_activce_cavalry
+  m_Name: total_active_cavalry_text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7007,7 +7007,7 @@ GameObject:
   - component: {fileID: 1831968314}
   - component: {fileID: 1831968313}
   m_Layer: 5
-  m_Name: total_active_swordsmen
+  m_Name: total_active_swordman_text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7282,7 +7282,7 @@ GameObject:
   - component: {fileID: 2015872928}
   - component: {fileID: 2015872927}
   m_Layer: 5
-  m_Name: add_swordsmen
+  m_Name: add_swordsman
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7938,10 +7938,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: RiseOfCivilizations::UnitCatalogUI
   unitCatalogPanel: {fileID: 2146146674}
-  archerCountText: {fileID: 0}
-  swordsmanCountText: {fileID: 0}
-  cavalryCountText: {fileID: 0}
-  feedbackMessageText: {fileID: 0}
+  total_active_archer_text: {fileID: 0}
+  total_active_swordman_text: {fileID: 0}
+  total_active_cavalry_text: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

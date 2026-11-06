@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 public enum ResourceType
 {
@@ -22,6 +23,7 @@ public class Player
     private int totalRocks;
     private int totalUnitsOwned;
     private Unit[] units;
+    public event Action<ResourceType, int> OnResourceChanged;
 
     // The unified resource tracker
     private Dictionary<ResourceType, int> resources;
@@ -83,6 +85,7 @@ public class Player
     {
         if (amount < 0) return;
         resources[type] += amount;
+        OnResourceChanged?.Invoke(type, resources[type]);
     }
 
     // Safely checks if ALL resources are available before spending ANY
@@ -102,6 +105,7 @@ public class Player
         foreach (var cost in costs)
         {
             resources[cost.Key] -= cost.Value;
+            OnResourceChanged?.Invoke(cost.Key, resources[cost.Key]);
         }
         return true;
     }
@@ -150,7 +154,7 @@ public class Player
             this.totalUnitsOwned++;
 
             // Find the BuildingManager in the scene and spawn the visual unit
-            BuildingManager buildingMgr = Object.FindAnyObjectByType<BuildingManager>();
+            BuildingManager buildingMgr = UnityEngine.Object.FindAnyObjectByType<BuildingManager>();
             if (buildingMgr != null)
             {
                 buildingMgr.SpawnUnitVisual(newUnit, currentNode, this.playerColor);

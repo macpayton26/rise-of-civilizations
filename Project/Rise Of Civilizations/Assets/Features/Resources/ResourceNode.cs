@@ -26,7 +26,7 @@ public class ResourceNode : MonoBehaviour
     public void CaptureNode(int newOwnerID)
     {
         ownerPlayerID = newOwnerID;
-        PlayerManager.GetPlayerByID(ownerPlayerID).AddResource(resourceType, 10); //grant 10 resources immediately upon capture
+        PlayerManager.GetPlayerByID(ownerPlayerID).AddResource(resourceType, 5); //grant 5 resources immediately upon capture
         // Optional: Tint the sprite so the player knows they own it
         spriteRenderer.color = PlayerManager.GetPlayerByID(ownerPlayerID).GetPlayerColor(); 
         

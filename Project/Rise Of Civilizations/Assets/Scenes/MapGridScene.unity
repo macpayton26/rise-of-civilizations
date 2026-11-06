@@ -3093,6 +3093,7 @@ GameObject:
   - component: {fileID: 1001518522}
   - component: {fileID: 1001518524}
   - component: {fileID: 1001518523}
+  - component: {fileID: 1001518525}
   m_Layer: 5
   m_Name: PlayerStatusPanel
   m_TagString: Untagged
@@ -3179,6 +3180,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a410b213209442fb15a69799f0240a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UIElements.PanelEventHandler
+--- !u!114 &1001518525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001518519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c4f3b75e41af4f41bc2bb97265b20d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::PlayerResourcePanel
+  playerNameText: {fileID: 13741527}
+  woodText: {fileID: 1855994647}
+  rocksText: {fileID: 2064040297}
 --- !u!1 &1019880705
 GameObject:
   m_ObjectHideFlags: 0
@@ -3297,6 +3313,7 @@ MonoBehaviour:
   unitPlacement: {fileID: 1019880706}
   buildingManager: {fileID: 1038666810}
   cameraController: {fileID: 519420034}
+  panel: {fileID: 1001518525}
   player1BuildingSpawn: {x: 6, y: 6, z: 0}
   player2BuildingSpawn: {x: 13, y: 15, z: 0}
 --- !u!114 &1038666810

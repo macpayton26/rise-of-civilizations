@@ -105,6 +105,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 332b473ce818b8844ac765cfe5fc18ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: RiseOfCivilizations::ResourceNode
-  resourceType: 0
+  resourceType: 1
   amountPerTurn: 5
   gridCoordinates: {x: 0, y: 0}

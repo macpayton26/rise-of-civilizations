@@ -3093,6 +3093,7 @@ GameObject:
   - component: {fileID: 1001518522}
   - component: {fileID: 1001518524}
   - component: {fileID: 1001518523}
+  - component: {fileID: 1001518525}
   m_Layer: 5
   m_Name: PlayerStatusPanel
   m_TagString: Untagged
@@ -3179,6 +3180,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a410b213209442fb15a69799f0240a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UIElements.PanelEventHandler
+--- !u!114 &1001518525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001518519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c4f3b75e41af4f41bc2bb97265b20d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::PlayerResourcePanel
+  playerNameText: {fileID: 13741527}
+  woodText: {fileID: 1855994647}
+  rocksText: {fileID: 2064040297}
 --- !u!1 &1019880705
 GameObject:
   m_ObjectHideFlags: 0
@@ -3297,6 +3313,7 @@ MonoBehaviour:
   unitPlacement: {fileID: 1019880706}
   buildingManager: {fileID: 1038666810}
   cameraController: {fileID: 519420034}
+  panel: {fileID: 1001518525}
   player1BuildingSpawn: {x: 6, y: 6, z: 0}
   player2BuildingSpawn: {x: 13, y: 15, z: 0}
 --- !u!114 &1038666810
@@ -4740,7 +4757,7 @@ GameObject:
   - component: {fileID: 1353649092}
   - component: {fileID: 1353649091}
   m_Layer: 5
-  m_Name: total_active_archer
+  m_Name: total_active_archer_text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4953,7 +4970,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 04019e29bdaef4fc5a10f21761e10355, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -6012,7 +6029,7 @@ GameObject:
   - component: {fileID: 1547237540}
   - component: {fileID: 1547237539}
   m_Layer: 5
-  m_Name: remove_swordsmen
+  m_Name: remove_swordsman
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6607,7 +6624,7 @@ GameObject:
   - component: {fileID: 1796542291}
   - component: {fileID: 1796542290}
   m_Layer: 5
-  m_Name: total_activce_cavalry
+  m_Name: total_active_cavalry_text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7007,7 +7024,7 @@ GameObject:
   - component: {fileID: 1831968314}
   - component: {fileID: 1831968313}
   m_Layer: 5
-  m_Name: total_active_swordsmen
+  m_Name: total_active_swordman_text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7282,7 +7299,7 @@ GameObject:
   - component: {fileID: 2015872928}
   - component: {fileID: 2015872927}
   m_Layer: 5
-  m_Name: add_swordsmen
+  m_Name: add_swordsman
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7938,10 +7955,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: RiseOfCivilizations::UnitCatalogUI
   unitCatalogPanel: {fileID: 2146146674}
-  archerCountText: {fileID: 0}
-  swordsmanCountText: {fileID: 0}
-  cavalryCountText: {fileID: 0}
-  feedbackMessageText: {fileID: 0}
+  total_active_archer_text: {fileID: 0}
+  total_active_swordman_text: {fileID: 0}
+  total_active_cavalry_text: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

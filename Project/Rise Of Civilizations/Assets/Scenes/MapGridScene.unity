@@ -7937,7 +7937,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3cb9e6225c4f4c66ad15bdf9d0b5ac0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: RiseOfCivilizations::UnitCatalogUI
-  unitCatalogPanel: {fileID: 527847592}
+  unitCatalogPanel: {fileID: 2146146674}
   archerCountText: {fileID: 0}
   swordsmanCountText: {fileID: 0}
   cavalryCountText: {fileID: 0}

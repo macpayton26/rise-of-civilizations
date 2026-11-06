@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 13741528}
   - component: {fileID: 13741527}
   m_Layer: 5
-  m_Name: Username
+  m_Name: username_text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2185,7 +2185,7 @@ GameObject:
   - component: {fileID: 724299278}
   - component: {fileID: 724299277}
   m_Layer: 5
-  m_Name: rank
+  m_Name: rank_text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3265,6 +3265,7 @@ MonoBehaviour:
   targetTilemap: {fileID: 1809974488}
   mainCamera: {fileID: 519420031}
   movementRangeHighlight: {fileID: 1483753793}
+  attackRangeHighlight: {fileID: 0}
 --- !u!4 &1038666808
 Transform:
   m_ObjectHideFlags: 0
@@ -7129,7 +7130,7 @@ GameObject:
   - component: {fileID: 1855994648}
   - component: {fileID: 1855994647}
   m_Layer: 5
-  m_Name: wood_amount
+  m_Name: wood_amount_text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7387,7 +7388,7 @@ GameObject:
   - component: {fileID: 2064040298}
   - component: {fileID: 2064040297}
   m_Layer: 5
-  m_Name: rocks_amount
+  m_Name: rocks_amount_text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7823,6 +7824,7 @@ GameObject:
   - component: {fileID: 2146146675}
   - component: {fileID: 2146146677}
   - component: {fileID: 2146146676}
+  - component: {fileID: 2146146678}
   m_Layer: 5
   m_Name: UnitCatalogPanel
   m_TagString: Untagged
@@ -7909,6 +7911,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2146146674}
   m_CullTransparentMesh: 1
+--- !u!114 &2146146678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146146674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3cb9e6225c4f4c66ad15bdf9d0b5ac0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::UnitCatalogUI
+  unitCatalogPanel: {fileID: 527847592}
+  archerCountText: {fileID: 0}
+  swordsmanCountText: {fileID: 0}
+  cavalryCountText: {fileID: 0}
+  feedbackMessageText: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

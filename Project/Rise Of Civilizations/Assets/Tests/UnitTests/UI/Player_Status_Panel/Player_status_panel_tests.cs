@@ -6,38 +6,38 @@ using UnityEngine.UI;
 
 public class Player_status_panel_tests
 {
-    
     private Player playerTest01;
     private GridNode testNode;
 
     private GameObject panelGameObject;
     private PlayerStatusPanel statusPanel;
     
-    private Text usernameRankText;
+    private Text usernameText;
+    private Text rankText;
     private Text woodText;
     private Text rockText;
 
-   [SetUp]
+    [SetUp]
     public void SetUp()
     {
-        playerTest01 = new Player(4,"TestPlayer", Color.white);
-        testNode = new GridNode(0,0, Vector3.zero, TerrainType.Grass);
+        playerTest01 = new Player(4, "TestPlayer", Color.white);
+        testNode = new GridNode(0, 0, Vector3.zero, TerrainType.Grass);
 
-        // build a runtime gameobject matching PLayer Status Panel structure
+        // build a runtime gameobject matching Player Status Panel structure
         panelGameObject = new GameObject("PlayerStatusPanel");
         statusPanel = panelGameObject.AddComponent<PlayerStatusPanel>();
 
-        // create child UI texts correspoding to text boxex in the player status panel
-        usernameRankText = CreateUITextChild(panelGameObject, "username_and_rank");
-        woodText = CreateUITextChild(panelGameObject, "wood_amount");
-        rockText = CreateUITextChild(panelGameObject, "rocks_amount");
+        // create child UI texts corresponding to your exact hierarchy
+        usernameText = CreateUITextChild(panelGameObject, "username_text");
+        rankText = CreateUITextChild(panelGameObject, "rank_text");
+        woodText = CreateUITextChild(panelGameObject, "wood_amount_text");
+        rockText = CreateUITextChild(panelGameObject, "rocks_amount_text");
 
-        // bind them
-        SetPrivateField(statusPanel, "username_and_rank_text", usernameRankText);
+        // bind them via reflection to the private fields in PlayerStatusPanel
+        SetPrivateField(statusPanel, "username_text", usernameText);
+        SetPrivateField(statusPanel, "rank_text", rankText);
         SetPrivateField(statusPanel, "wood_amount_text", woodText);
         SetPrivateField(statusPanel, "rocks_amount_text", rockText);
-
-    
     }
 
     [TearDown]
@@ -49,7 +49,6 @@ public class Player_status_panel_tests
         }
     }
 
-    // adding values to player test and check panel
     [UnityTest]
     public IEnumerator UpdatePanel_ReflectsCustomPlayerValues01()
     {
@@ -60,11 +59,13 @@ public class Player_status_panel_tests
         statusPanel.UpdatePanel(playerTest01);
         yield return null; 
 
-        Assert.AreEqual("TestPlayer \n<size=35%>Veteran</size>", usernameRankText.text);
+        Assert.AreEqual("TestPlayer", usernameText.text);
+        Assert.AreEqual("Veteran", rankText.text);
         Assert.AreEqual("150", woodText.text);
         Assert.AreEqual("75", rockText.text);
     }
 
+    [UnityTest]
     public IEnumerator UpdatePanel_ReflectsCustomPlayerValues02()
     {
         playerTest01.setRank("Noob");
@@ -74,7 +75,8 @@ public class Player_status_panel_tests
         statusPanel.UpdatePanel(playerTest01);
         yield return null; 
 
-        Assert.AreEqual("TestPlayer \n<size=35%>Noob</size>", usernameRankText.text);
+        Assert.AreEqual("TestPlayer", usernameText.text);
+        Assert.AreEqual("Noob", rankText.text);
         Assert.AreEqual("30", woodText.text);
         Assert.AreEqual("40", rockText.text);
     }
@@ -85,12 +87,12 @@ public class Player_status_panel_tests
         playerTest01.AddResource(ResourceType.Wood, 10);
         playerTest01.AddResource(ResourceType.Rocks, 10);
 
-        // Act: Create unit using your testNode and update panel
-        bool unitCreated = playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Swordsman, testNode);
+        // Spend resources directly for unit testing purposes
+        bool resourcesSpent = playerTest01.TrySpendResources(Player.SwordsmanCost);
         statusPanel.UpdatePanel(playerTest01);
         yield return null;
 
-        Assert.IsTrue(unitCreated, "Unit should be successfully created.");
+        Assert.IsTrue(resourcesSpent, "Resources should be successfully spent.");
         Assert.AreEqual("7", woodText.text, "Wood should drop from 10 to 7.");
         Assert.AreEqual("7", rockText.text, "Rocks should drop from 10 to 7.");
     }
@@ -122,5 +124,4 @@ public class Player_status_panel_tests
             Debug.LogError($"Could not find private field '{fieldName}' on '{target.GetType().Name}'. Check your spelling or field names!");
         }
     }
-    
 }

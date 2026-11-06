@@ -61,8 +61,8 @@ public class Player_status_panel_tests
 
         Assert.AreEqual("TestPlayer", usernameText.text);
         Assert.AreEqual("Veteran", rankText.text);
-        Assert.AreEqual("150", woodText.text);
-        Assert.AreEqual("75", rockText.text);
+        Assert.AreEqual("153", woodText.text);
+        Assert.AreEqual("78", rockText.text);
     }
 
     [UnityTest]
@@ -77,8 +77,8 @@ public class Player_status_panel_tests
 
         Assert.AreEqual("TestPlayer", usernameText.text);
         Assert.AreEqual("Noob", rankText.text);
-        Assert.AreEqual("30", woodText.text);
-        Assert.AreEqual("40", rockText.text);
+        Assert.AreEqual("33", woodText.text);
+        Assert.AreEqual("43", rockText.text);
     }
 
     [UnityTest]
@@ -93,8 +93,8 @@ public class Player_status_panel_tests
         yield return null;
 
         Assert.IsTrue(resourcesSpent, "Resources should be successfully spent.");
-        Assert.AreEqual("7", woodText.text, "Wood should drop from 10 to 7.");
-        Assert.AreEqual("7", rockText.text, "Rocks should drop from 10 to 7.");
+        Assert.AreEqual("8", woodText.text, "Wood should drop from 13 to 8.");
+        Assert.AreEqual("7", rockText.text, "Rocks should drop from 13 to 7.");
     }
 
     [Test]

@@ -5,88 +5,295 @@ using UnityEngine.TestTools;
 
 public class UnitSpawning
 {
-    // create a player object
+    private Player player;
+    private GridNode testNode;
+    private GameObject unitPlacementObj;
+    private UnitPlacement unitPlacement;
 
-    // test spawing an archer unit
-        // add enough resources to the player object
-        // after player clicks the add_archer button 
-        // check if the player can buy an archer unit
-        // true : 
-            // create a unit object, add it to user profile
-            // spawn the unit in an empty node that is walkable and empty 
-            // perhaps the nearest empty node closes to starter building 
-            // (print the coordinates of where the unit was spawned in)
-            // Purchase Successful! 
-            // Archer Unit spawned at (x,y)
-        // freturn false
+    [SetUp]
+    public void SetUp()
+    {
+        player = new Player(1, "SpawningTestPlayer", Color.blue);
+        testNode = new GridNode(2, 3, Vector3.zero, TerrainType.Grass);
 
-    // test spawing an swordman unit
-        // add enough resources to the player object
-        // after player clicks the add_swordman button 
-        // check if the player can buy an swordman unit
-        // true : 
-            // create a unit object, add it to user profile
-            // spawn the unit in an empty node that is walkable and empty 
-            // perhaps the nearest empty node closes to starter building 
-            // (print the coordinates of where the unit was spawned in)
-            // Purchase Successful! 
-            // swordman Unit spawned at (x,y)
-        // return false
+        unitPlacementObj = new GameObject("UnitPlacementManager");
+        unitPlacement = unitPlacementObj.AddComponent<UnitPlacement>();
 
-    // test spawing an cavalry unit
-        // add enough resources to the player object
-        // after player clicks the add_cavalry button 
-        // check if the player can buy an cavalry unit
-        // true : 
-            // create a unit object, add it to user profile
-            // spawn the unit in an empty node that is walkable and empty 
-            // perhaps the nearest empty node closes to starter building 
-            // (print the coordinates of where the unit was spawned in)
-            // Purchase Successful! 
-            // Cavalry Unit spawned at (x,y)
-        // return false 
+        // Create individual dummy prefabs or use one for all types
+        GameObject archerPrefab = new GameObject("Archer");
+        archerPrefab.AddComponent<MoveUnit>();
+        GameObject swordsmanPrefab = new GameObject("Swordsman");
+        swordsmanPrefab.AddComponent<MoveUnit>();
+        GameObject cavalryPrefab = new GameObject("Cavalry");
+        cavalryPrefab.AddComponent<MoveUnit>();
 
-    // test removing an archer unit
-        // give the user enough resources to spawn an army unit
-        // after player clicks remove_archer button
-        // check if the player has an archer unit to refund
-        // if so, remove one archer unit from their unit array
-        // update total_wood and total_rocks by adding refunded wood and rocks amount
-        // return true
-        // else return false
+        unitPlacement.setUnitPrefab(Unit.UnitTypeEnum.Archer, archerPrefab);
+        unitPlacement.setUnitPrefab(Unit.UnitTypeEnum.Swordsman, swordsmanPrefab);
+        unitPlacement.setUnitPrefab(Unit.UnitTypeEnum.Cavalry, cavalryPrefab);
+    }
 
-    // test removing an archer unit
-        // give the user enough resources to spawn an army unit
-        // after player clicks remove_archer button
-        // check if the player has an archer unit to refund
-        // if so, remove one archer unit from their unit array
-        // update total_wood and total_rocks by adding refunded wood and rocks amount
-        // return true
-        // else return false
+    [TearDown]
+    public void TearDown()
+    {
+        if (testNode != null)
+        {
+            testNode.setOccupyingUnit(null);
+        }
+        if (unitPlacementObj != null)
+        {
+            Object.DestroyImmediate(unitPlacementObj);
+        }
+    }
 
-    // test removing an swordman unit
-        // give the user enough resources to spawn an army unit
-        // after player clicks remove_swordman button
-        // check if the player has an swordman unit to refund
-        // if so, remove one swordman unit from their unit array
-        // update total_wood and total_rocks by adding refunded wood and rocks amount
-        // return true
-        // else return false
+    [UnityTest]
+    public IEnumerator Test_SpawnArcher()
+    {
+        bool success = player.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode);
+        SetupMoveUnitForLastSpawned();
+        yield return null;
 
-    // test removing an cavalry unit
-        // give the user enough resources to spawn an army unit
-        // after player clicks remove_cavalry button
-        // check if the player has an v unit to refund
-        // if so, remove one cavalry unit from their unit array
-        // update total_wood and total_rocks by adding refunded wood and rocks amount
-        // return true
-        // else return false
+        Assert.IsTrue(success, "Purchase Successful!");
+        
+        Assert.IsTrue(testNode.isUnitPresent, "Node should be occupied by a unit.");
+        Unit occupyingUnit = testNode.getOccupyingUnit();
+        Assert.IsNotNull(occupyingUnit);
+        
+        // Test against player ID and unit owner ID equality
+        Assert.AreEqual(player.getplayerID(), occupyingUnit.getOwnerId(), "Spawned unit owner ID must match player ID.");
+        Assert.AreEqual(Unit.UnitTypeEnum.Archer, occupyingUnit.getUnitType());
 
-    // test adding a unit with insufficient resources
-        // no spawning done
-    
-    // test removing unit from map and player profile with insufficient units
-        // no removing done
-        // no changes to player data
-        // node is still occupied
+        Debug.Log($"Archer Unit spawned and verified at ({testNode.X}, {testNode.Y})");
+        Assert.AreEqual(1, player.getTotalUnits());
+    }
+
+    [UnityTest]
+    public IEnumerator Test_SpawnSwordsman()
+    {
+        player.AddResource(ResourceType.Wood, 5);
+        player.AddResource(ResourceType.Rocks, 6);
+
+        bool success = player.create_and_add_Unit(Unit.UnitTypeEnum.Swordsman, testNode);
+        SetupMoveUnitForLastSpawned();
+        yield return null;
+
+        Assert.IsTrue(success, "Purchase Successful!");
+        
+        Assert.IsTrue(testNode.isUnitPresent, "Node should be occupied by a unit.");
+        Unit occupyingUnit = testNode.getOccupyingUnit();
+        Assert.IsNotNull(occupyingUnit);
+
+        // Test against player ID and unit owner ID equality
+        Assert.AreEqual(player.getplayerID(), occupyingUnit.getOwnerId(), "Spawned unit owner ID must match player ID.");
+        Assert.AreEqual(Unit.UnitTypeEnum.Swordsman, occupyingUnit.getUnitType());
+
+        Debug.Log($"Swordsman Unit spawned and verified at ({testNode.X}, {testNode.Y})");
+        Assert.AreEqual(1, player.getTotalUnits());
+    }
+
+    [UnityTest]
+    public IEnumerator Test_SpawnCavalry()
+    {
+        player.AddResource(ResourceType.Wood, 7);
+        player.AddResource(ResourceType.Rocks, 9);
+
+        bool success = player.create_and_add_Unit(Unit.UnitTypeEnum.Cavalry, testNode);
+        SetupMoveUnitForLastSpawned();
+        yield return null;
+
+        Assert.IsTrue(success, "Purchase Successful!");
+        
+        Assert.IsTrue(testNode.isUnitPresent, "Node should be occupied by a unit.");
+        Unit occupyingUnit = testNode.getOccupyingUnit();
+        Assert.IsNotNull(occupyingUnit);
+
+        // Test against player ID and unit owner ID equality
+        Assert.AreEqual(player.getplayerID(), occupyingUnit.getOwnerId(), "Spawned unit owner ID must match player ID.");
+        Assert.AreEqual(Unit.UnitTypeEnum.Cavalry, occupyingUnit.getUnitType());
+
+        Debug.Log($"Cavalry Unit spawned and verified at ({testNode.X}, {testNode.Y})");
+        Assert.AreEqual(1, player.getTotalUnits());
+    }
+
+    [UnityTest]
+    public IEnumerator Test_RemoveArcher()
+    {
+        player.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode);
+        SetupMoveUnitForLastSpawned();
+        
+        Unit occupyingUnit = testNode.getOccupyingUnit();
+        Assert.IsNotNull(occupyingUnit);
+        // Test against player ID and unit owner ID equality upon creation
+        Assert.AreEqual(player.getplayerID(), occupyingUnit.getOwnerId(), "Created unit owner ID must match player ID.");
+
+        int woodBeforeRemoval = player.GetResource(ResourceType.Wood);
+        int rocksBeforeRemoval = player.GetResource(ResourceType.Rocks);
+        Vector3Int removedCoordinates = new Vector3Int(testNode.X, testNode.Y, 0);
+
+        bool removed = player.remove_and_delete_Unit(Unit.UnitTypeEnum.Archer);
+        yield return null;
+
+        Assert.IsTrue(removed, "Archer unit should be successfully removed.");
+        Assert.AreEqual(0, player.getTotalUnits());
+        Assert.IsFalse(testNode.isUnitPresent, "Node should no longer have an occupying unit.");
+        
+        Assert.AreEqual(woodBeforeRemoval + 3, player.GetResource(ResourceType.Wood));
+        Assert.AreEqual(rocksBeforeRemoval + 3, player.GetResource(ResourceType.Rocks));
+        
+        Debug.Log($"Archer unit successfully removed and verified gone from coordinates ({removedCoordinates.x}, {removedCoordinates.y})");
+    }
+
+    [UnityTest]
+    public IEnumerator Test_RemoveSwordsman()
+    {
+        player.AddResource(ResourceType.Wood, 5);
+        player.AddResource(ResourceType.Rocks, 6);
+        player.create_and_add_Unit(Unit.UnitTypeEnum.Swordsman, testNode);
+        SetupMoveUnitForLastSpawned();
+
+        Unit occupyingUnit = testNode.getOccupyingUnit();
+        Assert.IsNotNull(occupyingUnit);
+        // Test against player ID and unit owner ID equality upon creation
+        Assert.AreEqual(player.getplayerID(), occupyingUnit.getOwnerId(), "Created unit owner ID must match player ID.");
+
+        int woodBeforeRemoval = player.GetResource(ResourceType.Wood);
+        int rocksBeforeRemoval = player.GetResource(ResourceType.Rocks);
+        Vector3Int removedCoordinates = new Vector3Int(testNode.X, testNode.Y, 0);
+
+        bool removed = player.remove_and_delete_Unit(Unit.UnitTypeEnum.Swordsman);
+        yield return null;
+
+        Assert.IsTrue(removed, "Swordsman unit should be successfully removed.");
+        Assert.AreEqual(0, player.getTotalUnits());
+        Assert.IsFalse(testNode.isUnitPresent, "Node should no longer have an occupying unit.");
+        
+        Assert.AreEqual(woodBeforeRemoval + 5, player.GetResource(ResourceType.Wood));
+        Assert.AreEqual(rocksBeforeRemoval + 6, player.GetResource(ResourceType.Rocks));
+        
+        Debug.Log($"Swordsman unit successfully removed and verified gone from coordinates ({removedCoordinates.x}, {removedCoordinates.y})");
+    }
+
+    [UnityTest]
+    public IEnumerator Test_RemoveCavalry()
+    {
+        player.AddResource(ResourceType.Wood, 7);
+        player.AddResource(ResourceType.Rocks, 9);
+        player.create_and_add_Unit(Unit.UnitTypeEnum.Cavalry, testNode);
+        SetupMoveUnitForLastSpawned();
+
+        Unit occupyingUnit = testNode.getOccupyingUnit();
+        Assert.IsNotNull(occupyingUnit);
+        // Test against player ID and unit owner ID equality upon creation
+        Assert.AreEqual(player.getplayerID(), occupyingUnit.getOwnerId(), "Created unit owner ID must match player ID.");
+
+        int woodBeforeRemoval = player.GetResource(ResourceType.Wood);
+        int rocksBeforeRemoval = player.GetResource(ResourceType.Rocks);
+        Vector3Int removedCoordinates = new Vector3Int(testNode.X, testNode.Y, 0);
+
+        bool removed = player.remove_and_delete_Unit(Unit.UnitTypeEnum.Cavalry);
+        yield return null;
+
+        Assert.IsTrue(removed, "Cavalry unit should be successfully removed.");
+        Assert.AreEqual(0, player.getTotalUnits());
+        Assert.IsFalse(testNode.isUnitPresent, "Node should no longer have an occupying unit.");
+        
+        Assert.AreEqual(woodBeforeRemoval + 7, player.GetResource(ResourceType.Wood));
+        Assert.AreEqual(rocksBeforeRemoval + 9, player.GetResource(ResourceType.Rocks));
+        
+        Debug.Log($"Cavalry unit successfully removed and verified gone from coordinates ({removedCoordinates.x}, {removedCoordinates.y})");
+    }
+
+    [UnityTest]
+    public IEnumerator Test_RemoveMultipleArchers_LowestHealthPriority()
+    {
+        // Spawn first archer
+        player.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode);
+        SetupMoveUnitForLastSpawned();
+        Unit firstArcher = player.GetUnits()[0];
+        Assert.AreEqual(player.getplayerID(), firstArcher.getOwnerId(), "First archer owner ID must match player ID.");
+
+        // Add resources for the second archer
+        player.AddResource(ResourceType.Wood, 3);
+        player.AddResource(ResourceType.Rocks, 3);
+
+        GridNode secondNode = new GridNode(3, 3, Vector3.zero, TerrainType.Grass);
+        player.create_and_add_Unit(Unit.UnitTypeEnum.Archer, secondNode);
+        SetupMoveUnitForLastSpawned();
+        Unit secondArcher = player.GetUnits()[1];
+        Assert.AreEqual(player.getplayerID(), secondArcher.getOwnerId(), "Second archer owner ID must match player ID.");
+
+        // Damage the first archer
+        firstArcher.decreaseCurrentHealth(2);
+
+        Assert.AreEqual(2, player.getTotalUnits());
+
+        bool removed = player.remove_and_delete_Unit(Unit.UnitTypeEnum.Archer);
+        yield return null;
+
+        Assert.IsTrue(removed);
+        Assert.AreEqual(1, player.getTotalUnits());
+        
+        Unit remainingUnit = player.GetUnits()[0];
+        Assert.AreEqual(secondArcher, remainingUnit);
+        Assert.AreEqual(player.getplayerID(), remainingUnit.getOwnerId(), "Remaining unit owner ID must still match player ID.");
+
+        Debug.Log("Successfully removed lowest health duplicate Archer unit and verified remaining unit ownership.");
+    }
+
+    [UnityTest]
+    public IEnumerator Test_AddUnit_InsufficientResources()
+    {
+        player.TrySpendResources(new System.Collections.Generic.Dictionary<ResourceType, int> {
+            { ResourceType.Wood, player.GetResource(ResourceType.Wood) },
+            { ResourceType.Rocks, player.GetResource(ResourceType.Rocks) }
+        });
+
+        int initialWood = player.GetResource(ResourceType.Wood);
+        int initialRocks = player.GetResource(ResourceType.Rocks);
+
+        bool success = player.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode);
+        yield return null;
+
+        Assert.IsFalse(success, "Spawning should fail due to insufficient resources.");
+        Assert.AreEqual(0, player.getTotalUnits(), "No units should be added.");
+        Assert.AreEqual(initialWood, player.GetResource(ResourceType.Wood));
+        Assert.AreEqual(initialRocks, player.GetResource(ResourceType.Rocks));
+    }
+
+    [UnityTest]
+    public IEnumerator Test_RemoveUnit_InsufficientUnits()
+    {
+        Assert.AreEqual(0, player.getTotalUnits());
+
+        int initialWood = player.GetResource(ResourceType.Wood);
+        int initialRocks = player.GetResource(ResourceType.Rocks);
+
+        bool removed = player.remove_and_delete_Unit(Unit.UnitTypeEnum.Cavalry);
+        yield return null;
+
+        Assert.IsFalse(removed, "Removal should fail when no units of that type exist.");
+        Assert.AreEqual(0, player.getTotalUnits());
+        Assert.AreEqual(initialWood, player.GetResource(ResourceType.Wood));
+        Assert.AreEqual(initialRocks, player.GetResource(ResourceType.Rocks));
+    }
+
+    // --- Helper Methods ---
+    private void SetupMoveUnitForLastSpawned()
+    {
+        var units = player.GetUnits();
+        if (units != null && units.Length > 0)
+        {
+            var unit = units[units.Length - 1];
+            if (unit.getMoveUnit() == null)
+            {
+                GameObject unitObj = new GameObject("TestMoveUnitObject");
+                MoveUnit moveUnit = unitObj.AddComponent<MoveUnit>();
+                moveUnit.setUnit(unit);
+                unit.setMoveUnit(moveUnit);
+                if (unit.getCurrentNode() != null)
+                {
+                    unit.getCurrentNode().setOccupyingUnit(unit);
+                }
+            }
+        }
+    }
 }

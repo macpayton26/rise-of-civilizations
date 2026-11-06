@@ -31,14 +31,16 @@ public class Player
     private Dictionary<ResourceType, int> income;
 
     // Constants for unit costs 
-    public static readonly Dictionary<ResourceType, int> SwordsmanCost = new Dictionary<ResourceType, int> {
+    public static readonly Dictionary<ResourceType, int> ArcherCost = new Dictionary<ResourceType, int> {
         { ResourceType.Rocks, 3 }, { ResourceType.Wood, 3 }
     };
-    public static readonly Dictionary<ResourceType, int> ArcherCost = new Dictionary<ResourceType, int> {
-        { ResourceType.Rocks, 5 }, { ResourceType.Wood, 6 }
+
+    public static readonly Dictionary<ResourceType, int> SwordsmanCost = new Dictionary<ResourceType, int> {
+        { ResourceType.Rocks, 6 }, { ResourceType.Wood, 5 }
     };
+
     public static readonly Dictionary<ResourceType, int> CavalryCost = new Dictionary<ResourceType, int> {
-        { ResourceType.Rocks, 7 }, { ResourceType.Wood, 9 }
+        { ResourceType.Rocks, 9 }, { ResourceType.Wood, 5 }
     };
     
 
@@ -153,7 +155,7 @@ public class Player
             this.units[this.totalUnitsOwned] = newUnit;
             this.totalUnitsOwned++;
 
-            // Find the BuildingManager in the scene and spawn the visual unit
+            // Properly declare buildingMgr before calling methods on it
             BuildingManager buildingMgr = UnityEngine.Object.FindAnyObjectByType<BuildingManager>();
             if (buildingMgr != null)
             {
@@ -170,15 +172,20 @@ public class Player
         if (this.units == null || this.totalUnitsOwned <= 0){
             return false;
         }
-        // Find the first unit matching the requested type
+
+        // Find the unit matching the requested type with the LOWEST health
         Unit targetUnit = null;
         int targetIndex = -1;
+        int lowestHealth = int.MaxValue;
 
         for (int i = 0; i < this.units.Length; i++){
             if (this.units[i] != null && this.units[i].getUnitType() == unitEnum){
-                targetUnit = this.units[i];
-                targetIndex = i;
-                break;
+                if (this.units[i].getCurrentHealth() < lowestHealth)
+                {
+                    lowestHealth = this.units[i].getCurrentHealth();
+                    targetUnit = this.units[i];
+                    targetIndex = i;
+                }
             }
         }
 
@@ -219,7 +226,6 @@ public class Player
 
         return true;
     }
-
 
 
     // getters and setters

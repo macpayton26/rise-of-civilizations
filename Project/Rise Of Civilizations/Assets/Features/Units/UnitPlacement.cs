@@ -12,18 +12,7 @@ public class UnitPlacement : MonoBehaviour
         this.gridGenerator = generator;
     }
 
-    public void PlaceInitialUnits()
-    {
-        // Player 1
-        PlaceUnit(Unit.UnitTypeEnum.Swordsman, 2, 4, 1);
-        PlaceUnit(Unit.UnitTypeEnum.Cavalry, 5, 5, 1);
-        PlaceUnit(Unit.UnitTypeEnum.Archer, 4, 7, 1);
-
-        PlaceUnit(Unit.UnitTypeEnum.Swordsman, 11, 14, 2);
-        PlaceUnit(Unit.UnitTypeEnum.Cavalry, 13, 12, 2);
-        PlaceUnit(Unit.UnitTypeEnum.Archer, 15, 15, 2);
-    }
-
+    
     internal bool PlaceUnit(Unit.UnitTypeEnum newUnitType, int x, int y)
     {
         GridNode placementNode = getPlacementNode(x, y);

@@ -613,7 +613,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 3
+  m_text: 9
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
   m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
@@ -3444,12 +3444,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1059503532}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+        m_TargetAssemblyTypeName: ButtonBehavior, RiseOfCivilizations
+        m_MethodName: close_panel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -3592,6 +3592,7 @@ GameObject:
   - component: {fileID: 1091609407}
   - component: {fileID: 1091609406}
   - component: {fileID: 1091609405}
+  - component: {fileID: 1091609408}
   m_Layer: 5
   m_Name: add_archer
   m_TagString: Untagged
@@ -3662,7 +3663,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1091609406}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1091609408}
+        m_TargetAssemblyTypeName: ButtonBehavior, RiseOfCivilizations
+        m_MethodName: AddArcher
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1091609406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3701,6 +3714,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1091609403}
   m_CullTransparentMesh: 1
+--- !u!114 &1091609408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1091609403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fa30f18ec604eaca527ce1b516c36d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::ButtonBehavior
 --- !u!1 &1103921566
 GameObject:
   m_ObjectHideFlags: 0
@@ -4325,7 +4350,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 3
+  m_text: 7
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
   m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
@@ -4462,7 +4487,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 3
+  m_text: 5
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
   m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
@@ -5366,6 +5391,7 @@ GameObject:
   - component: {fileID: 1427271802}
   - component: {fileID: 1427271801}
   - component: {fileID: 1427271800}
+  - component: {fileID: 1427271803}
   m_Layer: 5
   m_Name: remove_archer
   m_TagString: Untagged
@@ -5436,7 +5462,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1427271801}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1427271803}
+        m_TargetAssemblyTypeName: ButtonBehavior, RiseOfCivilizations
+        m_MethodName: RemoveArcher
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1427271801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5475,6 +5513,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1427271798}
   m_CullTransparentMesh: 1
+--- !u!114 &1427271803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1427271798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fa30f18ec604eaca527ce1b516c36d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::ButtonBehavior
 --- !u!1 &1430733183
 GameObject:
   m_ObjectHideFlags: 0
@@ -5835,6 +5885,7 @@ GameObject:
   - component: {fileID: 1495632130}
   - component: {fileID: 1495632129}
   - component: {fileID: 1495632128}
+  - component: {fileID: 1495632131}
   m_Layer: 5
   m_Name: remove_cavalry
   m_TagString: Untagged
@@ -5905,7 +5956,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1495632129}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1495632131}
+        m_TargetAssemblyTypeName: ButtonBehavior, RiseOfCivilizations
+        m_MethodName: RemoveCavalry
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1495632129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5944,6 +6007,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1495632126}
   m_CullTransparentMesh: 1
+--- !u!114 &1495632131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1495632126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fa30f18ec604eaca527ce1b516c36d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::ButtonBehavior
 --- !u!1 &1504863511
 GameObject:
   m_ObjectHideFlags: 0
@@ -6311,6 +6386,7 @@ GameObject:
   - component: {fileID: 1547237541}
   - component: {fileID: 1547237540}
   - component: {fileID: 1547237539}
+  - component: {fileID: 1547237542}
   m_Layer: 5
   m_Name: remove_swordsman
   m_TagString: Untagged
@@ -6381,7 +6457,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1547237540}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1547237542}
+        m_TargetAssemblyTypeName: ButtonBehavior, RiseOfCivilizations
+        m_MethodName: RemoveCavalry
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1547237540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6420,6 +6508,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1547237537}
   m_CullTransparentMesh: 1
+--- !u!114 &1547237542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1547237537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fa30f18ec604eaca527ce1b516c36d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::ButtonBehavior
 --- !u!1 &1674383481
 GameObject:
   m_ObjectHideFlags: 0
@@ -6477,7 +6577,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 3
+  m_text: 6
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
   m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
@@ -7186,6 +7286,7 @@ GameObject:
   - component: {fileID: 1817622607}
   - component: {fileID: 1817622606}
   - component: {fileID: 1817622605}
+  - component: {fileID: 1817622608}
   m_Layer: 5
   m_Name: add_cavalry
   m_TagString: Untagged
@@ -7256,7 +7357,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1817622606}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1817622608}
+        m_TargetAssemblyTypeName: ButtonBehavior, RiseOfCivilizations
+        m_MethodName: AddCavalry
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1817622606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7295,6 +7408,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1817622603}
   m_CullTransparentMesh: 1
+--- !u!114 &1817622608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817622603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fa30f18ec604eaca527ce1b516c36d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::ButtonBehavior
 --- !u!1 &1831968311
 GameObject:
   m_ObjectHideFlags: 0
@@ -7581,6 +7706,7 @@ GameObject:
   - component: {fileID: 2015872929}
   - component: {fileID: 2015872928}
   - component: {fileID: 2015872927}
+  - component: {fileID: 2015872930}
   m_Layer: 5
   m_Name: add_swordsman
   m_TagString: Untagged
@@ -7651,7 +7777,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2015872928}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2015872930}
+        m_TargetAssemblyTypeName: ButtonBehavior, RiseOfCivilizations
+        m_MethodName: AddSwordsman
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2015872928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7690,6 +7828,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2015872925}
   m_CullTransparentMesh: 1
+--- !u!114 &2015872930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015872925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fa30f18ec604eaca527ce1b516c36d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::ButtonBehavior
 --- !u!1 &2064040295
 GameObject:
   m_ObjectHideFlags: 0

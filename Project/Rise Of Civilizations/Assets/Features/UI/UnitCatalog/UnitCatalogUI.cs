@@ -29,10 +29,6 @@ public class UnitCatalogUI : MonoBehaviour
         {
             unitCatalogPanel.SetActive(false);
         }
-
-        if (total_active_archer_text == null) total_active_archer_text = FindChildText("total_active_archer_text");
-        if (total_active_swordman_text == null) total_active_swordman_text = FindChildText("total_active_swordman_text");
-        if (total_active_cavalry_text == null) total_active_cavalry_text = FindChildText("total_active_cavalry_text");
     }
 
     public void OpenPanel(StarterBuilding building)
@@ -57,82 +53,88 @@ public class UnitCatalogUI : MonoBehaviour
         currentPlayer = null;
     }
 
-    // --- Button Click Handlers for Archer ---
-    public void OnClickAddArcher()
-    {
-        SpawnUnit(Unit.UnitTypeEnum.Archer);
-    }
+    // --- Public Button Click Handlers (Linked to ButtonBehavior) ---
 
-    public void OnClickRemoveArcher()
-    {
-        RemoveUnit(Unit.UnitTypeEnum.Archer);
-    }
+    public void OnClickAddArcher()   { RequestSpawnUnit(Unit.UnitTypeEnum.Archer); }
+    public void OnClickRemoveArcher() { RequestRemoveUnit(Unit.UnitTypeEnum.Archer); }
 
-    // --- Button Click Handlers for Swordsman ---
-    public void OnClickAddSwordsman()
-    {
-        SpawnUnit(Unit.UnitTypeEnum.Swordsman);
-    }
+    public void OnClickAddSwordsman()   { RequestSpawnUnit(Unit.UnitTypeEnum.Swordsman); }
+    public void OnClickRemoveSwordsman() { RequestRemoveUnit(Unit.UnitTypeEnum.Swordsman); }
 
-    public void OnClickRemoveSwordsman()
-    {
-        RemoveUnit(Unit.UnitTypeEnum.Swordsman);
-    }
+    public void OnClickAddCavalry()   { RequestSpawnUnit(Unit.UnitTypeEnum.Cavalry); }
+    public void OnClickRemoveCavalry() { RequestRemoveUnit(Unit.UnitTypeEnum.Cavalry); }
 
-    // --- Button Click Handlers for Cavalry ---
-    public void OnClickAddCavalry()
-    {
-        SpawnUnit(Unit.UnitTypeEnum.Cavalry);
-    }
+    // --- Core Spawning & Removal Logic Utilizing Player Methods ---
 
-    public void OnClickRemoveCavalry()
-    {
-        RemoveUnit(Unit.UnitTypeEnum.Cavalry);
-    }
-
-    // --- Core Spawning & Removal Logic via UnitPlacement ---
-
-    private void SpawnUnit(Unit.UnitTypeEnum unitType)
+    private void RequestSpawnUnit(Unit.UnitTypeEnum unitType)
     {
         if (currentPlayer == null || currentBuilding == null) return;
 
-        GridNode spawnNode = FindValidSpawnNode();
-        if (spawnNode == null) return;
-
-        UnitPlacement unitPlacement = FindFirstObjectByType<UnitPlacement>();
-        if (unitPlacement != null)
+        // 1. Find a valid, walkable, empty adjacent spawn node around the building
+        GridNode spawnNode = FindValidAdjacentSpawnNode();
+        if (spawnNode == null)
         {
-            // Use UnitPlacement to validate, check resources, and place the unit visually
-            bool success = unitPlacement.PlaceUnit(unitType, spawnNode, currentPlayer.getplayerID());
-            if (success)
-            {
-                // Ensure player data tracks the unit and deducts resources
-                currentPlayer.create_and_add_Unit(unitType, spawnNode);
-                RefreshUI();
-            }
+            Debug.LogWarning("Cannot spawn unit: No valid walkable and empty adjacent node found.");
+            return;
+        }
+
+        // 2. Use Player's built-in method (handles resource checks, cost deduction, data tracking, and visual building manager spawn)
+        bool success = currentPlayer.create_and_add_Unit(unitType, spawnNode);
+        if (success)
+        {
+            Debug.Log($"{unitType} successfully created and added for Player {currentPlayer.getplayerID()} at ({spawnNode.X}, {spawnNode.Y})");
+            RefreshUI();
+        }
+        else
+        {
+            Debug.Log("Failed to spawn unit: Insufficient resources or placement error.");
         }
     }
 
-    private void RemoveUnit(Unit.UnitTypeEnum unitType)
+    private void RequestRemoveUnit(Unit.UnitTypeEnum unitType)
     {
         if (currentPlayer == null) return;
 
+        // Use Player's built-in removal method (handles lowest-health priority, resource refunds, and UnitPlacement cleanup)
         bool success = currentPlayer.remove_and_delete_Unit(unitType);
         if (success)
         {
+            Debug.Log($"{unitType} successfully removed and refunded.");
             RefreshUI();
+        }
+        else
+        {
+            Debug.Log("Failed to remove unit: No units of this type available.");
         }
     }
 
-    private GridNode FindValidSpawnNode()
+    // --- Helper: Find walkable, empty adjacent node (avoids spawning on top of the starter building) ---
+    private GridNode FindValidAdjacentSpawnNode()
     {
-        if (currentBuilding == null) return null;
         GridNode buildingNode = currentBuilding.getCurrentNode();
         if (buildingNode == null) return null;
 
-        if (buildingNode.isWalkable && !buildingNode.isUnitPresent)
+        GridGenerator gridGen = FindAnyObjectByType<GridGenerator>();
+        if (gridGen == null) return null;
+
+        Vector3Int[] directions = new Vector3Int[]
         {
-            return buildingNode;
+            new Vector3Int(0, 1, 0),   // Up
+            new Vector3Int(1, 0, 0),   // Right
+            new Vector3Int(0, -1, 0),  // Down
+            new Vector3Int(-1, 0, 0)   // Left
+        };
+
+        foreach (var dir in directions)
+        {
+            Vector3Int neighborPos = new Vector3Int(buildingNode.X + dir.x, buildingNode.Y + dir.y, 0);
+            GridNode node = gridGen.GetNodeFromPosition(neighborPos);
+
+            // Verify node is walkable and empty
+            if (node != null && node.isWalkable && !node.isUnitPresent)
+            {
+                return node;
+            }
         }
 
         return null;
@@ -161,24 +163,10 @@ public class UnitCatalogUI : MonoBehaviour
         if (total_active_swordman_text) total_active_swordman_text.text = $"Active : {swordsmanCount}";
         if (total_active_cavalry_text) total_active_cavalry_text.text = $"Active : {cavalryCount}";
 
-        PlayerStatusPanel statusPanel = FindFirstObjectByType<PlayerStatusPanel>();
+        PlayerStatusPanel statusPanel = FindAnyObjectByType<PlayerStatusPanel>();
         if (statusPanel != null)
         {
             statusPanel.UpdatePanel(currentPlayer);
         }
     }
-
-    private Text FindChildText(string childName)
-    {
-        foreach (Transform t in GetComponentsInChildren<Transform>(true))
-        {
-            if (t.name == childName)
-            {
-                return t.GetComponent<Text>();
-            }
-        }
-        return null;
-    }
-
-
 }

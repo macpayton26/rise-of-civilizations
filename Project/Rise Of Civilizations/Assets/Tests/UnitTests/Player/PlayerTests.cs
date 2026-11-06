@@ -16,7 +16,7 @@ public class PlayerTests
     // creating a player class object 
     public void CreatePlayer()
     {
-        playerTest01 = new Player(4, "TestPlayer", Color.white);
+        playerTest01 = new Player(4, "Test Player", Color.white);
         testNode = new GridNode(0, 0, Vector3.zero, TerrainType.Grass);
     }
 
@@ -27,8 +27,8 @@ public class PlayerTests
         Assert.That(playerTest01.getplayerID(), Is.EqualTo(4));
         // Assert.AreEqual(4, playerTest01.getPlayerId)
         Assert.That(playerTest01.getisActive(), Is.EqualTo(false));
-        Assert.That(playerTest01.GetResource(ResourceType.Wood), Is.EqualTo(0));
-        Assert.That(playerTest01.GetResource(ResourceType.Rocks), Is.EqualTo(0));
+        Assert.That(playerTest01.GetResource(ResourceType.Wood), Is.EqualTo(3));
+        Assert.That(playerTest01.GetResource(ResourceType.Rocks), Is.EqualTo(3));
         Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(0));
         //Assert.That(playerTest01.getUnits(), Is.EqualTo(null));
       
@@ -38,13 +38,13 @@ public class PlayerTests
     [Test]
     public void AddingRocks() {
         playerTest01.AddResource(ResourceType.Rocks, 20);
-        Assert.That(playerTest01.GetResource(ResourceType.Rocks), Is.EqualTo(20)); // Fixed expected value from 10 to 20
+        Assert.That(playerTest01.GetResource(ResourceType.Rocks), Is.EqualTo(23)); // Fixed expected value from 10 to 20
     }
 
     [Test]
     public void AddingWood() {
         playerTest01.AddResource(ResourceType.Wood, 15);
-        Assert.That(playerTest01.GetResource(ResourceType.Wood), Is.EqualTo(15));
+        Assert.That(playerTest01.GetResource(ResourceType.Wood), Is.EqualTo(18));
     }
 
 
@@ -91,10 +91,17 @@ public class PlayerTests
 
     [Test]
     public void buyingArcherUnitFail(){
-        //adding sufficient resources
+        // Reset or drain starting resources so we are guaranteed to have insufficient resources
+        int currentWood = playerTest01.GetResource(ResourceType.Wood);
+        int currentRocks = playerTest01.GetResource(ResourceType.Rocks);
+        if (currentWood > 0) playerTest01.TrySpendResources(new System.Collections.Generic.Dictionary<ResourceType, int> { { ResourceType.Wood, currentWood } });
+        if (currentRocks > 0) playerTest01.TrySpendResources(new System.Collections.Generic.Dictionary<ResourceType, int> { { ResourceType.Rocks, currentRocks } });
+
+        // Add insufficient resources (only 1 of each)
         playerTest01.AddResource(ResourceType.Wood, 1);
         playerTest01.AddResource(ResourceType.Rocks, 1);
-        //request to buy a new archer unit
+
+        // Request to buy a new archer unit should fail
         Assert.That(playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode), Is.EqualTo(false));
         Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(0));
     }

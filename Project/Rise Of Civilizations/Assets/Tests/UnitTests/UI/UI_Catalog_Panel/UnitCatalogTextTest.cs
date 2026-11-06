@@ -51,8 +51,8 @@ public class UnitCatalogTextTest
     [UnityTest]
     public IEnumerator Test_AddArcher()
     {
-        player.AddResource(ResourceType.Wood, 50);
-        player.AddResource(ResourceType.Rocks, 50);
+        player.AddResource(ResourceType.Wood,6);
+        player.AddResource(ResourceType.Rocks, 6);
 
         AddTestUnit(Unit.UnitTypeEnum.Archer);
         catalogUI.RefreshUI();
@@ -65,8 +65,8 @@ public class UnitCatalogTextTest
     [UnityTest]
     public IEnumerator Test_Remove_Archer()
     {
-        player.AddResource(ResourceType.Wood, 50);
-        player.AddResource(ResourceType.Rocks, 50);
+        player.AddResource(ResourceType.Wood, 6);
+        player.AddResource(ResourceType.Rocks, 6);
         AddTestUnit(Unit.UnitTypeEnum.Archer);
 
         player.remove_and_delete_Unit(Unit.UnitTypeEnum.Archer);
@@ -80,8 +80,8 @@ public class UnitCatalogTextTest
     [UnityTest]
     public IEnumerator Test_Swordsman()
     {
-        player.AddResource(ResourceType.Wood, 50);
-        player.AddResource(ResourceType.Rocks, 50);
+        player.AddResource(ResourceType.Wood, 6);
+        player.AddResource(ResourceType.Rocks, 6);
 
         AddTestUnit(Unit.UnitTypeEnum.Swordsman);
         catalogUI.RefreshUI();
@@ -94,8 +94,8 @@ public class UnitCatalogTextTest
     [UnityTest]
     public IEnumerator Test_RemoveSwordsman()
     {
-        player.AddResource(ResourceType.Wood, 50);
-        player.AddResource(ResourceType.Rocks, 50);
+        player.AddResource(ResourceType.Wood, 6);
+        player.AddResource(ResourceType.Rocks, 6);
         AddTestUnit(Unit.UnitTypeEnum.Swordsman);
 
         player.remove_and_delete_Unit(Unit.UnitTypeEnum.Swordsman);
@@ -109,8 +109,8 @@ public class UnitCatalogTextTest
     [UnityTest]
     public IEnumerator Test_AddCavalry()
     {
-        player.AddResource(ResourceType.Wood, 50);
-        player.AddResource(ResourceType.Rocks, 50);
+        player.AddResource(ResourceType.Wood, 6);
+        player.AddResource(ResourceType.Rocks, 6);
 
         AddTestUnit(Unit.UnitTypeEnum.Cavalry);
         catalogUI.RefreshUI();
@@ -123,8 +123,8 @@ public class UnitCatalogTextTest
     [UnityTest]
     public IEnumerator Test_RemoveCalvary()
     {
-        player.AddResource(ResourceType.Wood, 50);
-        player.AddResource(ResourceType.Rocks, 50);
+        player.AddResource(ResourceType.Wood, 6);
+        player.AddResource(ResourceType.Rocks, 6);
         AddTestUnit(Unit.UnitTypeEnum.Cavalry);
 
         player.remove_and_delete_Unit(Unit.UnitTypeEnum.Cavalry);
@@ -138,6 +138,12 @@ public class UnitCatalogTextTest
     [UnityTest]
     public IEnumerator Test_AddArcher_NotEnoughResources_NoChange()
     {
+        // Ensure player has 0 resources for this test
+        int currentWood = player.GetResource(ResourceType.Wood);
+        int currentRocks = player.GetResource(ResourceType.Rocks);
+        if (currentWood > 0) player.TrySpendResources(new System.Collections.Generic.Dictionary<ResourceType, int> { { ResourceType.Wood, currentWood } });
+        if (currentRocks > 0) player.TrySpendResources(new System.Collections.Generic.Dictionary<ResourceType, int> { { ResourceType.Rocks, currentRocks } });
+
         bool success = player.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode);
         catalogUI.RefreshUI();
         yield return null;

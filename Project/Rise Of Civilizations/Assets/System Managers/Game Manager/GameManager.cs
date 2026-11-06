@@ -6,10 +6,6 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    [Header("Game Settings")]
-    public int startingWood = 20;
-    public int startingRocks = 20;
-
     [Header("Unit Prefabs (Visuals)")]
     public GameObject swordsmanPrefab;
     public GameObject archerPrefab;
@@ -51,12 +47,18 @@ public class GameManager : MonoBehaviour
         currentGame = new Game(generatedID, 1, "MapGridScene");
         play = true;
 
-        activePlayer = new Player(4, "TestPlayer", Color.blue);
-        activePlayer.AddResource(ResourceType.Wood, startingWood);
-        activePlayer.AddResource(ResourceType.Rocks, startingRocks);
+        // Retrieve the active player created by StartupManager instead of overwriting them
+        activePlayer = PlayerManager.GetPlayerByID(1);
+        if (activePlayer == null)
+        {
+            // Fallback just in case
+            activePlayer = new Player(1, "Player One", Color.blue);
+        }
 
-        Debug.Log($"Game Initialized! ID: {generatedID}. Player '{activePlayer.getUsername()}' created with starting resources.");
+        Debug.Log($"Game Initialized! ID: {generatedID}. Active Player linked: '{activePlayer.getUsername()}'");
     }
+
+    public Player GetActivePlayer() => activePlayer;
 
     public GameObject SpawnUnitVisual(Unit unit, GridNode targetNode)
     {
@@ -72,7 +74,6 @@ public class GameManager : MonoBehaviour
         SpriteRenderer sr = unitObj.GetComponent<SpriteRenderer>();
         if (sr != null)
         {
-
             sr.color = activePlayer.GetPlayerColor();
         }
 
@@ -90,6 +91,4 @@ public class GameManager : MonoBehaviour
             default: return null;
         }
     }
-
-    public Player GetActivePlayer() => activePlayer;
 }

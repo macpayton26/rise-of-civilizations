@@ -640,7 +640,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 1.3333, y: 0}
-  m_SizeDelta: {x: 848.0085, y: 391.338}
+  m_SizeDelta: {x: 848.0085, y: 393.338}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1742248723
 MonoBehaviour:
@@ -662,7 +662,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\t        How To Play\n\n\nHello! feel free to explore the world by using the key A to move the camera to the left, D to move the camera to the right, W to move the camera upwards and S to move the camera downloads. You can also click on a unit to check for their valid moves and then click on the highlighted squares to move them around the map. Have fun :)!\n "
+  m_text: "\t        How To Play\nWelcome to our new world where you can collect resources such as wood and rocks and create units by clicking on your starter building 3 times. First unit is on us ;) Feel free to explore the world by using the key A to move the camera to the left, D to move the camera to the right, W to move the camera upwards and S to move the camera downloads. You can also click on a unit to check for their valid moves and then click on the highlighted squares to move them around the map. Have fun :)!\n "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
   m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}

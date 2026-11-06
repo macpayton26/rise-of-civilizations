@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
-using System.Collections; // Required for Unity 6 New Input System
+using System.Collections;
+using UnityEditor; // Required for Unity 6 New Input System
 
 public class TileSelectionManager : MonoBehaviour
 {
@@ -15,19 +16,25 @@ public class TileSelectionManager : MonoBehaviour
     private const float doubleClickThreshold = 0.3f;
     private Coroutine pendingClick;
     private Vector3Int? lastClickedCell = null;
+    private InputAction pointAction;
+    private InputAction clickAction;
 
     [Header("Scene References")]
     [SerializeField] private Tilemap targetTilemap;
     [SerializeField] private Camera mainCamera;
     [SerializeField] private MovementRangeHighlightController movementRangeHighlight;
+    [SerializeField] private AttackRangeHighlightController attackRangeHighlight;
 
     private Unit selectedUnit;
-    //private MoveUnit selectedMoveUnit;
     private MovementRangeCalculator rangeCalculator;
     private HashSet<GridNode> reachableNodes;
+    private enum SelectionModes
+    {
+        Movement,
+        Attack
+    }
 
-    private InputAction pointAction;
-    private InputAction clickAction;
+    SelectionModes currentMode = SelectionModes.Movement;
 
     void Awake()
     {
@@ -114,13 +121,27 @@ public class TileSelectionManager : MonoBehaviour
 
                 lastClickedCell = null;
 
-                if (TryAttackTarget(node))
+                Unit clickedUnit = node.getOccupyingUnit();
+
+                if ((selectedUnit != null) && ReferenceEquals(clickedUnit, selectedUnit))
                 {
-                    return;
+                    ToggleSelectionMode();
+                    Debug.Log($"Selection mode: {currentMode.ToString()}");
+                } 
+                else if (clickedUnit != null)
+                {
+                    if (TrySelectUnit(node))
+                    {
+                        GetSelectedUnitsMovementRange();
+                    }
+                    Debug.Log($"Selection mode: {currentMode.ToString()}");
+                }
+                else
+                {
+                    ClearSelectedUnit();
+                    Debug.Log($"Selection mode: {currentMode.ToString()}");
                 }
 
-                // Execute your custom select gameplay rules
-                ProcessTileSelection(cellPosition, node);
                 return;
             }
             
@@ -147,8 +168,23 @@ public class TileSelectionManager : MonoBehaviour
 
     private void ProcessTileSelection(Vector3Int coordinates, GridNode node)
     {
-        string debugTileSelection = $"Successfully selected GridNode: '{node.getTerrainType()}' at Grid Coordinates: {coordinates}";
+        string debugTileSelection = $"Successfully selected GridNode: '{node.getTerrainType()}' at Grid Coordinates: {coordinates}\n" +
+                                    $"Current selection mode: {currentMode.ToString()}";
         
+        if (currentMode == SelectionModes.Attack)
+        {
+            if ((node.getOccupyingUnit() == null) && (node.getPlacedBuilding() == null)) 
+            {
+                ClearSelectedUnit();
+            }
+            else if (selectedUnit != null && !ReferenceEquals(node.getOccupyingUnit(), selectedUnit))
+            {
+                TryAttackTarget(node);
+            }
+
+            return;
+        }
+
         bool tryToSelectUnit = TrySelectUnit(node);
 
         // Your gameplay logic goes here!
@@ -156,7 +192,7 @@ public class TileSelectionManager : MonoBehaviour
 
         if (tryToSelectUnit)
         {
-            GetSelectedUnitsRange();
+            GetSelectedUnitsMovementRange();
 
             debugTileSelection = debugTileSelection + "\n"
                                + $"Unit movement points: {selectedUnit.getActiveMovementPoints()}\n"
@@ -191,16 +227,17 @@ public class TileSelectionManager : MonoBehaviour
 
             selectedUnit.setIsActive(false);
             selectedUnit = null;
-
         }
 
         reachableNodes = null;
         rangeCalculator = null;
+        currentMode = SelectionModes.Movement;
 
         movementRangeHighlight.ClearHighlight();
+        attackRangeHighlight.ClearHighlight();
     }
 
-    internal void GetSelectedUnitsRange()
+    internal void GetSelectedUnitsMovementRange()
     {
         rangeCalculator = new MovementRangeCalculator();
         rangeCalculator.setGridProvider(gridGenScript);
@@ -243,7 +280,7 @@ public class TileSelectionManager : MonoBehaviour
             return;
         }
 
-        GetSelectedUnitsRange();
+        GetSelectedUnitsMovementRange();
     }
 
     private bool TryAttackTarget(GridNode node)
@@ -282,6 +319,16 @@ public class TileSelectionManager : MonoBehaviour
         return false;
     }
 
+    private void GetSelectedUnitsAttackRange()
+    {
+        AttackRangeCalculator attackRangeCalculator = new AttackRangeCalculator();
+        attackRangeCalculator.setGridProvider(gridGenScript);
+
+        HashSet<GridNode> attackableNodes = attackRangeCalculator.GetAttackableNodes(selectedUnit.getCurrentNode());
+
+        attackRangeHighlight.ShowHighlight(attackableNodes);
+    }
+
     private IEnumerator ProcessDelayedClick(Vector3Int cellPosition, GridNode node)
     {
         yield return new WaitForSecondsRealtime(doubleClickThreshold);
@@ -290,5 +337,21 @@ public class TileSelectionManager : MonoBehaviour
         lastClickedCell = null;
 
         ProcessTileSelection(cellPosition, node);
+    }
+
+    private void ToggleSelectionMode()
+    {
+        currentMode = currentMode == SelectionModes.Movement ? SelectionModes.Attack : SelectionModes.Movement;
+
+        if (currentMode == SelectionModes.Movement)
+        {
+            attackRangeHighlight.ClearHighlight();
+            GetSelectedUnitsMovementRange();
+        }
+        else
+        {
+            movementRangeHighlight.ClearHighlight();
+            GetSelectedUnitsAttackRange();
+        }
     }
 }

@@ -18,12 +18,21 @@ public class MoveUnit : MonoBehaviour
     {
         this.unit = unit;
 
-        healthBar.UpdateHealth(
-            this.unit.getCurrentHealth(),
-            this.unit.getTotalHealth()
-        );
+        if (healthBar != null)
+        {
+            healthBar.UpdateHealth(
+                this.unit.getCurrentHealth(),
+                this.unit.getTotalHealth()
+            );
 
-        this.unit.HealthChanged += healthBar.UpdateHealth;
+            this.unit.HealthChanged += healthBar.UpdateHealth;            
+        }
+        // healthBar.UpdateHealth(
+        //     this.unit.getCurrentHealth(),
+        //     this.unit.getTotalHealth()
+        // );
+
+        // this.unit.HealthChanged += healthBar.UpdateHealth;
     }
 
     internal Vector3Int GetDirection(Vector2 moveInput)

@@ -14,6 +14,8 @@ public class AttackRangeCalculatorTests
     List<GridNode> excludedNodes;
     Unit attacker;
     GridNode center;
+    GridNode corner;
+    GridNode edge;
     HashSet<GridNode> attackRange;
 
     [SetUp]
@@ -47,6 +49,9 @@ public class AttackRangeCalculatorTests
 
         gridProvider = new TestGridProvider(grid);
         attackCalculator.setGridProvider(gridProvider);
+
+        corner = grid[new Vector3Int(0, 4, 0)];
+        edge = grid[new Vector3Int(0, 2, 0)];
     }
 
     [Test]
@@ -306,27 +311,157 @@ public class AttackRangeCalculatorTests
     }
 
     [Test]
-    public void STUB_AttackRange_SwordsmanAtCorner()
+    public void AttackRange_SwordsmanAtCorner()
     {
-        Assert.IsTrue(false);    
+        attacker = new Unit(Unit.UnitTypeEnum.Swordsman, corner);
+        corner.setOccupyingUnit(attacker);
+
+        Vector3Int[] rangePos =
+        {
+            new Vector3Int(1, 4, 0),
+            new Vector3Int(1, 3, 0),
+            new Vector3Int(0, 3, 0)
+        };
+
+        foreach (Vector3Int pos in rangePos)
+        {
+            includedNodes.Add(grid[pos]);
+        }
+
+        attackRange = attackCalculator.GetAttackableNodes(corner);
+
+        Assert.That(includedNodes, Is.EquivalentTo(attackRange));
     }
 
     [Test]
-    public void STUB_AttackRange_ArcherAtCorner()
+    public void AttackRange_CavalryAtEdge()
     {
-        Assert.IsTrue(false);
+        attacker = new Unit(Unit.UnitTypeEnum.Cavalry, edge);
+        edge.setOccupyingUnit(attacker);
+
+        Vector3Int[] rangePos =
+        {
+            new Vector3Int(0, 3, 0),
+            new Vector3Int(1, 3, 0),
+            new Vector3Int(1, 2, 0),
+            new Vector3Int(1, 1, 0),
+            new Vector3Int(0, 1, 0)
+        };
+
+        foreach (Vector3Int pos in rangePos)
+        {
+            includedNodes.Add(grid[pos]);
+        }
+
+        attackRange = attackCalculator.GetAttackableNodes(edge);
+
+        Assert.That(includedNodes, Is.EquivalentTo(attackRange));
     }
 
     [Test]
-    public void STUB_AttackRange_ArcherOnEdge()
+    public void AttackRange_ArcherAtCorner()
     {
-        Assert.IsTrue(false);    
+        attacker = new Unit(Unit.UnitTypeEnum.Archer, corner);
+        corner.setOccupyingUnit(attacker);
+
+        Vector3Int[] rangePos =
+        {
+            new Vector3Int(2, 4, 0),
+            new Vector3Int(2, 3, 0),
+            new Vector3Int(2, 2, 0),
+            new Vector3Int(1, 2, 0),
+            new Vector3Int(0, 2, 0)
+        };
+
+        foreach(Vector3Int pos in rangePos)
+        {
+            includedNodes.Add(grid[pos]);
+        }
+
+        attackRange = attackCalculator.GetAttackableNodes(corner);
+
+        Assert.That(includedNodes, Is.EquivalentTo(attackRange));
     }
 
     [Test]
-    public void STUB_AttackRange_NoValidTargets()
+    public void AttackRange_ArcherOnEdge()
     {
-        Assert.IsTrue(false);
+        attacker = new Unit(Unit.UnitTypeEnum.Archer, edge);
+        edge.setOccupyingUnit(attacker);
+
+        Vector3Int[] rangePos =
+        {
+            new Vector3Int(0, 4, 0),
+            new Vector3Int(1, 4, 0),
+            new Vector3Int(2, 4, 0),
+            new Vector3Int(2, 3, 0),
+            new Vector3Int(2, 2, 0),
+            new Vector3Int(2, 1, 0),
+            new Vector3Int(2, 0, 0),
+            new Vector3Int(1, 0, 0),
+            new Vector3Int(0, 0, 0)
+        };
+
+        foreach (Vector3Int pos in rangePos)
+        {
+            includedNodes.Add(grid[pos]);
+        }
+
+        attackRange = attackCalculator.GetAttackableNodes(edge);
+
+        Assert.That(includedNodes, Is.EquivalentTo(attackRange));
+    }
+
+    [Test]
+    public void AttackRange_NoValidTargets_Swordsman()
+    {
+        attacker = new Unit(Unit.UnitTypeEnum.Swordsman, center);
+        center.setOccupyingUnit(attacker);
+
+        Vector3Int[] mountainPos =
+        {
+            new Vector3Int(1, 3, 0),
+            new Vector3Int(2, 3, 0),
+            new Vector3Int(3, 3, 0),
+            new Vector3Int(3, 2, 0),
+            new Vector3Int(3, 1, 0),
+            new Vector3Int(2, 1, 0),
+            new Vector3Int(1, 1, 0),
+            new Vector3Int(1, 2, 0)
+        };
+
+        foreach (Vector3Int pos in mountainPos)
+        {
+            grid[pos] = new GridNode(pos.x, pos.y, pos, TerrainType.Mountain);
+        }
+
+        attackRange = attackCalculator.GetAttackableNodes(center);
+
+        Assert.IsEmpty(attackRange);
+    }
+
+    [Test]
+    public void AttackRange_NoValidTargets_Archer()
+    {
+        attacker = new Unit(Unit.UnitTypeEnum.Archer, center);
+        center.setOccupyingUnit(attacker);
+
+        Vector3Int[] mountainPos =
+        {
+            new Vector3Int(0, 4, 0), new Vector3Int(1, 4, 0), new Vector3Int(2, 4, 0), new Vector3Int(3, 4, 0), new Vector3Int(4, 4, 0),
+            new Vector3Int(4, 3, 0), new Vector3Int(4, 2, 0), new Vector3Int(4, 1, 0), new Vector3Int(4, 0, 0),
+            new Vector3Int(3, 0, 0), new Vector3Int(2, 0, 0), new Vector3Int(1, 0, 0), new Vector3Int(0, 0, 0),
+            new Vector3Int(0, 1, 0), new Vector3Int(0, 2, 0), new Vector3Int(0, 3, 0)
+        };
+
+        foreach (Vector3Int pos in mountainPos)
+        {
+            grid[pos] = new GridNode(pos.x, pos.y, pos, TerrainType.Mountain);
+        }
+
+        attackRange = attackCalculator.GetAttackableNodes(center);
+
+        Assert.IsEmpty(attackRange);
     }
 
     [TearDown]

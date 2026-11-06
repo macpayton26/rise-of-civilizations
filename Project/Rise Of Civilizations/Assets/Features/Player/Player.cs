@@ -161,6 +161,60 @@ public class Player
         Debug.Log("Unable to build and add Unit");
         return false;
     }
+  
+    public bool remove_and_delete_Unit(Unit.UnitTypeEnum unitEnum){
+        if (this.units == null || this.totalUnitsOwned <= 0){
+            return false;
+        }
+        // Find the first unit matching the requested type
+        Unit targetUnit = null;
+        int targetIndex = -1;
+
+        for (int i = 0; i < this.units.Length; i++){
+            if (this.units[i] != null && this.units[i].getUnitType() == unitEnum){
+                targetUnit = this.units[i];
+                targetIndex = i;
+                break;
+            }
+        }
+
+        if (targetUnit == null){
+            return false; // No army unit available of this type
+        }
+
+        // Refund resources based on unit cost
+        Dictionary<ResourceType, int> costToRefund = null;
+        switch (unitEnum){
+            case Unit.UnitTypeEnum.Swordsman:
+                costToRefund = SwordsmanCost;
+                break;
+            case Unit.UnitTypeEnum.Archer:
+                costToRefund = ArcherCost;
+                break;
+            case Unit.UnitTypeEnum.Cavalry:
+                costToRefund = CavalryCost;
+                break;
+        }
+
+        if (costToRefund != null){
+            foreach (var resource in costToRefund){
+                AddResource(resource.Key, resource.Value);
+            }
+        }
+
+        // Remove visual object from the world / grid node via UnitPlacement
+        UnitPlacement.RemoveUnit(targetUnit);
+
+        // Remove from the player's unit array by shifting/resizing
+        for (int i = targetIndex; i < this.totalUnitsOwned - 1; i++){
+            this.units[i] = this.units[i + 1];
+        }
+        this.units[this.totalUnitsOwned - 1] = null;
+        this.totalUnitsOwned--;
+        System.Array.Resize(ref this.units, this.totalUnitsOwned);
+
+        return true;
+    }
 
 
 

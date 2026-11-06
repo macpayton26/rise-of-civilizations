@@ -1,119 +1,255 @@
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 public class UnitCatalogUI : MonoBehaviour
 {
-    public static UnitCatalogUI Instance;
+    public static UnitCatalogUI Instance { get; private set; }
 
-    [Header("UI Panel Reference")]
-    public GameObject catalogPanel;
+    [Header("Panel Reference")]
+    public GameObject unitCatalogPanel;
 
-    [Header("Archer Row UI")]
+    [Header("Active Unit Count Texts")]
     public Text archerCountText;
-    public Text archerLevelText;
-
-    [Header("Swordsman Row UI")]
     public Text swordsmanCountText;
-    public Text swordsmanLevelText;
-
-    [Header("Cavalry Row UI")]
     public Text cavalryCountText;
-    public Text cavalryLevelText;
 
-    private StarterBuilding activeBuilding;
-    private Player owningPlayer;
+    [Header("Feedback Message Text (Optional)")]
+    public Text feedbackMessageText;
 
-    private Dictionary<Unit.UnitTypeEnum, int> unitLevels = new Dictionary<Unit.UnitTypeEnum, int>()
-    {
-        { Unit.UnitTypeEnum.Archer, 1 },
-        { Unit.UnitTypeEnum.Swordsman, 1 },
-        { Unit.UnitTypeEnum.Cavalry, 1 }
-    };
+    private StarterBuilding currentBuilding;
+    private Player currentPlayer;
 
     private void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
 
-        if (catalogPanel != null) catalogPanel.SetActive(false);
+        if (unitCatalogPanel != null)
+        {
+            unitCatalogPanel.SetActive(false);
+        }
+
+        // Automatically find and assign text components by child object name if not wired in Inspector
+        if (archerCountText == null) archerCountText = FindChildText("total_active_archer");
+        if (swordsmanCountText == null) swordsmanCountText = FindChildText("total_active_swordsmen");
+        if (cavalryCountText == null) cavalryCountText = FindChildText("total_active_cavalry");
     }
 
     public void OpenPanel(StarterBuilding building)
     {
-        activeBuilding = building;
-        owningPlayer = PlayerManager.GetPlayerByID(building.PlayerID);
-        
-        if (catalogPanel != null) catalogPanel.SetActive(true);
+        currentBuilding = building;
+        currentPlayer = PlayerManager.GetPlayerByID(building.PlayerID);
+
+        if (unitCatalogPanel != null)
+        {
+            unitCatalogPanel.SetActive(true);
+        }
         RefreshUI();
     }
 
     public void ClosePanel()
     {
-        if (catalogPanel != null) catalogPanel.SetActive(false);
+        if (unitCatalogPanel != null)
+        {
+            unitCatalogPanel.SetActive(false);
+        }
+        currentBuilding = null;
+        currentPlayer = null;
+    }
+
+    // --- Button Click Handlers for Archer ---
+    public void OnClickAddArcher()
+    {
+        if (currentPlayer == null || currentBuilding == null) return;
+
+        GridNode spawnNode = FindValidSpawnNode();
+        if (spawnNode == null)
+        {
+            ShowMessage("not enough resources / no army unit available");
+            return;
+        }
+
+        bool success = currentPlayer.create_and_add_Unit(Unit.UnitTypeEnum.Archer, spawnNode);
+        if (success)
+        {
+            RefreshUI();
+            ShowMessage("");
+        }
+        else
+        {
+            ShowMessage("not enough resources / no army unit available");
+        }
+    }
+
+    public void OnClickRemoveArcher()
+    {
+        if (currentPlayer == null) return;
+
+        bool success = currentPlayer.remove_and_delete_Unit(Unit.UnitTypeEnum.Archer);
+        if (success)
+        {
+            RefreshUI();
+            ShowMessage("");
+        }
+        else
+        {
+            ShowMessage("not enough resources / no army unit available");
+        }
+    }
+
+    // --- Button Click Handlers for Swordsman ---
+    public void OnClickAddSwordsman()
+    {
+        if (currentPlayer == null || currentBuilding == null) return;
+
+        GridNode spawnNode = FindValidSpawnNode();
+        if (spawnNode == null)
+        {
+            ShowMessage("not enough resources / no army unit available");
+            return;
+        }
+
+        bool success = currentPlayer.create_and_add_Unit(Unit.UnitTypeEnum.Swordsman, spawnNode);
+        if (success)
+        {
+            RefreshUI();
+            ShowMessage("");
+        }
+        else
+        {
+            ShowMessage("not enough resources / no army unit available");
+        }
+    }
+
+    public void OnClickRemoveSwordsman()
+    {
+        if (currentPlayer == null) return;
+
+        bool success = currentPlayer.remove_and_delete_Unit(Unit.UnitTypeEnum.Swordsman);
+        if (success)
+        {
+            RefreshUI();
+            ShowMessage("");
+        }
+        else
+        {
+            ShowMessage("not enough resources / no army unit available");
+        }
+    }
+
+    // --- Button Click Handlers for Cavalry ---
+    public void OnClickAddCavalry()
+    {
+        if (currentPlayer == null || currentBuilding == null) return;
+
+        GridNode spawnNode = FindValidSpawnNode();
+        if (spawnNode == null)
+        {
+            ShowMessage("not enough resources / no army unit available");
+            return;
+        }
+
+        bool success = currentPlayer.create_and_add_Unit(Unit.UnitTypeEnum.Cavalry, spawnNode);
+        if (success)
+        {
+            RefreshUI();
+            ShowMessage("");
+        }
+        else
+        {
+            ShowMessage("not enough resources / no army unit available");
+        }
+    }
+
+    public void OnClickRemoveCavalry()
+    {
+        if (currentPlayer == null) return;
+
+        bool success = currentPlayer.remove_and_delete_Unit(Unit.UnitTypeEnum.Cavalry);
+        if (success)
+        {
+            RefreshUI();
+            ShowMessage("");
+        }
+        else
+        {
+            ShowMessage("not enough resources / no army unit available");
+        }
+    }
+
+    // --- Helper Methods ---
+
+    private GridNode FindValidSpawnNode()
+    {
+        if (currentBuilding == null) return null;
+        GridNode buildingNode = currentBuilding.getCurrentNode();
+        if (buildingNode == null) return null;
+
+        if (buildingNode.isWalkable && !buildingNode.isUnitPresent)
+        {
+            return buildingNode;
+        }
+
+        return null;
     }
 
     public void RefreshUI()
     {
-        if (owningPlayer == null) return;
+        if (currentPlayer == null) return;
 
-        int archerCount = GetUnitCountOfType(Unit.UnitTypeEnum.Archer);
-        int swordsmanCount = GetUnitCountOfType(Unit.UnitTypeEnum.Swordsman);
-        int cavalryCount = GetUnitCountOfType(Unit.UnitTypeEnum.Cavalry);
+        int archerCount = 0;
+        int swordsmanCount = 0;
+        int cavalryCount = 0;
 
-        if (archerCountText) archerCountText.text = $"In-Map: {archerCount}";
-        if (archerLevelText) archerLevelText.text = $"Level: {unitLevels[Unit.UnitTypeEnum.Archer]}";
-
-        if (swordsmanCountText) swordsmanCountText.text = $"In-Map: {swordsmanCount}";
-        if (swordsmanLevelText) swordsmanLevelText.text = $"Level: {unitLevels[Unit.UnitTypeEnum.Swordsman]}";
-
-        if (cavalryCountText) cavalryCountText.text = $"In-Map: {cavalryCount}";
-        if (cavalryLevelText) cavalryLevelText.text = $"Level: {unitLevels[Unit.UnitTypeEnum.Cavalry]}";
-    }
-
-    public void OnClickAddUnit(string unitTypeStr)
-    {
-        Unit.UnitTypeEnum unitType = ParseUnitType(unitTypeStr);
-        if (owningPlayer == null || activeBuilding == null) return;
-
-        // Spawns on the building's current node (or you can use an adjacent neighbor finder)
-        bool success = owningPlayer.create_and_add_Unit(unitType, activeBuilding.getCurrentNode());
-        if (success)
+        foreach (var unit in currentPlayer.GetUnits())
         {
-            Debug.Log($"Successfully bought and spawned {unitType}!");
-            RefreshUI();
+            if (unit == null) continue;
+            switch (unit.getUnitType())
+            {
+                case Unit.UnitTypeEnum.Archer: archerCount++; break;
+                case Unit.UnitTypeEnum.Swordsman: swordsmanCount++; break;
+                case Unit.UnitTypeEnum.Cavalry: cavalryCount++; break;
+            }
         }
-        else
+
+        // Update Catalog active counts with "Active : X" format
+        if (archerCountText) archerCountText.text = $"Active : {archerCount}";
+        if (swordsmanCountText) swordsmanCountText.text = $"Active : {swordsmanCount}";
+        if (cavalryCountText) cavalryCountText.text = $"Active : {cavalryCount}";
+
+        // Update Player Profile Panel resources automatically
+        PlayerStatusPanel statusPanel = FindFirstObjectByType<PlayerStatusPanel>();
+        if (statusPanel != null)
         {
-            Debug.Log($"Failed to spawn {unitType}. Check your resources!");
+            statusPanel.UpdatePanel(currentPlayer);
         }
     }
 
-    public void OnClickUpgradeUnit(string unitTypeStr)
+    private Text FindChildText(string childName)
     {
-        Unit.UnitTypeEnum unitType = ParseUnitType(unitTypeStr);
-        unitLevels[unitType]++;
-        Debug.Log($"{unitType} upgraded to Level {unitLevels[unitType]}!");
-        RefreshUI();
-    }
-
-    private int GetUnitCountOfType(Unit.UnitTypeEnum type)
-    {
-        int count = 0;
-        foreach (var unit in owningPlayer.GetUnits())
+        foreach (Transform t in GetComponentsInChildren<Transform>(true))
         {
-            if (unit != null && unit.getUnitType() == type) count++;
+            if (t.name == childName)
+            {
+                return t.GetComponent<Text>();
+            }
         }
-        return count;
+        return null;
     }
 
-    private Unit.UnitTypeEnum ParseUnitType(string typeStr)
+    private void ShowMessage(string message)
     {
-        switch (typeStr.ToLower())
+        if (feedbackMessageText != null)
         {
-            case "archer": return Unit.UnitTypeEnum.Archer;
-            case "cavalry": return Unit.UnitTypeEnum.Cavalry;
-            default: return Unit.UnitTypeEnum.Swordsman;
+            feedbackMessageText.text = message;
+        }
+        else if (!string.IsNullOrEmpty(message))
+        {
+            Debug.Log(message);
         }
     }
 }

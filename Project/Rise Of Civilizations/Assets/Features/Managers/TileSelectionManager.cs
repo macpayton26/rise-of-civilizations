@@ -218,24 +218,29 @@ public class TileSelectionManager : MonoBehaviour
         Debug.Log(debugTileSelection);
     }
 
-    private void ClearSelectedUnit()
+    private void ClearSelectedUnit(){
+    if (selectedUnit != null)
     {
-        if (selectedUnit != null)
+        MoveUnit moveUnit = selectedUnit.getMoveUnit();
+        if (moveUnit != null) // <-- Add this check
         {
-            MoveUnit moveUnit = selectedUnit.getMoveUnit();
             moveUnit.UnitMoved -= HandleUnitMoved;
-
-            selectedUnit.setIsActive(false);
-            selectedUnit = null;
         }
 
-        reachableNodes = null;
-        rangeCalculator = null;
-        currentMode = SelectionModes.Movement;
-
-        movementRangeHighlight.ClearHighlight();
-        attackRangeHighlight.ClearHighlight();
+        selectedUnit.setIsActive(false);
+        selectedUnit = null;
     }
+
+    reachableNodes = null;
+    rangeCalculator = null;
+    currentMode = SelectionModes.Movement;
+
+    if (movementRangeHighlight != null)
+        movementRangeHighlight.ClearHighlight();
+        
+    if (attackRangeHighlight != null)
+        attackRangeHighlight.ClearHighlight();
+}
 
     internal void GetSelectedUnitsMovementRange()
     {

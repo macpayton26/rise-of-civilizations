@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.Tilemaps;
+using System.Collections.Generic;
 
 [TestFixture]
 public class UnitAttackTests
@@ -14,19 +16,49 @@ public class UnitAttackTests
     private GameObject moveUnitObject;
     private MoveUnit moveUnit;
 
+    private GameObject gridGenObject;
+    private GridGenerator gridGen;
+    private UnityEngine.Tilemaps.Tile grassTile;
+
     [SetUp]
     public void SetUp()
     {
-        attackerNode = new GridNode(1, 1, new Vector3(1.5f, 1.5f, 0), TerrainType.Grass);
-        defenderNode = new GridNode(2, 1, new Vector3(2.5f, 1.5f, 0), TerrainType.Grass);
+        gridGenObject = new GameObject("Test Grid Generator");
+        gridGenObject.AddComponent<Grid>();
 
-        attacker = new Unit(Unit.UnitTypeEnum.Swordsman, attackerNode);
-        defender = new Unit(Unit.UnitTypeEnum.Archer, defenderNode);
+        GameObject tilemapObject = new GameObject("Test Tilemap");
+        tilemapObject.transform.SetParent(gridGenObject.transform);
+        Tilemap tilemap = tilemapObject.AddComponent<Tilemap>();
+
+        gridGen = gridGenObject.AddComponent<GridGenerator>();
+        gridGen.width = 4;
+        gridGen.height = 4;
+        gridGen.generationMode = GenerationMode.Grasslands;
+        gridGen.terrainTilemap = tilemap;
+
+        grassTile = ScriptableObject.CreateInstance<UnityEngine.Tilemaps.Tile>();
+
+        gridGen.terrainVisuals = new List<TerrainVisualData>
+        {
+            new TerrainVisualData
+            {
+                type = TerrainType.Grass,
+                baseTile = grassTile
+            }
+        };
+
+        gridGen.InitializeGrid();
+
+        attackerNode = gridGen.GetNodeFromPosition(new Vector3Int(1, 1, 0));
+        defenderNode = gridGen.GetNodeFromPosition(new Vector3Int(2, 1, 0));
+
+        attacker = new Unit(Unit.UnitTypeEnum.Swordsman, attackerNode, 1);
+        defender = new Unit(Unit.UnitTypeEnum.Archer, defenderNode, 2);
 
         attackerNode.setOccupyingUnit(attacker);
         defenderNode.setOccupyingUnit(defender);
 
-        moveUnitObject = new GameObject("Test MoveUnit object");
+        moveUnitObject = new GameObject("Test Move Unit");
         moveUnit = moveUnitObject.AddComponent<MoveUnit>();
 
         attacker.setMoveUnit(moveUnit);
@@ -36,11 +68,8 @@ public class UnitAttackTests
     [Test]
     public void BasicAttack()
     {
-        //Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+        Assert.IsTrue(UnitAttack.Attack(attacker, defender, gridGen));
         Assert.AreEqual(2, defender.getCurrentHealth());
-
-        // need to update to work with existing UnitAttack.Attack()
-        Assert.IsTrue(false);
     }
 
     [Test]
@@ -48,16 +77,13 @@ public class UnitAttackTests
     {
         for (int i = 1; i <= defender.getTotalHealth(); i++)
         {
-            //Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+            Assert.IsTrue(UnitAttack.Attack(attacker, defender, gridGen));
         }
         
         Assert.AreEqual(0, defender.getCurrentHealth());
         Assert.IsFalse(defender.isAlive);
         Assert.IsNull(defender.getCurrentNode());
         Assert.IsNull(defenderNode.getOccupyingUnit());
-
-        // need to update to work with existing UnitAttack.Attack()
-        Assert.IsTrue(false);
     }
 
     [Test]
@@ -65,7 +91,7 @@ public class UnitAttackTests
     {
         for (int i = 1; i <= defender.getTotalHealth(); i++)
         {
-            //Assert.IsTrue(UnitAttack.Attack(attacker, defender));
+            Assert.IsTrue(UnitAttack.Attack(attacker, defender, gridGen));
         }
 
         Assert.AreEqual(0, defender.getCurrentHealth());
@@ -73,18 +99,22 @@ public class UnitAttackTests
         Assert.IsNull(defender.getCurrentNode());
         Assert.IsNull(defenderNode.getOccupyingUnit());
 
-        //Assert.IsFalse(UnitAttack.Attack(attacker, defender));
+        LogAssert.Expect(
+            LogType.Error,
+            "The target node is null."
+        );
+        LogAssert.Expect(
+            LogType.Error,
+            "Invalid attack."
+        );
 
-        // need to update to work with existing UnitAttack.Attack()
-        Assert.IsTrue(false);
+        Assert.IsFalse(UnitAttack.Attack(attacker, defender, gridGen));
     }
 
     [TearDown]
     public void TearDown()
     {
-        if(moveUnitObject != null)
-        {
-            Object.DestroyImmediate(moveUnitObject);
-        }
+        Object.DestroyImmediate(gridGenObject);
+        Object.DestroyImmediate(grassTile);
     }
 }

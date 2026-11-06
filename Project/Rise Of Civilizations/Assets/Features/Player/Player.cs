@@ -57,16 +57,16 @@ public class Player
 
         resources = new Dictionary<ResourceType, int>
         {
-            { ResourceType.Wood, 0 },
-            { ResourceType.Rocks, 0 },
+            { ResourceType.Wood, 3 },
+            { ResourceType.Rocks, 3 },
             { ResourceType.Food, 0 },
             { ResourceType.TechPoints, 0 }
         };
 
         income = new Dictionary<ResourceType, int>
         {
-            { ResourceType.Wood, 0 },
-            { ResourceType.Rocks, 0 },
+            { ResourceType.Wood, 3 },
+            { ResourceType.Rocks, 3 },
             { ResourceType.Food, 0 },
             { ResourceType.TechPoints, 0 }
         };

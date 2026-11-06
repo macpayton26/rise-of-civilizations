@@ -13,7 +13,7 @@ public class StarterBuilding : BuildingBase
     [Header("Upgrade Visuals")]
     [Tooltip("Assign sprites for Level 1, Level 2, Level 3, etc.")]
     public Sprite[] levelSprites;
-
+    
     public override void InitializeBuilding(GridNode node, int PlayerID)
     {
         this.PlayerID = PlayerID;

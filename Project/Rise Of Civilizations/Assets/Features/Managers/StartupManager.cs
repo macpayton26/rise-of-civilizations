@@ -22,7 +22,7 @@ public class StartupManager : MonoBehaviour
         buildingManager.SpawnBuilding(buildingManager.buildingPrefab, player1BuildingSpawn, player1.getplayerID());
         buildingManager.SpawnBuilding(buildingManager.buildingPrefab, player2BuildingSpawn, player2.getplayerID());
         //Hard Coded starting point for premade map (need to change spawning method)
-        //unitPlacement.PlaceInitialUnits();
+        //unitPlacement.PlaceInitialUnit();
         cameraController.SetMapBounds(gridGenerator.width,gridGenerator.height,gridGenerator.terrainTilemap);
         cameraController.CenterOnWorldPosition(player1BuildingSpawn);
     }

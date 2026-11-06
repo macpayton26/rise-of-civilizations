@@ -168,6 +168,21 @@ public class TileSelectionManager : MonoBehaviour
 
     private void ProcessTileSelection(Vector3Int coordinates, GridNode node)
     {
+        BuildingBase building = node.getPlacedBuilding();
+        if (building != null)
+        {
+            StarterBuilding starterBuilding = building as StarterBuilding;
+            if (starterBuilding != null)
+            {
+                if (UnitCatalogUI.Instance != null)
+                {
+                    UnitCatalogUI.Instance.OpenPanel(starterBuilding);
+                    Debug.Log($"Opened Unit Catalog for Starter Building at {coordinates}");
+                }
+                return; // Stop further selection logic (like selecting units or moving)
+            }
+        }
+
         string debugTileSelection = $"Successfully selected GridNode: '{node.getTerrainType()}' at Grid Coordinates: {coordinates}\n" +
                                     $"Current selection mode: {currentMode.ToString()}";
         
@@ -219,28 +234,28 @@ public class TileSelectionManager : MonoBehaviour
     }
 
     private void ClearSelectedUnit(){
-    if (selectedUnit != null)
-    {
-        MoveUnit moveUnit = selectedUnit.getMoveUnit();
-        if (moveUnit != null) // <-- Add this check
+        if (selectedUnit != null)
         {
-            moveUnit.UnitMoved -= HandleUnitMoved;
+            MoveUnit moveUnit = selectedUnit.getMoveUnit();
+            if (moveUnit != null) // <-- Add this check
+            {
+                moveUnit.UnitMoved -= HandleUnitMoved;
+            }
+
+            selectedUnit.setIsActive(false);
+            selectedUnit = null;
         }
 
-        selectedUnit.setIsActive(false);
-        selectedUnit = null;
+        reachableNodes = null;
+        rangeCalculator = null;
+        currentMode = SelectionModes.Movement;
+
+        if (movementRangeHighlight != null)
+            movementRangeHighlight.ClearHighlight();
+            
+        if (attackRangeHighlight != null)
+            attackRangeHighlight.ClearHighlight();
     }
-
-    reachableNodes = null;
-    rangeCalculator = null;
-    currentMode = SelectionModes.Movement;
-
-    if (movementRangeHighlight != null)
-        movementRangeHighlight.ClearHighlight();
-        
-    if (attackRangeHighlight != null)
-        attackRangeHighlight.ClearHighlight();
-}
 
     internal void GetSelectedUnitsMovementRange()
     {
@@ -359,4 +374,5 @@ public class TileSelectionManager : MonoBehaviour
             GetSelectedUnitsAttackRange();
         }
     }
+
 }

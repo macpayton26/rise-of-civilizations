@@ -13,11 +13,21 @@ public class ButtonBehavior : MonoBehaviour
         Button.Test_01_Open2DLandingPage();
     }
 
-    public void close(){
+    public void close_application(){
         // button is clicked, close the applicication
         Debug.Log("Close Button Clicked!");
         Debug.Log("Goodbye :,)");
         Application.Quit();
         
     }
+
+      // --- Button Click Handler for Exit ---
+    public void close_panel(){
+        Debug.Log("Exit Button Clicked!");
+        Debug.Log("Unit Catalog Panel Closed");
+        if (UnitCatalogUI.Instance != null){
+            UnitCatalogUI.Instance.ClosePanel();
+        }
+    }
+
 }

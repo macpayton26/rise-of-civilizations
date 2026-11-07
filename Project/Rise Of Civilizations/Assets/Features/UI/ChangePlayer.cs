@@ -8,7 +8,7 @@ public class ChangePlayer : MonoBehaviour
     [SerializeField] private PlayerPanel playerPanel;
 
     [Header("Current Turn State")]
-    [SerializeField] private int currentPlayerId = 0;
+    [SerializeField] private int currentPlayerId = 1;
 
     void Awake()
     {
@@ -33,6 +33,7 @@ public class ChangePlayer : MonoBehaviour
         playerIds.Sort();
 
         int currentIndex = playerIds.IndexOf(currentPlayerId);
+        if (currentIndex == -1) {currentIndex = 0;}
         int nextIndex = (currentIndex + 1) % playerIds.Count;
 
         SwitchToPlayer(playerIds[nextIndex]);

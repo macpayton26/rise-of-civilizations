@@ -70,6 +70,11 @@ public class GridGenerator : MonoBehaviour
         }
         
         Debug.Log($"Map Generated successfully with {width * height} cells.");
+
+        if (ResourceNodeManager.Instance != null)
+        {
+            ResourceNodeManager.Instance.SpawnAllResources(this);
+        }
     }
 
     private TerrainType DetermineTerrainType(int x, int y)

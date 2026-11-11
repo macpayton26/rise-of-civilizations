@@ -2,19 +2,39 @@ using UnityEngine;
 
 public class StarterBuilding : BuildingBase
 {
+    // [Header("Building Stats")]
+    // public int maxLevel = 3;
+    // public int currentLevel = 1;
+    // public int PlayerID;
+
     [Header("Starter House Settings")]
     public int advProductionPerTurn = 1;
     
     [Header("Upgrade Visuals")]
     [Tooltip("Assign sprites for Level 1, Level 2, Level 3, etc.")]
     public Sprite[] levelSprites;
-
-    public override void InitializeBuilding(Vector3Int cellCoords, Vector3 spawnWorldPos)
+    
+    public override void InitializeBuilding(GridNode node, int PlayerID)
     {
-        base.InitializeBuilding(cellCoords, spawnWorldPos);
+        this.PlayerID = PlayerID;
+        base.InitializeBuilding(node, PlayerID);
         UpdateVisuals();
+
     }
 
+    // Triggers when the building GameObject is clicked (requires a Collider2D on the building)
+    private void OnMouseDown()
+    {
+        if (UnitCatalogUI.Instance != null)
+        {
+            UnitCatalogUI.Instance.OpenPanel(this);
+        }
+        else
+        {
+            Debug.Log("UnitCatalogUI instance not found in scene!");
+        }
+    }
+    
     public override void OnTurn()
     {
         int totalAdvProduced = advProductionPerTurn * currentLevel;

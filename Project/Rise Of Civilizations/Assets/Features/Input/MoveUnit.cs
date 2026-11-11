@@ -5,14 +5,9 @@ using UnityEngine;
 public class MoveUnit : MonoBehaviour
 {
     [SerializeField] private GridGenerator gridGenerator;
+    [SerializeField] private UnitHealthBar healthBar;
     private Unit unit;
     internal event Action UnitMoved;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        unit = GetComponent<Unit>();
-    }
 
     internal void setGridGenerator(GridGenerator gridGenerator)
     {
@@ -22,6 +17,22 @@ public class MoveUnit : MonoBehaviour
     internal void setUnit(Unit unit)
     {
         this.unit = unit;
+
+        if (healthBar != null)
+        {
+            healthBar.UpdateHealth(
+                this.unit.getCurrentHealth(),
+                this.unit.getTotalHealth()
+            );
+
+            this.unit.HealthChanged += healthBar.UpdateHealth;            
+        }
+        // healthBar.UpdateHealth(
+        //     this.unit.getCurrentHealth(),
+        //     this.unit.getTotalHealth()
+        // );
+
+        // this.unit.HealthChanged += healthBar.UpdateHealth;
     }
 
     internal Vector3Int GetDirection(Vector2 moveInput)
@@ -37,40 +48,46 @@ public class MoveUnit : MonoBehaviour
     {
         return destinationNode != null 
             && destinationNode.isWalkable 
-            && !destinationNode.isOccupied;
-    }
-
-    internal bool TryMove(GridNode destinationNode)
-    {
-        GridNode currentNode = unit.getCurrentNode();
-
-        if (CanMove(destinationNode))
-        {
-            currentNode.setOccupyingUnit(null);
-
-            destinationNode.setOccupyingUnit(gameObject);
-            unit.setCurrentNode(destinationNode);
-
-            transform.position = destinationNode.WorldPosition;
-
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+            && !destinationNode.isUnitPresent;
     }
 
     internal bool TryMove(GridNode destinationNode, int movementCost)
     {
-        bool tryMove = (unit.getActiveMovementPoints() >= movementCost && TryMove(destinationNode));
-        
-        if (tryMove)
+        if (movementCost <= 0)
         {
-            unit.decreaseActiveMovementPoints(movementCost);
-            UnitMoved?.Invoke();
+            Debug.LogError($"Movement cost must be positive. Attempted movement cost: {movementCost}");
+            return false;
         }
 
-        return tryMove;
+        if (!CanMove(destinationNode))
+        {
+            return false;
+        }
+
+        if (unit.getActiveMovementPoints() < movementCost) 
+        {
+            return false;
+        }
+
+        GridNode currentNode = unit.getCurrentNode();
+        currentNode.setOccupyingUnit(null);
+
+        destinationNode.setOccupyingUnit(unit);
+        unit.setCurrentNode(destinationNode);
+        unit.decreaseActiveMovementPoints(movementCost);
+
+        transform.position = destinationNode.WorldPosition;
+
+        UnitMoved?.Invoke();
+
+        return true;
+    }
+
+    private void OnDestroy()
+    {
+        if (unit != null && healthBar != null)
+        {
+            unit.HealthChanged -= healthBar.UpdateHealth;
+        }
     }
 }

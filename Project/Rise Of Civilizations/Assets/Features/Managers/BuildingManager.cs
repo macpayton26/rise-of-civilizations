@@ -5,8 +5,14 @@ public class BuildingManager : MonoBehaviour
     [SerializeField] private GridGenerator gridGenerator;
     [SerializeField] public GameObject buildingPrefab;
 
+    [Header("Unit Visual Prefabs")]
+    public GameObject swordsmanPrefab;
+    public GameObject archerPrefab;
+    public GameObject cavalryPrefab;
+
+
     // Spawns a building prefab at specific grid coordinates
-    public BuildingBase SpawnBuilding(GameObject buildingPrefab, Vector3Int cellPos)
+    public BuildingBase SpawnBuilding(GameObject buildingPrefab, Vector3Int cellPos, int PlayerID)
     {
         GridNode node = gridGenerator.GetNodeFromPosition(cellPos);
 
@@ -16,9 +22,9 @@ public class BuildingManager : MonoBehaviour
             return null;
         }
 
-        if (node.isOccupied)
+        if (node.isOccupied || node.isUnitPresent)
         {
-            Debug.LogWarning("Node is already occupied by a building!");
+            Debug.LogWarning("Node is occupied!");
             return null;
         }
 
@@ -35,8 +41,8 @@ public class BuildingManager : MonoBehaviour
 
         if (building != null)
         {
-            building.InitializeBuilding(cellPos, node.WorldPosition);
-            node.setPlacedBuilding(building); // Assign to memory node
+            building.InitializeBuilding(node, PlayerID);
+            node.setPlacedBuilding(building);
             Debug.Log($"Successfully constructed {building.buildingName} at ({cellPos.x}, {cellPos.y})");
             return building;
         }
@@ -56,6 +62,42 @@ public class BuildingManager : MonoBehaviour
         else
         {
             Debug.LogWarning("No building exists at this location to upgrade!");
+        }
+    }
+
+    // Unnecessary method for spawning units visually, as unit placement is handled by UnitPlacement
+    // public void SpawnUnitVisual(Unit unit, GridNode targetNode, Color playerColor)
+    // {
+    //     GameObject prefabToSpawn = GetPrefabForUnitType(unit.getUnitType());
+    //     if (prefabToSpawn == null) return;
+
+    //     GameObject unitObj = Instantiate(prefabToSpawn, targetNode.WorldPosition, Quaternion.identity);
+        
+    //     // Apply the player's color to the unit's SpriteRenderer
+    //     SpriteRenderer sr = unitObj.GetComponent<SpriteRenderer>();
+    //     if (sr != null)
+    //     {
+    //         sr.color = playerColor;
+    //     }
+
+    //     // Also apply to any child owner indicator if your prefabs use one
+    //     UnitOwnerIndicator indicator = unitObj.GetComponentInChildren<UnitOwnerIndicator>(true);
+    //     if (indicator != null)
+    //     {
+    //         SpriteRenderer indicatorSr = indicator.GetComponent<SpriteRenderer>();
+    //         if (indicatorSr != null)
+    //         {
+    //             indicatorSr.color = playerColor;
+    //         }
+    //     }
+    // }
+
+    private GameObject GetPrefabForUnitType(Unit.UnitTypeEnum type){
+        switch (type){
+            case Unit.UnitTypeEnum.Swordsman: return swordsmanPrefab;
+            case Unit.UnitTypeEnum.Archer: return archerPrefab;
+            case Unit.UnitTypeEnum.Cavalry: return cavalryPrefab;
+            default: return null;
         }
     }
 }

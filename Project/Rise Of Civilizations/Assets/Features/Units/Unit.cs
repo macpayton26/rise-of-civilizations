@@ -1,40 +1,91 @@
+using System;
 using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 
-public class Unit : MonoBehaviour
+public class Unit
 {
-    // public int unitId -- needed to differentiate different units from each other
     private GridNode currentNode;
-    [SerializeField] private int totalMovementPoints; // split into total & available, with 0 <= available <= total
+    private int totalMovementPoints; // split into total & available, with 0 <= available <= total
     private int activeMovementPoints;
-    [SerializeField] private int ownerId;
+    private int ownerId;
     private bool isActive;
     private int totalHealth;
-    private int attackRangePoints;
-    private int strengthPoints;
-    private enum unitType;
+    private int currentHealth;
+    private (int min, int max) attackRangePoints;
+    private int attackStrengthPoints;
+    private int level; // upgrade level through the main building
 
-    // Getters and Setters
-    public GridNode getCurrentNode()
+    public enum UnitTypeEnum
+    {
+        Swordsman,
+        Archer,
+        Cavalry
+    }
+    private string unitTypeString;
+    private MoveUnit moveUnit;
+
+    internal bool isAlive => currentHealth > 0;
+
+    public event Action<int, int> HealthChanged;
+
+    internal Unit(UnitTypeEnum unitType, GridNode currentNode)
+    {
+        this.ownerId = -1;
+        this.currentNode = currentNode;
+        switch(unitType)
+        {
+            case UnitTypeEnum.Swordsman:
+                this.totalMovementPoints = 2;
+                this.totalHealth = 5;
+                this.attackRangePoints = (1, 1);
+                this.attackStrengthPoints = 1;
+                this.unitTypeString = "Swordsman";
+                break;
+            case UnitTypeEnum.Archer:
+                this.totalMovementPoints = 2;
+                this.totalHealth = 3;
+                this.attackRangePoints = (2, 2);
+                this.attackStrengthPoints = 2;
+                this.unitTypeString = "Archer";
+                break;
+            case UnitTypeEnum.Cavalry:
+                this.totalMovementPoints = 4;
+                this.totalHealth = 7;
+                this.attackRangePoints = (1, 1);
+                this.attackStrengthPoints = 3;
+                this.unitTypeString = "Horsey Dude";
+                break;
+        }
+
+        this.activeMovementPoints = totalMovementPoints;
+        this.currentHealth = totalHealth;  
+    }
+
+    internal Unit(UnitTypeEnum unitType, GridNode currentNode, int playerID) : this(unitType,currentNode)
+    {
+        this.ownerId = playerID;
+    }
+
+    internal GridNode getCurrentNode()
     {
         return this.currentNode;
     }
-    public void setCurrentNode(GridNode node)
+    internal void setCurrentNode(GridNode node)
     {
         this.currentNode = node;
     }
 
-    public int getActiveMovementPoints()
+    internal int getActiveMovementPoints()
     {
         return this.activeMovementPoints;
     }
 
-    public void resetActiveMovementPoints()
+    internal void resetActiveMovementPoints()
     {
         activeMovementPoints = totalMovementPoints;
     }
 
-    public void decreaseActiveMovementPoints(int movementCost)
+    internal void decreaseActiveMovementPoints(int movementCost)
     {
         activeMovementPoints -= movementCost;
 
@@ -44,6 +95,11 @@ public class Unit : MonoBehaviour
         }
     }
 
+
+    internal void setOwnerId(int id){
+         this.ownerId = id;
+    }
+    
     public int getOwnerId()
     {
         return this.ownerId;
@@ -59,42 +115,76 @@ public class Unit : MonoBehaviour
         this.isActive = isActive;
     }
 
-    public getCurrentHealth(){
-            return 100;
+    public int getCurrentHealth(){
+        return this.currentHealth;
     }
-    public resetCurrentHealth(){
-        return 0;
+    public void resetCurrentHealth(){
+        this.currentHealth = totalHealth;
     }
-    public decreaseCurrentHealth(int strengthPoints){
-        return 90;
-    }
-    public isAlive(){
-        return 1;
-    }
-    public getAttackRangePoints(){
-        return 1;
-    }
-    public getAttackStrengthPoints(){
-        return 2;
+    public void decreaseCurrentHealth(int attackStrength){
+        this.currentHealth = Math.Max(0, currentHealth - attackStrength);
+
+        HealthChanged?.Invoke(this.currentHealth, this.totalHealth);
     }
 
-    // Utility functions
-    // tracking Unit movement points
-    internal void initializeUnit(GridNode initialNode, GridGenerator generator)
+    public (int min, int max) getAttackRangePoints(){
+        return this.attackRangePoints;
+    }
+
+    public int getAttackStrengthPoints(){
+        return this.attackStrengthPoints;
+    }
+    
+    // added a getter and setter for unit level
+
+    public int getLevel(){
+        return this.level;
+    }
+
+    internal void setLevel(int level){
+        this.level = level;
+    }
+
+    internal MoveUnit getMoveUnit()
     {
-        this.setCurrentNode(initialNode);
-        this.activeMovementPoints = totalMovementPoints;
-        
-        initialNode.setOccupyingUnit(this.gameObject);
+        return this.moveUnit;
+    }
 
-        MoveUnit moveUnit = this.GetComponent<MoveUnit>();
+    internal void setMoveUnit(MoveUnit moveUnit)
+    {
+        this.moveUnit = moveUnit;
+    }
 
-        if (moveUnit == null)
+    public string getUnitTypeString()
+    {
+        return this.unitTypeString;
+    }
+
+    public UnitTypeEnum getUnitType()
+    {
+        switch(this.unitTypeString)
         {
-            Debug.LogError("Error: This unit prefab does not have a MoveUnit component");
-            return;
+            case "Swordsman":
+                return UnitTypeEnum.Swordsman;
+            case "Archer":
+                return UnitTypeEnum.Archer;
+            case "Horsey Dude":
+                return UnitTypeEnum.Cavalry;
         }
 
-        moveUnit.setGridGenerator(generator);
+        return UnitTypeEnum.Swordsman; // for clearing compile errors; how do I do this? possible throw exception?
     }
+
+    // For testing
+    internal int getTotalMovementPoints()
+    {
+        return this.totalMovementPoints;
+    }
+
+    internal int getTotalHealth()
+    {
+        return this.totalHealth;
+    }
+    
+
 }

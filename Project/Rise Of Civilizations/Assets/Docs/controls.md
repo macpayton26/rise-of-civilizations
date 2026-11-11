@@ -1,0 +1,38 @@
+Things that can be done in-game...
+- Select unit
+    - CONTEXT
+        - Current player owns clicked unit
+        - Can occur when another owned unit is selected
+    - Single left click
+    - Double left click
+- Deselect unit
+    - CONTEXT
+        - A unit is currently active/selected
+        - Any mode
+        - Empty square
+        - If move mode: 
+            - Not in movement range
+            - Not a valid move square (e.g., mountain, water)
+        - If attack mode
+            - Not in attack range
+            - Not a valid target
+                - No enemy unit or building
+                - Mountain, water
+                - CAVEAT: If attempting to attack your own unit or building, unit remains selected with attack mode active
+                    - Even if out of range
+                    - Also if targeting enemy unit that is out of range?
+    - Single left click
+    - Double left click
+- Move unit
+- Toggle attack/move modes
+- Move camera
+- Create unit
+- Open unit catalog
+- Select building
+- Attack enemy unit
+- Attack enemy building
+- Attack/occupy resource nodes
+
+Things we want to do...
+- Build new buildings
+- Upgrade existing buildings

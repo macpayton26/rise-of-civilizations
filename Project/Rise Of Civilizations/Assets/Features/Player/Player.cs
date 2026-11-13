@@ -99,6 +99,16 @@ public class Player
             if (GetResource(cost.Key) < cost.Value)
             {
                 Debug.Log($"Invalid Operation: Not enough {cost.Key}");
+
+                // Communicate directly with the MessagePanel UI singleton
+                if (MessagePanel.Instance != null)
+                {
+                    if (cost.Key == ResourceType.Wood || cost.Key == ResourceType.Rocks)
+                    {
+                        MessagePanel.Instance.Missing_Resources_Error(cost.Key);
+                    }
+                }
+
                 return false;
             }
         }
@@ -174,6 +184,11 @@ public class Player
   
     public bool remove_and_delete_Unit(Unit.UnitTypeEnum unitEnum){
         if (this.units == null || this.totalUnitsOwned <= 0){
+            // Trigger UI error panel when trying to delete a non-existent unit
+            if (MessagePanel.Instance != null)
+            {
+                MessagePanel.Instance.Missing_Unit_Error();
+            }
             return false;
         }
 
@@ -194,6 +209,10 @@ public class Player
         }
 
         if (targetUnit == null){
+            if (MessagePanel.Instance != null)
+            {
+                MessagePanel.Instance.Missing_Unit_Error();
+            }
             return false; // No army unit available of this type
         }
 

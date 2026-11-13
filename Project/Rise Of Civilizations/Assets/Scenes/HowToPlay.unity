@@ -662,7 +662,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\t        How To Play\nWelcome to our new world where you can collect resources such as wood and rocks and create units by clicking on your starter building 3 times. First unit is on us ;) Feel free to explore the world by using the key A to move the camera to the left, D to move the camera to the right, W to move the camera upwards and S to move the camera downloads. You can also click on a unit to check for their valid moves and then click on the highlighted squares to move them around the map. Have fun :)!\n "
+  m_text: "How To Play\nWelcome to our new world where you can collect resources such as wood and rocks and create units by clicking on your starter building 3 times. First units are on us ;) Feel free to explore the world by using the key A to move the camera to the left, D to move the camera to the right, W to move the camera upwards and S to move the camera downwards. You can also click on a unit to check for their valid moves and then click on the highlighted squares to move them around the map. Have fun :)!\n "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
   m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
@@ -689,15 +689,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1

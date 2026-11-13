@@ -15,8 +15,9 @@ public class MessagePanel : MonoBehaviour
     private readonly string[] game_tips = {
         "Use keys A,W,S,D to move the camera", 
         "Click on a unit twice to move and again to attack!",
-        "Collect Rocks and Trees on Attack Mode!",
-        "Click on the starter house to create new units"
+        "Collect Rocks and Wood on Attack Mode!",
+        "Click on the starter house to create new units",
+        "Swipe up to zoom in, Swipe down to zoom out!"
     };
 
     private Coroutine activeMessageRoutine;
@@ -71,7 +72,7 @@ public class MessagePanel : MonoBehaviour
 
             // Close panel briefly between tips
             ClosePanel();
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(10f);
 
             index = (index + 1) % game_tips.Length; // Loop back to 0 when reaching the end
         }

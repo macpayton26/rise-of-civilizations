@@ -48,6 +48,9 @@ public class UnitSpawning
     [UnityTest]
     public IEnumerator Test_SpawnArcher()
     {
+        player.AddResource(ResourceType.Wood, 5);
+        player.AddResource(ResourceType.Rocks, 6);
+
         bool success = player.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode);
         SetupMoveUnitForLastSpawned();
         yield return null;

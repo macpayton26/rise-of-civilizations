@@ -14,7 +14,7 @@ public class MessagePanel : MonoBehaviour
     // array for game tips
     private readonly string[] game_tips = {
         "Use keys A,W,S,D to move the camera", 
-        "Click on a unit twice to move and again to attack!",
+        "Click on a unit twice to change to attack mode!",
         "Collect Rocks and Wood on Attack Mode!",
         "Click on the starter house to create new units",
         "Swipe up to zoom in, Swipe down to zoom out!"

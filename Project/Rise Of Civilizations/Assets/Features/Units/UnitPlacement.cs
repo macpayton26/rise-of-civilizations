@@ -16,7 +16,7 @@ public class UnitPlacement : MonoBehaviour
     {
         // Player 1
         PlaceUnit(Unit.UnitTypeEnum.Swordsman, 2, 4, 1);
-        PlaceUnit(Unit.UnitTypeEnum.Cavalry, 5, 5, 1);
+        PlaceUnit(Unit.UnitTypeEnum.Cavalry, 3, 5, 1);
         PlaceUnit(Unit.UnitTypeEnum.Archer, 4, 7, 1);
 
         // Player 2

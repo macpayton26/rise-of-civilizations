@@ -11,7 +11,6 @@ public class PlayerTests
     private Player playerTest01 = null;
     private GridNode testNode = null;
 
-
     [SetUp]
     // creating a player class object 
     public void CreatePlayer()

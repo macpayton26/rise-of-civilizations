@@ -23,6 +23,7 @@ public class Player
     private int totalRocks;
     private int totalUnitsOwned;
     private Unit[] units;
+    private Fence[] fences; // new
     public event Action<ResourceType, int> OnResourceChanged;
 
     // The unified resource tracker
@@ -250,6 +251,31 @@ public class Player
         return true;
     }
 
+    // FENCE BUILDING
+
+    /*
+
+     public void buyFence(FenceType type){
+        // call in spending resources with the price of 10
+        // if you can spend it then, using type , remove 10 of the according resources
+        // create a fence object
+            // send in the player ID and type
+        // add it to the fence list
+    
+        return;
+    }
+
+
+    public void removeFence(FenceType type){
+        // check if list is empty
+        // if not then remove one fence object, stack based, so the last on the list
+        // add 5 units of the right resource according to type
+        return;
+    }
+
+    */
+
+    
 
     // getters and setters
     internal void setplayerID(int id){ this.playerID = id;}
@@ -274,6 +300,7 @@ public class Player
     internal int getTotalUnits(){ return this.totalUnitsOwned;}
 
     public Unit[] GetUnits(){ return this.units ?? new Unit[0];}
+    public Fence[] GetFences(){ return this.fences ?? new Fence[0];}
 }
 
     

@@ -345,7 +345,7 @@ GameObject:
   - component: {fileID: 49130879}
   - component: {fileID: 49130882}
   m_Layer: 5
-  m_Name: ChangePlayer
+  m_Name: EndTurn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -477,9 +477,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cc027e369751894c971a472721142ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: RiseOfCivilizations::ChangePlayer
-  tileSelectionManager: {fileID: 1038666807}
-  playerPanel: {fileID: 1001518525}
-  currentPlayerId: 0
+  turnManager: {fileID: 475473013}
 --- !u!1 &91318426
 GameObject:
   m_ObjectHideFlags: 0
@@ -1531,6 +1529,53 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.04946, y: 0.71809, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &475473012
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 475473014}
+  - component: {fileID: 475473013}
+  m_Layer: 0
+  m_Name: TurnManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &475473013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475473012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ddfb2bcdeb273a42a3d59343b84c4ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::TurnManager
+  tileSelectionManager: {fileID: 1038666807}
+  playerPanel: {fileID: 1001518525}
+  grantIncomeOnFirstTurn: 0
+--- !u!4 &475473014
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475473012}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 106.37556, y: 57.85647, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3680,7 +3725,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Change Player
+  m_text: 'END TURN
 
 '
   m_isRightToLeft: 0
@@ -3833,6 +3878,7 @@ MonoBehaviour:
   buildingManager: {fileID: 1038666810}
   cameraController: {fileID: 519420034}
   panel: {fileID: 1001518525}
+  turnManager: {fileID: 475473013}
   player1BuildingSpawn: {x: 6, y: 6, z: 0}
   player2BuildingSpawn: {x: 13, y: 15, z: 0}
 --- !u!114 &1038666810
@@ -8916,6 +8962,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1038666808}
+  - {fileID: 475473014}
   - {fileID: 848231950}
   - {fileID: 519420032}
   - {fileID: 527847593}

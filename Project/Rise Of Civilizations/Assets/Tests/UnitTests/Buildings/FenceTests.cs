@@ -33,14 +33,21 @@ public class FenceTests{
         // add wood resources to the test player
         // if (spawnfence() == 1)
             // send in the Player object
-        //
+        // create a grid node 
+        // spawn wood fence graphic at the grid node
+        // if the gridnode is empty false, else true
         return;
 
     }
 
     [Test]
     public void Stone_Fence_Spawning(){
-        // fence spawns in a 
+         // add rock resources to the test player
+        // if (spawnfence() == 1)
+            // send in the Player object
+        // create a grid node 
+        // spawn stone fence graphic at the grid node
+        // if the gridnode is empty false, else true
         return;
 
     }

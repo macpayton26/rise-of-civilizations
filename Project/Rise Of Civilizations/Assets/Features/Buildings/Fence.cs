@@ -12,13 +12,18 @@ public class Fence : MonoBehaviour
     private int health = 5;
     public enum FenceType{
         Wood,
-        Fence
+        Stone
     }
     // constructor
-    public Fence(int playerID){
+    public Fence(int playerID, int type){
         this.ownerID = playerID;
+        if (type == 1){
+            // figure out how to set the type to wood
+            //this.FenceType = Wood;
+        }
     }
-    // catch error : every fence constructor call shoul have a type and a valid player ID
+    
+    // catch error : every fence constructor call should have a type and a valid player ID
 
     public GridNode generateGridNode(GridNode starterNode){
         GridNode gridnode = null;

@@ -44,6 +44,15 @@ public class Player
         { ResourceType.Rocks, 9 }, { ResourceType.Wood, 5 }
     };
     
+    // Constants for fence building 
+    // 10 rock and 10 wood
+
+    public static readonly Dictionary<ResourceType, int> WoodFence = new Dictionary<ResourceType, int> {
+        { ResourceType.Wood, 10 }};
+
+    public static readonly Dictionary<ResourceType, int> StoneFence = new Dictionary<ResourceType, int> {
+        { ResourceType.Rocks, 10 }};
+
 
     //empty constructor
     public Player() : this(0, "Player", Color.white){}
@@ -253,9 +262,38 @@ public class Player
 
     // FENCE BUILDING
 
-    /*
-
-     public void buyFence(FenceType type){
+   /*
+     public bool buyFence(int type){
+        if(type == 1){
+            if(TrySpendResources(WoodFence) == 1){
+                // create a fence object
+                // type wood
+                // link it to the player, add to fence list
+                Fence newFence = Fence(this.playerID, type);
+                this.fences+= newFence;
+                // spawn in map 
+                if (newFence.spawnfence() == 1){
+                    return true;
+                }
+            }
+        } else if(type == 2){
+            if(TrySpendResources(StoneFence) == 1){
+                // create a fence object
+                // type stone
+                // link it to the player, add to fence list
+                Fence newFence = Fence(this.playerID, type);
+                this.fences+= newFence;
+                // spawn in map 
+                if (newFence.spawnfence() == 1){
+                    return true;
+                }
+            }
+        } else {
+            // debug error : resource type unknown 
+            return false;
+        }
+        // if type = 1 - wood   
+        // if type = 2 - rock
         // call in spending resources with the price of 10
         // if you can spend it then, using type , remove 10 of the according resources
         // create a fence object
@@ -265,6 +303,8 @@ public class Player
         return;
     }
 
+
+     /*
 
     public void removeFence(FenceType type){
         // check if list is empty

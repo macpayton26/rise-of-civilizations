@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 0c4f242be1cf34c9f95aad837aa430cd
+guid: ede94dbfc09f941029b6a102f575f510
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8228738578045003618
-    second: paper_background_0
+      213: -4526234971479568931
+    second: unit_catalog_background-2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,30 +98,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: paper_background_0
+      name: unit_catalog_background-2_0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 16
-        width: 174
-        height: 165
+        x: 462
+        y: 1452
+        width: 1471
+        height: 1373
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 267ece5932a523270800000000000000
-      internalID: 8228738578045003618
+      spriteID: ddd820346459f21c0800000000000000
+      internalID: -4526234971479568931
       vertices: []
       indices: 
       edges: []
@@ -150,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      paper_background_0: 8228738578045003618
+      unit_catalog_background-2_0: -4526234971479568931
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

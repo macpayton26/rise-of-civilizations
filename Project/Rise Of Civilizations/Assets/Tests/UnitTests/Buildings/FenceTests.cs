@@ -4,17 +4,13 @@ using UnityEngine;
 using UnityEngine.TestTools;
 
 public class FenceTests{
-    // fence is a wall that can protect units from attacks
-    // fence can be built using rocks or wood, not both
-    // a wooden fence will require 10 wood blocks
-    // a stone fence will require 10 rock unit
-    // each fence can take up to 5 hits
-    // each fence can be moved after spawning
-        // horizontally or vertically
-        // only up and down
-    // each fence can be requested to despawn
-        // user will get the resources used refunded
-
+   // fence is an object that can be used to block attacks from units
+   // it will appear on the gridnode closest to the weakest unit of the player
+   // a fence can take up to five hits before it is destroyed
+   // a fence can be made by either 10 wood units or 10 rock units
+   // a player can refund a fence for 5 wood or 5 rock
+   // a fence can be controlled by clicking on it once
+   // and moved with the arrow keys
 
     private Player playerTest01 = null;
     private GridNode testNode = null;
@@ -25,126 +21,71 @@ public class FenceTests{
     {
         playerTest01 = new Player(4, "Test Player", Color.white);
         testNode = new GridNode(0, 0, Vector3.zero, TerrainType.Grass);
+    
     }
 
-    // spawn unit with enough resources and valid gridnode
-    [Test]
+    // helper function to see if a fence is near a unit
+    public bool isFenceNearUnit(Fence fence, Unit unit){
+        // check if the fence is near the unit
+        /*if (Mathf.Abs(fence.currentGridNode.X - unit.getCurrentNode().X) > 1 || Mathf.Abs(fence.currentGridNode.Y - unit.getCurrentNode().Y) > 1){
+            return false;
+        }*/
+        return true;
+    }
+
+    // helper function for visual spawning for a fence
+    public void SpwanVisual(){}
+
+    // Creating a Wood Fence
     public void Wood_Fence_Spawning(){
-        // add wood resources to the test player
-        // if (spawnfence() == 1)
-            // send in the Player object
-        // create a grid node 
-        // spawn wood fence graphic at the grid node
-        // if the gridnode is empty false, else true
-        return;
-
+        //create a player with enough resources to buy a fence and units
+        // damage a unit to make it the weakest unit
+        // request buy a wood fence
+        // check if the fence is near the weakest unit
+            // compare coordinates of the fence to the coordinates of the weak ubnit
+            // if eitehr |x-x| or |y-y| is greater than 1, then the fence is not near the unit
     }
 
-    [Test]
-    public void Stone_Fence_Spawning(){
-         // add rock resources to the test player
-        // if (spawnfence() == 1)
-            // send in the Player object
-        // create a grid node 
-        // spawn stone fence graphic at the grid node
-        // if the gridnode is empty false, else true
-        return;
-
+    public void Wood_Fence_Spawning_Multiple_Units_Priority(){
+        // create a player with enough resources to buy a fence and 1 archer and 2 cavalry
+        // damage the first cavalry to make it the weakest unit
+        // damage the archer to make it the second weakest unit
+        // request to buy a wood fence
+        // check if the fence is near the weakest unit
+        // request to buy a second wood fence
+        // check if the fence is near the second weakest unit
+        // request to buy a third wood fence
+        // check if the fence is near the third weakest unit
     }
 
-    [Test]
-    public void Wood_Fence_Properties(){
-        // make sure the prefab is the correct one for each type
-        return;
-
-    }
-
-    [Test]
-    public void Stone_Fence_Properties(){
-        // make sure the prefab is the correct one for each type
+    public void Wood_Fence_Despawnig(){
+        // give the player enough resources to buy a fence and an archer unit
+        // request to buy an archer unit
+        // request to buy a wood fence 
+        // request for the fence to be despawned
+        // check if the gridnode is empty 
+        // and removed from the player
         
-        return;
-
     }
-
-    // double -check that you cant spawn without enough resources
-    [Test]
-    public void Wood_Fence_Insufficient_Spawning(){
-        // fence spawns in a
-        return;
-
+    public void Wood_Fence_Decreased_Health(){
+        // create two players
+        // give both players enough resources to buy an archer unit
+        // give one player enough to buy a fence too
+        // request to buy a fence
+        // let the other's player attack the fence 1 time
+        // check if health is 4
+        // let the other's player attack the fence 1 time
+        // check if health is 3
+        // let the other's player attack the fence 3 time
+        // check if health is 0
+        // and removed from the map
+            //gridnode is empty
     }
+  
 
-    [Test]
-    public void Stone_Fence_Insufficient_Spawning(){
-        // fence spawns in a 
-        return;
 
-    }
 
-    // refunding 
 
-    [Test]
-    public void Wood_Fence_Despawning(){
-        // fence gets destroyed and disappears
-        return;
 
-    }
-
-    [Test]
-    public void Stone_Fence_Despawning(){
-        // fence gets destroyed and disappears
-        return;
-
-    }
-
-    [Test]
-    public void Wood_Fence_Destruction(){
-        // fence spawns gets destroyed by user 
-        //make sure user gets refunded appropriate amoount
-        return;
-
-    }
-
-    [Test]
-    public void Stone_Fence_Destruction(){
-        // fence spawns gets destroyed by user 
-        // make sure user gets refunded appropriate amoount
-        
-        return;
-
-    }
-
-    // this test verifies using arrow keys to move a fence and rotating
-    [Test]
-    public void Wood_Fence_Controls(){
-        // player must select a wood fence
-        // check all four keys up, down, left, right
-        // check all four sides, click r four times
-            // check side matches prefab side
-        return;
-
-    }
-
-    [Test]
-    public void Stone_Fence_Controls(){
-        return;
-
-    }
-
-    // test should focus on making sure that the nodes allowed are highilighted
-    [Test]
-    public void Wood_Fence_Highlighting(){
-        // validate nodes for walking/editing
-        return;
-
-    }
-
-    [Test]
-    public void Stone_Fence_Highlighting(){
-        // validate nodes for walking/editing
-        return;
-
-    }
 
 }

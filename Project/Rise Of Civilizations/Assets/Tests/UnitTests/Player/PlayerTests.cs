@@ -115,6 +115,9 @@ public class PlayerTests
     public void buyingWoodFence(){
         playerTest01.AddResource(ResourceType.Wood, 10);
         //request to buy a wood fence
+            // send in fenceID : array size +1
+            // send in the playerID
+            // send in the type of fence 
         // check if a fence was added to the player, array increased in size by 1
         // check if the fence added to the array is type wood
 

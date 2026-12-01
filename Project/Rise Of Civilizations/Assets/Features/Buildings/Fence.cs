@@ -6,34 +6,43 @@ public class Fence : MonoBehaviour
     // each fence will have a price, 10 of each type
     // each fence object will have an owner id
 
-    
-    private GridNode gridnode;
-    private int ownerID;
+    //const int COST = 10; // place in player dictionary , have refund be 5 
+    private int fenceID;
     private int health = 5;
-    public enum FenceType{
+    private int ownerID;
+    private GridNode currentGridNode;
+    public enum FenceTypeEnum{
         Wood,
         Stone
     }
+    
     // constructor
-    public Fence(int playerID, int type){
-        this.ownerID = playerID;
-        if (type == 1){
-            // figure out how to set the type to wood
-            //this.FenceType = Wood;
-        }
+    public Fence(int fenceID,int type, Player player){
+        this.ownerID = player.getplayerID();
+        this.fenceID = fenceID;
+        //this.currentGridNode = FencePlacement(player.weakestunit());
+
     }
+
+    // empty constructor
+    public Fence(){
+        this.ownerID = -1;
+        this.fenceID = -1;
+        //this.fenceType = FenceTypeEnum.Wood;
+    }
+
+    // helper function for gridnode placement in initialization
+    public GridNode FencePlacement(GridNode unitNode){
+        // start by check the right neighbor frst
+        // then check up
+        // check left
+        // check down
+        // if none return null
+        return null;
+    }
+
     
     // catch error : every fence constructor call should have a type and a valid player ID
-
-    public GridNode generateGridNode(GridNode starterNode){
-        GridNode gridnode = null;
-        // not ramdom
-            // the gridnode for the initial fence spawning will be
-            // a free (nothing is on the node) but grass tile and nearest to the initial starter building
-                
-        return gridnode;
-        
-    }
 
     public bool spawnfence(){
         // call in generateGridNode to get a node to place the fence

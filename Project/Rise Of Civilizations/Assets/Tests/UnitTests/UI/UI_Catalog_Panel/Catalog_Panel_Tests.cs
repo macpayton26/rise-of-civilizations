@@ -15,7 +15,7 @@ public class UnitCatalogTextTest
     private Text archerCountText;
     private Text swordmanCountText;
     private Text cavalryCountText;
-
+    
     [SetUp]
     public void SetUp()
     {

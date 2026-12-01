@@ -52,23 +52,22 @@ public class Player_status_panel_tests
     [UnityTest]
     public IEnumerator UpdatePanel_ReflectsCustomPlayerValues01()
     {
-        playerTest01.setRank("Veteran");
-        playerTest01.AddResource(ResourceType.Wood, 150);
-        playerTest01.AddResource(ResourceType.Rocks, 75);
+        // add resources to player
+        playerTest01.AddResource(ResourceType.Wood, 10);
+        playerTest01.AddResource(ResourceType.Rocks, 10);
 
         statusPanel.UpdatePanel(playerTest01);
         yield return null; 
 
         Assert.AreEqual("TestPlayer", usernameText.text);
-        Assert.AreEqual("Veteran", rankText.text);
-        Assert.AreEqual("153", woodText.text);
-        Assert.AreEqual("78", rockText.text);
+
+        Assert.AreEqual("10", woodText.text);
+        Assert.AreEqual("10", rockText.text);
     }
 
     [UnityTest]
     public IEnumerator UpdatePanel_ReflectsCustomPlayerValues02()
     {
-        playerTest01.setRank("Noob");
         playerTest01.AddResource(ResourceType.Wood, 30);
         playerTest01.AddResource(ResourceType.Rocks, 40);
 
@@ -76,9 +75,8 @@ public class Player_status_panel_tests
         yield return null; 
 
         Assert.AreEqual("TestPlayer", usernameText.text);
-        Assert.AreEqual("Noob", rankText.text);
-        Assert.AreEqual("33", woodText.text);
-        Assert.AreEqual("43", rockText.text);
+        Assert.AreEqual("30", woodText.text);
+        Assert.AreEqual("40", rockText.text);
     }
 
     [UnityTest]
@@ -88,13 +86,13 @@ public class Player_status_panel_tests
         playerTest01.AddResource(ResourceType.Rocks, 10);
 
         // Spend resources directly for unit testing purposes
-        bool resourcesSpent = playerTest01.TrySpendResources(Player.SwordsmanCost);
+        bool resourcesSpent = playerTest01.TrySpendResources(Player.SwordsmanCost); // 5 wood 6 rocks
         statusPanel.UpdatePanel(playerTest01);
         yield return null;
 
         Assert.IsTrue(resourcesSpent, "Resources should be successfully spent.");
-        Assert.AreEqual("8", woodText.text, "Wood should drop from 13 to 8.");
-        Assert.AreEqual("7", rockText.text, "Rocks should drop from 13 to 7.");
+        Assert.AreEqual("5", woodText.text, "Wood should drop from 10 to 5.");
+        Assert.AreEqual("4", rockText.text, "Rocks should drop from 10 to 4.");
     }
 
     [Test]

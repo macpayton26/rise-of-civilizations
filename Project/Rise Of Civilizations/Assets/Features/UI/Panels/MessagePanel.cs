@@ -105,7 +105,7 @@ public class MessagePanel : MonoBehaviour
     // Display error message when trying to delete a non-existing unit (takes over control immediately)
     public void Missing_Unit_Error()
     {
-        StartManagedRoutine(DisplayMessageRoutine("Oops! No unit to delete 0_0", 10f, () => {
+        StartManagedRoutine(DisplayMessageRoutine("Oops! There is no unit to delete :}", 10f, () => {
             // Resume continuous game tips after error message finishes
             PopUpMessages();
         }));

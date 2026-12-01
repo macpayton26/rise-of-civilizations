@@ -162,34 +162,23 @@ public class Player
     }
 
     public bool create_and_add_Unit(Unit.UnitTypeEnum unitEnum, GridNode currentNode){
-        //UnitPlacement unitPlacement = new UnitPlacement();
-        UnitPlacement unitPlacement = UnityEngine.Object.FindAnyObjectByType<UnitPlacement>();
-
-
-        if (this.buyUnit(unitEnum) && unitPlacement.PlaceUnit(unitEnum, currentNode, this.playerID))
-        {
-            Unit newUnit = currentNode.getOccupyingUnit();
-            //newUnit.setOwnerId(this.playerID);
-            
+        // checki if the player has enough resources to buy the unit
+        if (!buyUnit(unitEnum)){
+            return false; // Not enough resources
+        } else{
+            // create the unit and add it to the player's unit list
+            Unit newUnit = new Unit(unitEnum, currentNode, this.playerID);
             if (this.units == null){
-                this.units = new Unit[0];
+                this.units = new Unit[1];
+                this.units[0] = newUnit;
+            } else {
+                Array.Resize(ref this.units, this.totalUnitsOwned + 1);
+                this.units[this.totalUnitsOwned] = newUnit;
             }
-            
-            System.Array.Resize(ref this.units, this.totalUnitsOwned + 1);
-            this.units[this.totalUnitsOwned] = newUnit;
             this.totalUnitsOwned++;
-
-            // Properly declare buildingMgr before calling methods on it
-            // BuildingManager buildingMgr = UnityEngine.Object.FindAnyObjectByType<BuildingManager>();
-            // if (buildingMgr != null)
-            // {
-            //     buildingMgr.SpawnUnitVisual(newUnit, currentNode, this.playerColor);
-            // }
-
             return true;
         }
-        Debug.Log("Unable to build and add Unit");
-        return false;
+
     }
   
     public bool remove_and_delete_Unit(Unit.UnitTypeEnum unitEnum){

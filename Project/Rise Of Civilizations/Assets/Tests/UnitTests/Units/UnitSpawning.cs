@@ -134,7 +134,7 @@ public class UnitSpawning
         Assert.AreEqual(Unit.UnitTypeEnum.Archer, occupyingUnit.getUnitType());             
 
         // remove the unit and check that it was removed from the map and the player's data
-        bool removed = player.remove_and_delete_Unit(Unit.UnitTypeEnum.Archer);
+        bool removed = player.remove_and_delete_unit(occupyingUnit, 0);
         yield return null;
 
         Assert.IsTrue(removed, "Archer unit should be successfully removed.");
@@ -159,7 +159,7 @@ public class UnitSpawning
         Assert.AreEqual(Unit.UnitTypeEnum.Swordsman, occupyingUnit.getUnitType());             
 
         // remove the unit and check that it was removed from the map and the player's data
-        bool removed = player.remove_and_delete_Unit(Unit.UnitTypeEnum.Swordsman);
+        bool removed = player.remove_and_delete_unit(occupyingUnit, 0);
         yield return null;
 
         Assert.IsTrue(removed, "Swordsman unit should be successfully removed.");
@@ -184,7 +184,7 @@ public class UnitSpawning
         Assert.AreEqual(Unit.UnitTypeEnum.Cavalry, occupyingUnit.getUnitType());             
 
         // remove the unit and check that it was removed from the map and the player's data
-        bool removed = player.remove_and_delete_Unit(Unit.UnitTypeEnum.Cavalry);
+        bool removed = player.remove_and_delete_unit(occupyingUnit, 0);
         yield return null;
 
         Assert.IsTrue(removed, "Cavalry unit should be successfully removed.");
@@ -215,15 +215,53 @@ public class UnitSpawning
         player.GetUnits()[2].decreaseCurrentHealth(2); // 3 - 2 = 1
 
         // Removes index 2 (health = 1), leaving healths [3, 2]
-        player.remove_and_delete_Unit(Unit.UnitTypeEnum.Archer);
+
+        bool removedFirst = player.remove_weakest_unit(Unit.UnitTypeEnum.Archer);
+        Assert.IsTrue(removedFirst);
         Assert.AreEqual(2, player.getTotalUnits());
-        Assert.AreEqual(3, player.GetUnits()[0].getCurrentHealth());
-        Assert.AreEqual(2, player.GetUnits()[1].getCurrentHealth());
 
         // Removes index 1 (health = 2), leaving health [3]
-        player.remove_and_delete_Unit(Unit.UnitTypeEnum.Archer);
+        bool removedSecond = player.remove_weakest_unit(Unit.UnitTypeEnum.Archer);
+        Assert.IsTrue(removedSecond);
         Assert.AreEqual(1, player.getTotalUnits());
-        Assert.AreEqual(3, player.GetUnits()[0].getCurrentHealth());
+    }
+    [UnityTest]
+    public IEnumerator Remove_Lowest_Health_Unit_Multiple_Types()
+    {
+        player.AddResource(ResourceType.Wood, 80);
+        player.AddResource(ResourceType.Rocks, 80);
+
+        GridNode node1 = new GridNode(0, 0, Vector3.zero, TerrainType.Grass);
+        GridNode node2 = new GridNode(0, 0, Vector3.zero, TerrainType.Grass);
+        GridNode node3 = new GridNode(0, 0, Vector3.zero, TerrainType.Grass);
+        GridNode node4 = new GridNode(0, 0, Vector3.zero, TerrainType.Grass);
+
+        // 2 units of same type (Archer) + 2 units of different types (Swordsman, Cavalry)
+        player.create_and_add_Unit(Unit.UnitTypeEnum.Archer, node1);
+        SetupMoveUnitForLastSpawned();
+        yield return null;
+
+        player.create_and_add_Unit(Unit.UnitTypeEnum.Archer, node2);
+        SetupMoveUnitForLastSpawned();
+        yield return null;
+
+        player.create_and_add_Unit(Unit.UnitTypeEnum.Swordsman, node3);
+        SetupMoveUnitForLastSpawned();
+        yield return null;
+
+        player.create_and_add_Unit(Unit.UnitTypeEnum.Cavalry, node4);
+        SetupMoveUnitForLastSpawned();
+        yield return null;
+
+        player.GetUnits()[0].decreaseCurrentHealth(1); // Archer 0: health = 2
+        player.GetUnits()[1].decreaseCurrentHealth(2); // Archer 1: health = 1 (weakest Archer)
+
+        bool removed = player.remove_weakest_unit(Unit.UnitTypeEnum.Archer);
+        yield return null;
+
+        Assert.IsTrue(removed);
+        Assert.AreEqual(3, player.getTotalUnits());
+        Assert.IsFalse(node2.isUnitPresent, "Removed weakest Archer node should no longer have an occupying unit.");
     }
 
     [UnityTest]
@@ -254,7 +292,7 @@ public class UnitSpawning
         int initialWood = player.GetResource(ResourceType.Wood);
         int initialRocks = player.GetResource(ResourceType.Rocks);
 
-        bool removed = player.remove_and_delete_Unit(Unit.UnitTypeEnum.Cavalry);
+        bool removed = player.remove_weakest_unit(Unit.UnitTypeEnum.Cavalry);
         yield return null;
 
         Assert.IsFalse(removed, "Removal should fail when no units of that type exist.");

@@ -184,7 +184,7 @@ public class Unit_CavalryInitializationTests
     [Test]
     public void Cavalry_UnitTypeString()
     {
-        Assert.AreEqual("Horsey Dude", cavalry.getUnitTypeString());
+        Assert.AreEqual("Cavalry", cavalry.getUnitTypeString());
     }
 
     [Test]
@@ -276,4 +276,6 @@ public class UnitFunctionTests
         Assert.AreEqual(0, unit.getCurrentHealth());
         Assert.IsFalse(unit.isAlive);
     }
+
+
 }

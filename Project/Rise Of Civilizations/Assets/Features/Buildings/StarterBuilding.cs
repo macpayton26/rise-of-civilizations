@@ -32,6 +32,7 @@ public class StarterBuilding : BuildingBase
     // Triggers when the building GameObject is clicked (requires a Collider2D on the building)
     private void OnMouseDown()
     {
+        /*
         if (UnitCatalogUI.Instance != null)
         {
             UnitCatalogUI.Instance.OpenPanel(this);
@@ -39,7 +40,7 @@ public class StarterBuilding : BuildingBase
         else
         {
             Debug.Log("UnitCatalogUI instance not found in scene!");
-        }
+        */
     }
     
     public override void OnTurn()

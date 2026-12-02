@@ -111,6 +111,54 @@ public class PlayerTests
         Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(0));
     }
 
+    // testing finding the weakest unit in a players account
+    [Test]
+    public void findingWeakestUnit(){
+        // create a player with enough resources to buy 2 units
+        // create an archer unit, swordsman unit
+        playerTest01.AddResource(ResourceType.Wood, 30);
+        playerTest01.AddResource(ResourceType.Rocks, 30);
+        playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode);
+        playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode);
+        playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode);
+
+        // Set healths to 3, 2, and 1 across Archers
+        playerTest01.GetUnits()[1].decreaseCurrentHealth(1); // health = 2
+        playerTest01.GetUnits()[2].decreaseCurrentHealth(2); // health = 1 (weakest)
+
+        Unit weakest = playerTest01.weakestunit(Unit.UnitTypeEnum.Archer);
+        Assert.IsNotNull(weakest);
+        Assert.AreEqual(Unit.UnitTypeEnum.Archer, weakest.getUnitType());
+        Assert.AreEqual(1, weakest.getCurrentHealth());
+    }
+    public void findingWeakestUnit_multiple_types(){
+       playerTest01.AddResource(ResourceType.Wood, 80);
+        playerTest01.AddResource(ResourceType.Rocks, 80);
+        playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode);    // index 0
+        playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Archer, testNode);    // index 1
+        playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Swordsman, testNode); // index 2
+        playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Cavalry, testNode);   // index 3
+
+        // Make Swordsman have lower health than both Archers, while Archer[1] is weakest among Archers
+        playerTest01.GetUnits()[0].decreaseCurrentHealth(1); // Archer 0: health = 2
+        playerTest01.GetUnits()[1].decreaseCurrentHealth(2); // Archer 1: health = 1 (weakest Archer)
+        playerTest01.GetUnits()[2].decreaseCurrentHealth(2); // Swordsman: health = 1 (lower than Archer 0, ignored when filtering by Archer)
+
+        Unit weakestArcher = playerTest01.weakestunit(Unit.UnitTypeEnum.Archer);
+        Assert.IsNotNull(weakestArcher);
+        Assert.AreSame(playerTest01.GetUnits()[1], weakestArcher);
+        Assert.AreEqual(Unit.UnitTypeEnum.Archer, weakestArcher.getUnitType());
+        Assert.AreEqual(1, weakestArcher.getCurrentHealth());
+    }
+
+
+    public void findingWeakestUnit_EmptyArray(){
+        // create a player with no units
+        // check if the weakest unit is null
+        Assert.That(playerTest01.weakestunit(Unit.UnitTypeEnum.Archer), Is.EqualTo(null));
+        Assert.IsFalse(playerTest01.remove_weakest_unit(Unit.UnitTypeEnum.Archer));
+    }
+
     // testing adding fences to a player
     public void buyingWoodFence(){
         playerTest01.AddResource(ResourceType.Wood, 10);

@@ -24,16 +24,9 @@ public class FenceTests{
     
     }
 
-    // helper function to see if a fence is near a unit
-    public bool isFenceNearUnit(Fence fence, Unit unit){
-        // check if the fence is near the unit
-        /*if (Mathf.Abs(fence.currentGridNode.X - unit.getCurrentNode().X) > 1 || Mathf.Abs(fence.currentGridNode.Y - unit.getCurrentNode().Y) > 1){
-            return false;
-        }*/
-        return true;
-    }
 
-    // helper function for visual spawning for a fence
+
+    // helper function for visual spawning for a fence that calls in the fence manager to spawn the fence prefab and update the sprite 
     public void SpwanVisual(){}
 
     // Creating a Wood Fence
@@ -56,6 +49,18 @@ public class FenceTests{
         // check if the fence is near the second weakest unit
         // request to buy a third wood fence
         // check if the fence is near the third weakest unit
+    }
+
+    public void Wood_Fence_Spawning_Multiple_Units_Same_Health(){
+        // create a player with enough resources to buy a fence and 1 archer and 2 cavalry
+        // damage the swords to 1
+        // damage the archer to 1
+        // request to buy a wood fence
+        // check if the fence is near the swordsman unit
+        // compare coordinates of the fence to the coordinates of the swordsmna
+        // request to buy a second wood fence
+           // check if the 
+        
     }
 
     public void Wood_Fence_Despawnig(){

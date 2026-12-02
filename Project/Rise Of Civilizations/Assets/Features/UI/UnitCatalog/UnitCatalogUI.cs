@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 public class UnitCatalogUI : MonoBehaviour
 {
+    /*
     public static UnitCatalogUI Instance { get; private set; }
 
     [Header("Panel Reference")]
@@ -56,13 +57,13 @@ public class UnitCatalogUI : MonoBehaviour
     // --- Public Button Click Handlers (Linked to ButtonBehavior) ---
 
     public void OnClickAddArcher()   { RequestSpawnUnit(Unit.UnitTypeEnum.Archer); }
-    public void OnClickRemoveArcher() { RequestRemoveUnit(Unit.UnitTypeEnum.Archer); }
+    //public void OnClickRemoveArcher() { RequestRemoveUnit(Unit.UnitTypeEnum.Archer); }
 
     public void OnClickAddSwordsman()   { RequestSpawnUnit(Unit.UnitTypeEnum.Swordsman); }
-    public void OnClickRemoveSwordsman() { RequestRemoveUnit(Unit.UnitTypeEnum.Swordsman); }
+    //public void OnClickRemoveSwordsman() { RequestRemoveUnit(Unit.UnitTypeEnum.Swordsman); }
 
     public void OnClickAddCavalry()   { RequestSpawnUnit(Unit.UnitTypeEnum.Cavalry); }
-    public void OnClickRemoveCavalry() { RequestRemoveUnit(Unit.UnitTypeEnum.Cavalry); }
+    //public void OnClickRemoveCavalry() { RequestRemoveUnit(Unit.UnitTypeEnum.Cavalry); }
 
     // --- Core Spawning & Removal Logic Utilizing Player Methods ---
 
@@ -91,22 +92,6 @@ public class UnitCatalogUI : MonoBehaviour
         }
     }
 
-    private void RequestRemoveUnit(Unit.UnitTypeEnum unitType)
-    {
-        if (currentPlayer == null) return;
-
-        // Use Player's built-in removal method (handles lowest-health priority, resource refunds, and UnitPlacement cleanup)
-        bool success = currentPlayer.remove_and_delete_Unit(unitType);
-        if (success)
-        {
-            Debug.Log($"{unitType} successfully removed and refunded.");
-            RefreshUI();
-        }
-        else
-        {
-            Debug.Log("Failed to remove unit: No units of this type available.");
-        }
-    }
 
     // --- Helper: Find walkable, empty adjacent node (avoids spawning on top of the starter building) ---
     private GridNode FindValidAdjacentSpawnNode()
@@ -168,5 +153,5 @@ public class UnitCatalogUI : MonoBehaviour
         {
             statusPanel.UpdatePanel(currentPlayer);
         }
-    }
+    */
 }

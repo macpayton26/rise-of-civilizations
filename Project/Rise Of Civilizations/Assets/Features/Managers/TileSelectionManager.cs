@@ -194,11 +194,11 @@ public class TileSelectionManager : MonoBehaviour
         {
             if (building.PlayerID == currentPlayerId && building is StarterBuilding starterBuilding)
             {
-                if (UnitCatalogUI.Instance != null)
+                /*if (UnitCatalogUI.Instance != null)
                 {
                     UnitCatalogUI.Instance.OpenPanel(starterBuilding);
                     Debug.Log($"Opened Unit Catalog for Starter Building at {coordinates}");
-                }
+                }*/
                 return; // Stop further selection logic (like selecting units or moving)
             }
         }

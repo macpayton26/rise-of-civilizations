@@ -181,130 +181,130 @@ public class Player
 
     }
   
-    public bool remove_and_delete_Unit(Unit.UnitTypeEnum unitEnum){
-        if (this.units == null || this.totalUnitsOwned <= 0){
-            // Trigger UI error panel when trying to delete a non-existent unit
+    public bool remove_and_delete_unit(Unit targetUnit, int targetIndex)
+{
+    if (this.units == null || this.totalUnitsOwned <= 0 || targetUnit == null)
+    {
+        if (MessagePanel.Instance != null)
+        {
+            MessagePanel.Instance.Missing_Unit_Error();
+        }
+        return false;
+    }
+
+    if (targetIndex < 0 || targetIndex >= this.totalUnitsOwned || this.units[targetIndex] != targetUnit)
+    {
+        targetIndex = System.Array.IndexOf(this.units, targetUnit);
+        if (targetIndex < 0 || targetIndex >= this.totalUnitsOwned)
+        {
             if (MessagePanel.Instance != null)
             {
                 MessagePanel.Instance.Missing_Unit_Error();
             }
             return false;
         }
+    }
 
-        // Find the unit matching the requested type with the LOWEST health
-        Unit targetUnit = null;
-        int targetIndex = -1;
-        int lowestHealth = int.MaxValue;
+    // Refund resources based on target unit's type
+    Dictionary<ResourceType, int> costToRefund = null;
+    switch (targetUnit.getUnitType())
+    {
+        case Unit.UnitTypeEnum.Swordsman:
+            costToRefund = SwordsmanCost;
+            break;
+        case Unit.UnitTypeEnum.Archer:
+            costToRefund = ArcherCost;
+            break;
+        case Unit.UnitTypeEnum.Cavalry:
+            costToRefund = CavalryCost;
+            break;
+    }
 
-        for (int i = 0; i < this.units.Length; i++){
-            if (this.units[i] != null && this.units[i].getUnitType() == unitEnum){
-                if (this.units[i].getCurrentHealth() < lowestHealth)
-                {
-                    lowestHealth = this.units[i].getCurrentHealth();
-                    targetUnit = this.units[i];
-                    targetIndex = i;
-                }
-            }
+    if (costToRefund != null)
+    {
+        foreach (var resource in costToRefund)
+        {
+            AddResource(resource.Key, resource.Value);
         }
+    }
 
-        if (targetUnit == null){
-            if (MessagePanel.Instance != null)
+    // Remove visual object from the world / grid node via UnitPlacement
+    UnitPlacement.RemoveUnit(targetUnit);
+
+    // Remove from the player's unit array by shifting/resizing
+    for (int i = targetIndex; i < this.totalUnitsOwned - 1; i++)
+    {
+        this.units[i] = this.units[i + 1];
+    }
+    this.units[this.totalUnitsOwned - 1] = null;
+    this.totalUnitsOwned--;
+    System.Array.Resize(ref this.units, this.totalUnitsOwned);
+
+    return true;
+}
+
+public bool remove_weakest_unit(Unit.UnitTypeEnum targetType)
+{
+    Unit weakest = weakestunit(targetType);
+    if (weakest == null || this.units == null || this.totalUnitsOwned <= 0)
+    {
+        return false;
+    }
+
+    int targetIndex = -1;
+    for (int i = 0; i < this.totalUnitsOwned; i++)
+    {
+        if (this.units[i] == weakest)
+        {
+            targetIndex = i;
+            break;
+        }
+    }
+
+    if (targetIndex < 0)
+    {
+        return false;
+    }
+
+    return remove_and_delete_unit(weakest, targetIndex);
+}
+
+// Helper function to get weakest unit of a specific type for a player
+public Unit weakestunit(Unit.UnitTypeEnum targetType)
+{
+    if (this.units == null || this.totalUnitsOwned <= 0)
+    {
+        return null;
+    }
+
+    if (this.totalUnitsOwned == 1)
+    {
+        return (this.units[0] != null && this.units[0].getUnitType() == targetType)
+            ? this.units[0]
+            : null;
+    }
+
+    int minHealth = int.MaxValue;
+    Unit weakestUnit = null;
+
+    for (int i = 0; i < this.totalUnitsOwned; i++)
+    {
+        Unit candidate = this.units[i];
+        if (candidate != null && candidate.getUnitType() == targetType)
+        {
+            int currentHealth = candidate.getCurrentHealth();
+            if (currentHealth < minHealth)
             {
-                MessagePanel.Instance.Missing_Unit_Error();
-            }
-            return false; // No army unit available of this type
-        }
-
-        // Refund resources based on unit cost
-        Dictionary<ResourceType, int> costToRefund = null;
-        switch (unitEnum){
-            case Unit.UnitTypeEnum.Swordsman:
-                costToRefund = SwordsmanCost;
-                break;
-            case Unit.UnitTypeEnum.Archer:
-                costToRefund = ArcherCost;
-                break;
-            case Unit.UnitTypeEnum.Cavalry:
-                costToRefund = CavalryCost;
-                break;
-        }
-
-        if (costToRefund != null){
-            foreach (var resource in costToRefund){
-                AddResource(resource.Key, resource.Value);
+                minHealth = currentHealth;
+                weakestUnit = candidate;
             }
         }
-
-        // Remove visual object from the world / grid node via UnitPlacement
-        UnitPlacement.RemoveUnit(targetUnit);
-
-        // Remove from the player's unit array by shifting/resizing
-        for (int i = targetIndex; i < this.totalUnitsOwned - 1; i++){
-            this.units[i] = this.units[i + 1];
-        }
-        this.units[this.totalUnitsOwned - 1] = null;
-        this.totalUnitsOwned--;
-        System.Array.Resize(ref this.units, this.totalUnitsOwned);
-
-        return true;
     }
 
-    // FENCE BUILDING
-
-   /*
-     public bool buyFence(int type){
-        if(type == 1){
-            if(TrySpendResources(WoodFence) == 1){
-                // create a fence object
-                // type wood
-                // link it to the player, add to fence list
-                Fence newFence = Fence(this.playerID, type);
-                this.fences+= newFence;
-                // spawn in map 
-                if (newFence.spawnfence() == 1){
-                    return true;
-                }
-            }
-        } else if(type == 2){
-            if(TrySpendResources(StoneFence) == 1){
-                // create a fence object
-                // type stone
-                // link it to the player, add to fence list
-                Fence newFence = Fence(this.playerID, type);
-                this.fences+= newFence;
-                // spawn in map 
-                if (newFence.spawnfence() == 1){
-                    return true;
-                }
-            }
-        } else {
-            // debug error : resource type unknown 
-            return false;
-        }
-        // if type = 1 - wood   
-        // if type = 2 - rock
-        // call in spending resources with the price of 10
-        // if you can spend it then, using type , remove 10 of the according resources
-        // create a fence object
-            // send in the player ID and type
-        // add it to the fence list
+    return weakestUnit;
+}
     
-        return;
-    }
-
-
-     /*
-
-    public void removeFence(FenceType type){
-        // check if list is empty
-        // if not then remove one fence object, stack based, so the last on the list
-        // add 5 units of the right resource according to type
-        return;
-    }
-
-    */
-
-    
+        
 
     // getters and setters
     internal void setplayerID(int id){ this.playerID = id;}

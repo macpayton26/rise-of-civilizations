@@ -28,6 +28,9 @@ public class Unit
 
     public event Action<int, int> HealthChanged;
 
+    // fence spawning
+    private int hasFence;
+
     internal Unit(UnitTypeEnum unitType, GridNode currentNode)
     {
         this.ownerId = -1;
@@ -53,7 +56,7 @@ public class Unit
                 this.totalHealth = 7;
                 this.attackRangePoints = (1, 1);
                 this.attackStrengthPoints = 3;
-                this.unitTypeString = "Horsey Dude";
+                this.unitTypeString = "Cavalry";
                 break;
         }
 
@@ -168,7 +171,7 @@ public class Unit
                 return UnitTypeEnum.Swordsman;
             case "Archer":
                 return UnitTypeEnum.Archer;
-            case "Horsey Dude":
+            case "Cavalry":
                 return UnitTypeEnum.Cavalry;
         }
 

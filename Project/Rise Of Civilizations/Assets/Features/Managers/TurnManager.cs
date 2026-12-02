@@ -163,11 +163,11 @@ public class TurnManager : MonoBehaviour
         CurrentPhase = TurnPhase.TurnEnd;
 
         // Close open modals so the next player never inherits the previous player's UI
-        if (UnitCatalogUI.Instance != null)
+        /*if (UnitCatalogUI.Instance != null)
         {
             UnitCatalogUI.Instance.ClosePanel();
         }
-
+        */
         OnTurnEnded?.Invoke(ActivePlayerId, CurrentTurnNumber);
     }
 

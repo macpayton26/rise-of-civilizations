@@ -15,6 +15,7 @@ public class Fence : MonoBehaviour
         Wood,
         Stone
     }
+    public FenceTypeEnum fenceType;
     
     // constructor
     public Fence(int fenceID,int type, Player player){

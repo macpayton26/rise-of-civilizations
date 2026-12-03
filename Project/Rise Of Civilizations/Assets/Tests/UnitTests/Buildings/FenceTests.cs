@@ -25,10 +25,6 @@ public class FenceTests{
     }
 
 
-
-    // helper function for visual spawning for a fence that calls in the fence manager to spawn the fence prefab and update the sprite 
-    public void SpwanVisual(){}
-
     // Creating a Wood Fence
     public void Wood_Fence_Spawning(){
         //create a player with enough resources to buy a fence and units
@@ -63,31 +59,84 @@ public class FenceTests{
         
     }
 
-    public void Wood_Fence_Despawnig(){
+    public void Wood_Fence_Despawning(){
         // give the player enough resources to buy a fence and an archer unit
         // request to buy an archer unit
         // request to buy a wood fence 
         // request for the fence to be despawned
         // check if the gridnode is empty 
         // and removed from the player
+        // check that the player got 5 wood units
         
     }
-    public void Wood_Fence_Decreased_Health(){
+
+    // tests to see if the wood defence mechanism work
+        // units owned by the user near the fence don't get attacked
+            // wood fence health decreases by the attacking unit's strength
+
+    public void Wood_Fence_Swordsman_Attack(){
+        // create two players
+        // give both players enough resources to buy an swordsman unit
+        // give player one enough to buy a fence too
+        // player one buys a wood fence
+        // player 2 attacks player's 1 swordsman unit
+            // swordsman unit strength is 1
+        // player 1's swordsman unit health is not damaged
+        // player 1's wood fence is reduced to 4
+        // player 2 attacks player's 1 swordsman unit
+        // player 1's swordsman unit health is not damaged
+        // player 1's wood fence is reduced to 3
+        // player 2's swordsman unit attacks player 1's swordsman unit
+        // player 1's swordsman unit health is not damaged
+        // playee 1's wood fence health is reduced to 2
+        // player 2 attacks player's 1 swordsman unit
+        // player 1's swordsman unit health is not damaged
+        // player 1's wood fence is reduced to 1
+        // player 2 attacks player's 1 swordsman unit
+        // player 1's swordsman unit health is not damaged
+            // player's 1 swordsman unit health is 5
+        // player 1's wood fence is destroyed
+            // check that the wood fence is removed at the gridnode
+            // check that the player's fence unit is removed
+    }
+
+    public void Wood_Fence_Arhcer_Attack(){
         // create two players
         // give both players enough resources to buy an archer unit
-        // give one player enough to buy a fence too
-        // request to buy a fence
-        // let the other's player attack the fence 1 time
-        // check if health is 4
-        // let the other's player attack the fence 1 time
-        // check if health is 3
-        // let the other's player attack the fence 3 time
-        // check if health is 0
-        // and removed from the map
-            //gridnode is empty
+        // give player one enough to buy a fence too
+        // player one buys a wood fence
+        // player 2 attacks player's 1 archer unit
+            // archer unit strength is 2
+        // player 1's archer unit health is not damaged
+        // player 1's wood fence is reduced to 3
+        // player 2 attacks player's 1 archer unit
+        // player 1's archer unit health is not damaged
+        // player 1's wood fence is reduced to 1
+        // player 2's archer unit attacks player 1's archer unit
+        // player 1's archer unit health is reduced by 1
+            // player's 1 archer unit is 2
+        // player 1's wood fence is destroyed
+            // check that the wood fence is removed at the gridnode
+            // check that the player's fence unit is removed
     }
-  
 
+
+    public void Wood_Fence_Cavalry_Attack(){
+        // create two players
+        // give both players enough resources to buy a cavalry unit
+        // give player one enough to buy a fence too
+        // player one buys a wood fence
+        // player 2 attacks player's 1 cavalry unit
+            // cavalry unit strength is 3
+        // player 1's cavalry unit health is not damaged
+        // player 1's wood fence is reduced to 2
+        // player 2 attacks player's 1 cavalry unit
+        // player 1's cavalry unit health reduced to by 1
+            // player 1's cavalry unit health is 6
+        // player 1's wood fence is destroyed
+            // check that the wood fence has despawned from the node
+            // check that the wood fence is not in the player's data
+    }
 
 
 

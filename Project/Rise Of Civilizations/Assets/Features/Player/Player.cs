@@ -182,20 +182,8 @@ public class Player
     }
   
     public bool remove_and_delete_unit(Unit targetUnit, int targetIndex)
-{
-    if (this.units == null || this.totalUnitsOwned <= 0 || targetUnit == null)
     {
-        if (MessagePanel.Instance != null)
-        {
-            MessagePanel.Instance.Missing_Unit_Error();
-        }
-        return false;
-    }
-
-    if (targetIndex < 0 || targetIndex >= this.totalUnitsOwned || this.units[targetIndex] != targetUnit)
-    {
-        targetIndex = System.Array.IndexOf(this.units, targetUnit);
-        if (targetIndex < 0 || targetIndex >= this.totalUnitsOwned)
+        if (this.units == null || this.totalUnitsOwned <= 0 || targetUnit == null)
         {
             if (MessagePanel.Instance != null)
             {
@@ -203,106 +191,118 @@ public class Player
             }
             return false;
         }
-    }
 
-    // Refund resources based on target unit's type
-    Dictionary<ResourceType, int> costToRefund = null;
-    switch (targetUnit.getUnitType())
-    {
-        case Unit.UnitTypeEnum.Swordsman:
-            costToRefund = SwordsmanCost;
-            break;
-        case Unit.UnitTypeEnum.Archer:
-            costToRefund = ArcherCost;
-            break;
-        case Unit.UnitTypeEnum.Cavalry:
-            costToRefund = CavalryCost;
-            break;
-    }
-
-    if (costToRefund != null)
-    {
-        foreach (var resource in costToRefund)
+        if (targetIndex < 0 || targetIndex >= this.totalUnitsOwned || this.units[targetIndex] != targetUnit)
         {
-            AddResource(resource.Key, resource.Value);
-        }
-    }
-
-    // Remove visual object from the world / grid node via UnitPlacement
-    UnitPlacement.RemoveUnit(targetUnit);
-
-    // Remove from the player's unit array by shifting/resizing
-    for (int i = targetIndex; i < this.totalUnitsOwned - 1; i++)
-    {
-        this.units[i] = this.units[i + 1];
-    }
-    this.units[this.totalUnitsOwned - 1] = null;
-    this.totalUnitsOwned--;
-    System.Array.Resize(ref this.units, this.totalUnitsOwned);
-
-    return true;
-}
-
-public bool remove_weakest_unit(Unit.UnitTypeEnum targetType)
-{
-    Unit weakest = weakestunit(targetType);
-    if (weakest == null || this.units == null || this.totalUnitsOwned <= 0)
-    {
-        return false;
-    }
-
-    int targetIndex = -1;
-    for (int i = 0; i < this.totalUnitsOwned; i++)
-    {
-        if (this.units[i] == weakest)
-        {
-            targetIndex = i;
-            break;
-        }
-    }
-
-    if (targetIndex < 0)
-    {
-        return false;
-    }
-
-    return remove_and_delete_unit(weakest, targetIndex);
-}
-
-// Helper function to get weakest unit of a specific type for a player
-public Unit weakestunit(Unit.UnitTypeEnum targetType)
-{
-    if (this.units == null || this.totalUnitsOwned <= 0)
-    {
-        return null;
-    }
-
-    if (this.totalUnitsOwned == 1)
-    {
-        return (this.units[0] != null && this.units[0].getUnitType() == targetType)
-            ? this.units[0]
-            : null;
-    }
-
-    int minHealth = int.MaxValue;
-    Unit weakestUnit = null;
-
-    for (int i = 0; i < this.totalUnitsOwned; i++)
-    {
-        Unit candidate = this.units[i];
-        if (candidate != null && candidate.getUnitType() == targetType)
-        {
-            int currentHealth = candidate.getCurrentHealth();
-            if (currentHealth < minHealth)
+            targetIndex = System.Array.IndexOf(this.units, targetUnit);
+            if (targetIndex < 0 || targetIndex >= this.totalUnitsOwned)
             {
-                minHealth = currentHealth;
-                weakestUnit = candidate;
+                if (MessagePanel.Instance != null)
+                {
+                    MessagePanel.Instance.Missing_Unit_Error();
+                }
+                return false;
             }
         }
+
+        // Refund resources based on target unit's type
+        Dictionary<ResourceType, int> costToRefund = null;
+        switch (targetUnit.getUnitType())
+        {
+            case Unit.UnitTypeEnum.Swordsman:
+                costToRefund = SwordsmanCost;
+                break;
+            case Unit.UnitTypeEnum.Archer:
+                costToRefund = ArcherCost;
+                break;
+            case Unit.UnitTypeEnum.Cavalry:
+                costToRefund = CavalryCost;
+                break;
+        }
+
+        if (costToRefund != null)
+        {
+            foreach (var resource in costToRefund)
+            {
+                AddResource(resource.Key, resource.Value);
+            }
+        }
+
+        // Remove visual object from the world / grid node via UnitPlacement
+        UnitPlacement.RemoveUnit(targetUnit);
+
+        // Remove from the player's unit array by shifting/resizing
+        for (int i = targetIndex; i < this.totalUnitsOwned - 1; i++)
+        {
+            this.units[i] = this.units[i + 1];
+        }
+        this.units[this.totalUnitsOwned - 1] = null;
+        this.totalUnitsOwned--;
+        System.Array.Resize(ref this.units, this.totalUnitsOwned);
+
+        return true;
     }
 
-    return weakestUnit;
-}
+    public bool remove_weakest_unit(Unit.UnitTypeEnum targetType)
+    {
+        Unit weakest = weakestunit(targetType);
+        if (weakest == null || this.units == null || this.totalUnitsOwned <= 0)
+        {
+            return false;
+        }
+
+        int targetIndex = -1;
+        for (int i = 0; i < this.totalUnitsOwned; i++)
+        {
+            if (this.units[i] == weakest)
+            {
+                targetIndex = i;
+                break;
+            }
+        }
+
+        if (targetIndex < 0)
+        {
+            return false;
+        }
+
+        return remove_and_delete_unit(weakest, targetIndex);
+    }
+
+    // Helper function to get weakest unit of a specific type for a player
+    // simple linear search 
+    public Unit weakestunit(Unit.UnitTypeEnum targetType){
+        if (this.units == null || this.totalUnitsOwned <= 0)
+        {
+            return null;
+        }
+
+        if (this.totalUnitsOwned == 1)
+        {
+            return (this.units[0] != null && this.units[0].getUnitType() == targetType)
+                ? this.units[0]
+                : null;
+        }
+
+        int minHealth = int.MaxValue;
+        Unit weakestUnit = null;
+
+        for (int i = 0; i < this.totalUnitsOwned; i++)
+        {
+            Unit candidate = this.units[i];
+            if (candidate != null && candidate.getUnitType() == targetType)
+            {
+                int currentHealth = candidate.getCurrentHealth();
+                if (currentHealth < minHealth)
+                {
+                    minHealth = currentHealth;
+                    weakestUnit = candidate;
+                }
+            }
+        }
+
+        return weakestUnit;
+    }
     
         
 

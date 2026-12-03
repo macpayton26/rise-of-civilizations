@@ -12,7 +12,7 @@ public class GridNode
 {
     public int X { get; private set; }
     public int Y { get; private set; }
-    public Vector3 WorldPosition { get; private set; }
+    public Vector3 WorldPosition { get; private set;}
 
     // Strategy-specific attributes
     public string terrainType; //"Grassland", "Desert", "Water"
@@ -22,9 +22,10 @@ public class GridNode
     public Unit occupyingUnit; // what unit is here
     public GameObject POI; // what point of intrest is on tile Ex: Reasources, Forrest, Cave/Mine
     public BuildingBase placedBuilding; // what building is on tile
+    public Fence placedFence;
     public bool isOccupied => placedBuilding != null || POI != null; // Tracks if a building, or POI is present
     public bool isUnitPresent => occupyingUnit != null; // Tracks if a unit is present
-
+    public bool isFencePresent => placedFence != null;
     // Constructor
     public GridNode(int x, int y, Vector3 worldPosition, TerrainType terrainType)
     {
@@ -34,6 +35,7 @@ public class GridNode
         this.occupyingUnit = null;
         this.POI = null;
         this.placedBuilding = null;
+        this.placedFence = null;
         
         this.terrainType = terrainType.ToString();
 
@@ -79,4 +81,11 @@ public class GridNode
     public void setPlacedBuilding(BuildingBase building) {this.placedBuilding = building;}
     public BuildingBase getPlacedBuilding() {return this.placedBuilding;}
 
+    public void setPlacedFence(Fence fence){this.placedFence = fence;}
+    public Fence getPlacedFence(){return this.placedFence;}
+
+    public int getX(){return this.X;}
+    public int getY(){return this.Y;}
+    public void setX(int x){ this.X = x;}
+    public void setY(int y){this.Y =y;}
 }

@@ -151,14 +151,6 @@ public class PlayerTests
         Assert.AreEqual(1, weakestArcher.getCurrentHealth());
     }
 
-
-    public void findingWeakestUnit_EmptyArray(){
-        // create a player with no units
-        // check if the weakest unit is null
-        Assert.That(playerTest01.weakestunit(Unit.UnitTypeEnum.Archer), Is.EqualTo(null));
-        Assert.IsFalse(playerTest01.remove_weakest_unit(Unit.UnitTypeEnum.Archer));
-    }
-
     // testing adding fences to a player
     public void buyingWoodFence(){
         playerTest01.AddResource(ResourceType.Wood, 10);

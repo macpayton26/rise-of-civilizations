@@ -47,8 +47,8 @@ public class MapGridInputHandler : MonoBehaviour
                 return;
             }
 
-            Debug.Log("ESC key pressed. Loading closing scene...");
-            SceneManager.LoadScene(closingSceneName);
+            // Debug.Log("ESC key pressed. Loading closing scene...");
+            // SceneManager.LoadScene(closingSceneName);
         }
     }
 }

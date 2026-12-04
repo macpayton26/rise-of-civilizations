@@ -702,7 +702,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "How To Play\nWelcome to our new world where you can collect resources such as wood and rocks and create units by clicking on your starter building to open a unit catalog. Move camera using WASD. You can also click on a unit to check for their valid moves and then click on the highlighted squares to move them around the map. Double click on a unit to enter attack mode. Press on the change player button in the corner to switch control at any time. Have fun :)!\n "
+  m_text: "How To Play\nYou can collect resources (wood and rocks) and create units with your starter building. \nMove the camera using WASD. \nYou can click on a unit to check for their valid moves and attacks. \nClick a yellow square to move a unit around the map. \nClick a red square to attack. \nPress Escape to deselect the current unit. \nWin by destroying the other player's building\nHave fun :)!\n "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
   m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}

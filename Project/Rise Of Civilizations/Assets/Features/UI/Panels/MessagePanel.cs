@@ -16,9 +16,11 @@ public class MessagePanel : MonoBehaviour
     [SerializeField] private float turnBannerDuration = 3f;
     // array for game tips
     private readonly string[] game_tips = {
-        "Use keys A,W,S,D to move the camera", 
-        "Click on a unit twice to change to attack mode!",
-        "Collect Rocks and Wood on Attack Mode!",
+        "Use keys WASD to move the camera", 
+        "Click a unit to see movement range and attackable nodes",
+        "Click a yellow square to move a unit",
+        "Click a red square to attack with a unit",
+        "Attack rocks and wood to collect resources!",
         "Click on the starter house to create new units",
         "Swipe up to zoom in, Swipe down to zoom out!"
     };

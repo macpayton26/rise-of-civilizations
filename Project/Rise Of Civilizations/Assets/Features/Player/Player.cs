@@ -22,6 +22,7 @@ public class Player
     private int totalWood;
     private int totalRocks;
     private int totalUnitsOwned;
+    private int totalFencesOwned;
     private Unit[] units;
     private Fence[] fences; // new
     public event Action<ResourceType, int> OnResourceChanged;
@@ -113,7 +114,7 @@ public class Player
                 // Communicate directly with the MessagePanel UI singleton
                 if (MessagePanel.Instance != null)
                 {
-                    if (cost.Key == ResourceType.Wood || cost.Key == ResourceType.Rocks)
+                    if ((cost.Key == ResourceType.Wood) || (cost.Key == ResourceType.Rocks))
                     {
                         MessagePanel.Instance.Missing_Resources_Error(cost.Key);
                     }
@@ -303,9 +304,36 @@ public class Player
 
         return weakestUnit;
     }
-    
-        
+     
+    // FENCE Mechanisms
+    public bool buyFence(int type){
+        if (type < 0 || type > 2){
+            Debug.LogError("Invalid Fence Type");
+            return false;
+        } else if ((this.TrySpendResources(WoodFence) == false) || (this.TrySpendResources(StoneFence) == false)){
+            Debug.LogError("Insufficient Funds");
+            return false;
+        } else {
+            // fence ID - player's fence length + 1
+            int fenceID = this.GetFences().Length + 1;
+            // create fence object and link to player
+            Fence newFence = new Fence(fenceID, type,this.getplayerID());
+            // add fence object to the player's Fence Array
+            if (this.fences == null){
+                this.fences = new Fence[1];
+                this.fences[0] = newFence;
+            } else {
+                Array.Resize(ref this.fences, this.totalFencesOwned + 1);
+                this.fences[this.totalFencesOwned] = newFence;
+            }
+            this.totalFencesOwned++;
+            return true;
+        }
+    }
 
+    public bool refundFence(int type){
+        return true;
+    }
     // getters and setters
     internal void setplayerID(int id){ this.playerID = id;}
     internal int getplayerID() {return this.playerID;}

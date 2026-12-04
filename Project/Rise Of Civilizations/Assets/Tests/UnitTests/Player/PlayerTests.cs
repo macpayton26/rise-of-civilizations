@@ -131,6 +131,7 @@ public class PlayerTests
         Assert.AreEqual(Unit.UnitTypeEnum.Archer, weakest.getUnitType());
         Assert.AreEqual(1, weakest.getCurrentHealth());
     }
+    [Test]
     public void findingWeakestUnit_multiple_types(){
        playerTest01.AddResource(ResourceType.Wood, 80);
         playerTest01.AddResource(ResourceType.Rocks, 80);
@@ -150,17 +151,15 @@ public class PlayerTests
         Assert.AreEqual(Unit.UnitTypeEnum.Archer, weakestArcher.getUnitType());
         Assert.AreEqual(1, weakestArcher.getCurrentHealth());
     }
-
+    [Test]
     // testing adding fences to a player
     public void buyingWoodFence(){
         playerTest01.AddResource(ResourceType.Wood, 10);
-        //request to buy a wood fence
-            // send in fenceID : array size +1
-            // send in the playerID
-            // send in the type of fence 
+        playerTest01.buyFence(1);
         // check if a fence was added to the player, array increased in size by 1
+        Assert.AreEqual(1,playerTest01.GetFences().Length);
         // check if the fence added to the array is type wood
-
+        Assert.AreEqual(Fence.FenceTypeEnum.Wood, playerTest01.GetFences()[0].getFenceType());
     }
 
     public void buyingWoodFence_insufficient_funds(){

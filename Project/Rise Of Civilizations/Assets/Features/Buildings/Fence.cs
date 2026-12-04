@@ -21,14 +21,14 @@ public class Fence : MonoBehaviour
     public FenceTypeEnum fenceType;
     
     // constructor, each fence must have a type and player
-    public Fence(int fenceID,int type, Player player){
+    public Fence(int fenceID,int type, int playerID){
         // check that a player and type are valid
-        if((type != 0 || type != 1) && (player == null)){
-            Debug.LogError("Invalid Fence Creation! Needs a fence type and a player object");
+        if((type != 1 || type != 2) && (playerID < 0 || playerID > 10)){
+            Debug.LogError("Invalid Fence Creation! Needs a fence type and a player ID");
             return;
         }
         this.fenceID = fenceID;
-        this.ownerID = player.getplayerID();
+        this.ownerID = playerID;
         if(type == 1){
             this.fenceType = Fence.FenceTypeEnum.Wood;
         } else {this.fenceType = Fence.FenceTypeEnum.Stone;}

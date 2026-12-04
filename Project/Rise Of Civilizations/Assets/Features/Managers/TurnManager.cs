@@ -169,7 +169,7 @@ public class TurnManager : MonoBehaviour
         if (turnOrder.Count <= 1)
         {
             CurrentPhase = TurnPhase.GameOver;
-            
+
             if (UnitCatalogUI.Instance != null)
                 UnitCatalogUI.Instance.ClosePanel();
 
@@ -201,6 +201,16 @@ public class TurnManager : MonoBehaviour
         if (UnitCatalogUI.Instance != null)
         {
             UnitCatalogUI.Instance.ClosePanel();
+        }
+
+        // Reset the ending player's units right away so indicator/sprite visuals clear immediately
+        Player endingPlayer = PlayerManager.GetPlayerByID(ActivePlayerId);
+        if (endingPlayer != null)
+        {
+            foreach (Unit unit in endingPlayer.GetUnits())
+            {
+                unit?.ResetTurnState();
+            }
         }
 
         OnTurnEnded?.Invoke(ActivePlayerId, CurrentTurnNumber);

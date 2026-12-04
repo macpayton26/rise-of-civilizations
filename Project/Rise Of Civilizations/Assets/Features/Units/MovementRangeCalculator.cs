@@ -8,6 +8,7 @@ public class MovementRangeCalculator
     private MoveUnit moveUnit;
     private IGridProvider gridProvider;
     private Dictionary<GridNode, int> cheapestCostToNode;
+    private Dictionary<GridNode, GridNode> cameFrom;
 
     internal void setGridProvider(GridGenerator gridGenerator)
     {
@@ -22,8 +23,9 @@ public class MovementRangeCalculator
     public HashSet<GridNode> GetReachableNodes(GridNode currentNode, int availableMovementPoints)
     {
         HashSet<GridNode> reachableNodes = new HashSet<GridNode>();
-        List<GridNode> nodesStillToExplore = new List<GridNode>{currentNode};
-        cheapestCostToNode = new Dictionary<GridNode, int>{{currentNode, 0}};        
+        List<GridNode> nodesStillToExplore = new List<GridNode> { currentNode };
+        cheapestCostToNode = new Dictionary<GridNode, int> { { currentNode, 0 } };
+        cameFrom = new Dictionary<GridNode, GridNode>();
 
         while (nodesStillToExplore.Count > 0)
         {
@@ -44,19 +46,21 @@ public class MovementRangeCalculator
             foreach (GridNode neighbor in neighbors)
             {
                 if (!MoveUnit.CanMove(neighbor)) { continue; }
-                
+
                 int newCost = currentCost + neighbor.movementCost;
                 if (newCost > availableMovementPoints) { continue; }
 
                 if (!cheapestCostToNode.ContainsKey(neighbor))
                 {
-                    cheapestCostToNode.Add(neighbor, newCost); //cheapestCostToNode[neighbor] = newCost;
+                    cheapestCostToNode.Add(neighbor, newCost);
+                    cameFrom[neighbor] = cheapestNode;
                     nodesStillToExplore.Add(neighbor);
                     reachableNodes.Add(neighbor);
                 }
                 else if (newCost < cheapestCostToNode[neighbor])
                 {
                     cheapestCostToNode[neighbor] = newCost;
+                    cameFrom[neighbor] = cheapestNode;
 
                     if (!nodesStillToExplore.Contains(neighbor))
                     {
@@ -73,7 +77,7 @@ public class MovementRangeCalculator
     {
         List<GridNode> neighbors = new List<GridNode>();
 
-        for(int x = -1; x <= 1; x++)
+        for (int x = -1; x <= 1; x++)
         {
             for (int y = -1; y <= 1; y++)
             {
@@ -101,5 +105,25 @@ public class MovementRangeCalculator
     internal int GetMovementCostToNode(GridNode node)
     {
         return cheapestCostToNode[node];
+    }
+
+    internal List<GridNode> GetPathToNode(GridNode destination)
+    {
+        if (destination == null || cameFrom == null || !cameFrom.ContainsKey(destination))
+        {
+            return null;
+        }
+
+        List<GridNode> path = new List<GridNode>();
+        GridNode current = destination;
+
+        while (current != null && cameFrom.TryGetValue(current, out GridNode previous))
+        {
+            path.Add(current);
+            current = previous;
+        }
+
+        path.Reverse();
+        return path;
     }
 }

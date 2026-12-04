@@ -94,6 +94,7 @@ public class UnitPlacement : MonoBehaviour
             if (indicator != null)
             {
                 indicator.SetOnwer(playerID);
+                indicator.BindUnit(placedUnit);
             }
             else
             {

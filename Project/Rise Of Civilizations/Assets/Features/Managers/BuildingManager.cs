@@ -1,14 +1,15 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class BuildingManager : MonoBehaviour
 {
     [SerializeField] private GridGenerator gridGenerator;
     [SerializeField] public GameObject buildingPrefab;
+    [SerializeField] private TurnManager turnManager;
+    [SerializeField] private bool grantBuildingYieldsOnFirstTurn = false;
 
-    [Header("Unit Visual Prefabs")]
-    public GameObject swordsmanPrefab;
-    public GameObject archerPrefab;
-    public GameObject cavalryPrefab;
+    private readonly List<BuildingBase> activeBuildings = new List<BuildingBase>();
+    public IReadOnlyList<BuildingBase> ActiveBuildings => activeBuildings;
 
 
     // Spawns a building prefab at specific grid coordinates
@@ -43,6 +44,7 @@ public class BuildingManager : MonoBehaviour
         {
             building.InitializeBuilding(node, PlayerID);
             node.setPlacedBuilding(building);
+            RegisterBuilding(building);
             Debug.Log($"Successfully constructed {building.buildingName} at ({cellPos.x}, {cellPos.y})");
             return building;
         }
@@ -65,39 +67,88 @@ public class BuildingManager : MonoBehaviour
         }
     }
 
-    // Unnecessary method for spawning units visually, as unit placement is handled by UnitPlacement
-    // public void SpawnUnitVisual(Unit unit, GridNode targetNode, Color playerColor)
-    // {
-    //     GameObject prefabToSpawn = GetPrefabForUnitType(unit.getUnitType());
-    //     if (prefabToSpawn == null) return;
+    private void OnEnable()
+    {
+        if (turnManager == null)
+            turnManager = FindAnyObjectByType<TurnManager>();
 
-    //     GameObject unitObj = Instantiate(prefabToSpawn, targetNode.WorldPosition, Quaternion.identity);
-        
-    //     // Apply the player's color to the unit's SpriteRenderer
-    //     SpriteRenderer sr = unitObj.GetComponent<SpriteRenderer>();
-    //     if (sr != null)
-    //     {
-    //         sr.color = playerColor;
-    //     }
+        if (turnManager != null)
+            turnManager.OnTurnStarted += HandleTurnStarted;
+    }
 
-    //     // Also apply to any child owner indicator if your prefabs use one
-    //     UnitOwnerIndicator indicator = unitObj.GetComponentInChildren<UnitOwnerIndicator>(true);
-    //     if (indicator != null)
-    //     {
-    //         SpriteRenderer indicatorSr = indicator.GetComponent<SpriteRenderer>();
-    //         if (indicatorSr != null)
-    //         {
-    //             indicatorSr.color = playerColor;
-    //         }
-    //     }
-    // }
+    private void OnDisable()
+    {
+        if (turnManager != null)
+            turnManager.OnTurnStarted -= HandleTurnStarted;
+    }
 
-    private GameObject GetPrefabForUnitType(Unit.UnitTypeEnum type){
-        switch (type){
-            case Unit.UnitTypeEnum.Swordsman: return swordsmanPrefab;
-            case Unit.UnitTypeEnum.Archer: return archerPrefab;
-            case Unit.UnitTypeEnum.Cavalry: return cavalryPrefab;
-            default: return null;
+    private void OnDestroy()
+    {
+        foreach (BuildingBase building in activeBuildings)
+        {
+            if (building != null)
+                building.OnBuildingDestroyed -= HandleBuildingDestroyed;
+        }
+        activeBuildings.Clear();
+    }
+
+    private void HandleTurnStarted(int activePlayerId, int turnNumber)
+    {
+        if (turnNumber <= 1 && !grantBuildingYieldsOnFirstTurn)
+            return;
+
+        // Snapshot list in case a building's OnTurn() ever adds/removes buildings
+        for (int i = activeBuildings.Count - 1; i >= 0; i--)
+        {
+            BuildingBase building = activeBuildings[i];
+            if (building == null)
+            {
+                activeBuildings.RemoveAt(i);
+                continue;
+            }
+
+            if (building.PlayerID == activePlayerId)
+            {
+                building.OnTurn();
+            }
+        }
+    }
+
+    private void RegisterBuilding(BuildingBase building)
+    {
+        if (building == null || activeBuildings.Contains(building))
+            return;
+
+        activeBuildings.Add(building);
+        building.OnBuildingDestroyed += HandleBuildingDestroyed;
+    }
+
+    private void HandleBuildingDestroyed(BuildingBase building, bool isDeconstructedByPlayer)
+    {
+        if (building == null) return;
+
+        building.OnBuildingDestroyed -= HandleBuildingDestroyed;
+        activeBuildings.Remove(building);
+
+        if (!isDeconstructedByPlayer && building is StarterBuilding)
+        {
+            int defeatedPlayerId = building.PlayerID;
+            bool hasAnotherStarter = false;
+
+            foreach (BuildingBase remaining in activeBuildings)
+            {
+                if (remaining is StarterBuilding && remaining.PlayerID == defeatedPlayerId)
+                {
+                    hasAnotherStarter = true;
+                    break;
+                }
+            }
+
+            if (!hasAnotherStarter)
+            {
+                TurnManager manager = turnManager != null ? turnManager : TurnManager.Instance;
+                manager?.EliminatePlayer(defeatedPlayerId);
+            }
         }
     }
 }

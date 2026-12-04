@@ -13,6 +13,8 @@ public class UnitCatalogUI : MonoBehaviour
     public Text total_active_swordman_text;
     public Text total_active_cavalry_text;
 
+    public bool IsOpen => unitCatalogPanel != null && unitCatalogPanel.activeSelf;
+
     private StarterBuilding currentBuilding;
     private Player currentPlayer;
 

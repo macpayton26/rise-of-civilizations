@@ -1,6 +1,7 @@
 using System;
 using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Unit
 {
@@ -27,6 +28,14 @@ public class Unit
     internal bool isAlive => currentHealth > 0;
 
     public event Action<int, int> HealthChanged;
+
+    private bool hasAttackedThisTurn;
+
+    public bool HasAttackedThisTurn => hasAttackedThisTurn;
+    public bool CanAttack => isAlive && !hasAttackedThisTurn;
+    public bool CanAct => isAlive && (activeMovementPoints > 0 || !hasAttackedThisTurn);
+
+    public event Action<Unit> ActionStateChanged;
 
     internal Unit(UnitTypeEnum unitType, GridNode currentNode)
     {
@@ -83,16 +92,38 @@ public class Unit
     internal void resetActiveMovementPoints()
     {
         activeMovementPoints = totalMovementPoints;
+        ActionStateChanged?.Invoke(this);
     }
 
     internal void decreaseActiveMovementPoints(int movementCost)
     {
-        activeMovementPoints -= movementCost;
+        activeMovementPoints = Math.Max(0, activeMovementPoints - movementCost);
+        ActionStateChanged?.Invoke(this);
+    }
 
-        if (activeMovementPoints < 0)
+    // Set endsMovement = false if you want hit-and-run (attack then move)
+    internal void ConsumeAttackAction(bool endsMovement = false)
+    {
+        hasAttackedThisTurn = true;
+        if (endsMovement)
         {
             activeMovementPoints = 0;
         }
+        ActionStateChanged?.Invoke(this);
+    }
+
+    internal void ResetTurnState()
+    {
+        activeMovementPoints = totalMovementPoints;
+        hasAttackedThisTurn = false;
+        ActionStateChanged?.Invoke(this);
+    }
+
+    internal void ExhaustForTurn()
+    {
+        activeMovementPoints = 0;
+        hasAttackedThisTurn = true;
+        ActionStateChanged?.Invoke(this);
     }
 
 
@@ -186,5 +217,39 @@ public class Unit
         return this.totalHealth;
     }
     
+    public bool HasValidTargetInRange(GridGenerator gridGen)
+    {
+        if (!CanAttack || gridGen == null || currentNode == null)
+            return false;
+
+        if (!ReferenceEquals(currentNode.getOccupyingUnit(), this))
+            return false;
+
+        AttackRangeCalculator rangeCalc = new AttackRangeCalculator();
+        rangeCalc.setGridProvider(gridGen);
+        HashSet<GridNode> attackableNodes = rangeCalc.GetAttackableNodes(currentNode);
+
+        foreach (GridNode node in attackableNodes)
+        {
+            if (node == null) continue;
+
+            // Enemy unit in range
+            Unit targetUnit = node.getOccupyingUnit();
+            if (targetUnit != null && targetUnit.isAlive && targetUnit.getOwnerId() != ownerId)
+                return true;
+
+            // Enemy building in range
+            BuildingBase targetBuilding = node.getPlacedBuilding();
+            if (targetBuilding != null && targetBuilding.PlayerID != ownerId)
+                return true;
+
+            // Unowned or enemy resource node in range
+            GameObject poi = node.getPOI();
+            if (poi != null && poi.TryGetComponent(out ResourceNode resourceNode) && resourceNode.ownerPlayerID != ownerId)
+                return true;
+        }
+
+        return false;
+    }
 
 }

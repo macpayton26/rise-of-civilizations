@@ -11,7 +11,6 @@ public class PlayerTests
     private Player playerTest01 = null;
     private GridNode testNode = null;
 
-
     [SetUp]
     // creating a player class object 
     public void CreatePlayer()
@@ -114,4 +113,66 @@ public class PlayerTests
         Assert.That(playerTest01.create_and_add_Unit(Unit.UnitTypeEnum.Cavalry, testNode), Is.EqualTo(false));
         Assert.That(playerTest01.getTotalUnits(), Is.EqualTo(0));
     }
+
+    // testing adding fences to a player
+    public void buyingWoodFence(){
+        playerTest01.AddResource(ResourceType.Wood, 10);
+        //request to buy a wood fence
+        // check if a fence was added to the player, array increased in size by 1
+        // check if the fence added to the array is type wood
+
+    }
+
+    public void buyingWoodFence_insufficient_funds(){
+        playerTest01.AddResource(ResourceType.Wood, 5);
+        //request to buy a wood fence
+        // check if a fence array belonging the player remained 0
+        // if there is one then it failed
+
+    }
+
+    public void buyingStoneFence(){
+        playerTest01.AddResource(ResourceType.Wood, 10);
+        //request to buy a stone fence
+        // check if a fence was added to the player, array increased in size by 1
+        // check if the fence added to the array is type stone
+
+    }
+    public void buyingStoneFence_insufficient_funds(){
+        playerTest01.AddResource(ResourceType.Wood, 5);
+        //request to buy a stone fence
+        // check if a fence array belonging  to the player remained 0
+        // if there is one then it failed
+
+    }
+
+    // testing removing fences to player
+
+    public void refundingWoodFence(){
+        playerTest01.AddResource(ResourceType.Wood, 10);
+        // add a wood fence to the player
+        // remove the wood fence
+        // check array size is 0
+        // check resources amount is 5
+
+    }
+
+    public void refundingWoodFence_with_no_fence(){
+      // try removing a  non-existing fence
+      // should get 0 in buyFence()
+      // fence array is 0
+
+    }
+
+    public void refundingStoneFence(){
+        playerTest01.AddResource(ResourceType.Wood, 10);
+        // add a stone fence to the player
+        // remove the stone fence
+        // check array size is 0
+        // check resources amount is 5
+        
+    }
+
+
+
 }

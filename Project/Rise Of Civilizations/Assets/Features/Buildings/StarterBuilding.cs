@@ -10,9 +10,16 @@ public class StarterBuilding : BuildingBase
     [Header("Starter House Settings")]
     public int advProductionPerTurn = 1;
     
+    [Header("Player Building Visuals")]
+    [SerializeField] private Sprite blueBarracks;
+    [SerializeField] private Sprite redBarracks;
+
     [Header("Upgrade Visuals")]
-    [Tooltip("Assign sprites for Level 1, Level 2, Level 3, etc.")]
-    public Sprite[] levelSprites;
+    [Tooltip("Assign sprites for Player 1 for Level 1, Level 2, Level 3, etc.")]
+    [SerializeField] private Sprite[] blueLevelSprites;
+    [Tooltip("Assign sprites for Player 2 for Level 1, Level 2, Level 3, etc.")]
+    [SerializeField] private Sprite[] redLevelSprites;
+
     
     public override void InitializeBuilding(GridNode node, int PlayerID)
     {
@@ -37,8 +44,8 @@ public class StarterBuilding : BuildingBase
     
     public override void OnTurn()
     {
-        int totalAdvProduced = advProductionPerTurn * currentLevel;
-        Debug.Log($"{buildingName} (Lvl {currentLevel}) produced {totalAdvProduced} Advancement Points!");
+        // int totalAdvProduced = advProductionPerTurn * currentLevel;
+        // Debug.Log($"{buildingName} (Lvl {currentLevel}) produced {totalAdvProduced} Advancement Points!");
         // Add to player advancement points here
     }
 
@@ -59,10 +66,41 @@ public class StarterBuilding : BuildingBase
 
     private void UpdateVisuals()
     {
-        int spriteIndex = currentLevel - 1;
-        if (levelSprites != null && spriteIndex < levelSprites.Length && levelSprites[spriteIndex] != null)
+        Sprite selectedSprite = PlayerID switch
         {
-            spriteRenderer.sprite = levelSprites[spriteIndex];
+            1 => blueBarracks,
+            2 => redBarracks,
+            _ => null
+        };
+
+        Sprite[] ownerLevelSprites = PlayerID switch
+        {
+            1 => blueLevelSprites,
+            2 => redLevelSprites,
+            _ => null
+        };
+
+        int spriteIndex = currentLevel - 1;
+
+        if (ownerLevelSprites != null &&
+            spriteIndex >= 0 &&
+            spriteIndex < ownerLevelSprites.Length &&
+            ownerLevelSprites[spriteIndex] != null
+        )
+        {
+            selectedSprite = ownerLevelSprites[spriteIndex];
         }
+
+        if (selectedSprite == null)
+        {
+            Debug.LogWarning(
+                $"No barracks sprite assigned for player ID {PlayerID}, level {currentLevel}",
+                this
+            );
+            return;
+        }
+
+        spriteRenderer.sprite = selectedSprite;
+        spriteRenderer.color = Color.white;
     }
 }

@@ -16,7 +16,7 @@ public class UnitPlacement : MonoBehaviour
     {
         // Player 1
         PlaceUnit(Unit.UnitTypeEnum.Swordsman, 2, 4, 1);
-        PlaceUnit(Unit.UnitTypeEnum.Cavalry, 5, 5, 1);
+        PlaceUnit(Unit.UnitTypeEnum.Cavalry, 3, 5, 1);
         PlaceUnit(Unit.UnitTypeEnum.Archer, 4, 7, 1);
 
         // Player 2
@@ -87,12 +87,14 @@ public class UnitPlacement : MonoBehaviour
         if (placedUnit != null) 
         {
             placedUnit.setOwnerId(playerID);
+            PlayerManager.GetPlayerByID(playerID)?.RegisterUnit(placedUnit);
 
             UnitOwnerIndicator indicator = placedUnit.getMoveUnit().GetComponentInChildren<UnitOwnerIndicator>(true);
 
             if (indicator != null)
             {
                 indicator.SetOnwer(playerID);
+                indicator.BindUnit(placedUnit);
             }
             else
             {
@@ -166,6 +168,8 @@ public class UnitPlacement : MonoBehaviour
             Debug.LogError("Error: Node contains a different unit.");
             return;
         }
+
+        PlayerManager.GetPlayerByID(unit.getOwnerId())?.UnregisterUnit(unit);
 
         currentNode.setOccupyingUnit(null);
         unit.setCurrentNode(null);

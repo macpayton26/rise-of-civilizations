@@ -30,6 +30,11 @@ public class CameraController : MonoBehaviour
     public float maxOrthographicSize = 12f;
     public float zoomSmoothTime = 0.1f;
 
+    [Header("Turn Camera Focus")]
+    [SerializeField] private bool focusStarterBuildingOnTurnStart = true;
+    [SerializeField] private TurnManager turnManager;
+    [SerializeField] private BuildingManager buildingManager;
+
     private Camera cam;
     private Tilemap targetTilemap;
     private int gridWidth;
@@ -57,6 +62,12 @@ public class CameraController : MonoBehaviour
         keyZoomAction.action?.Enable();
         dragHoldAction.action?.Enable();
         mousePositionAction.action?.Enable();
+
+        if (turnManager == null) turnManager = FindAnyObjectByType<TurnManager>();
+        if (buildingManager == null) buildingManager = FindAnyObjectByType<BuildingManager>();
+
+        if (turnManager != null)
+            turnManager.OnTurnStarted += HandleTurnStarted;
     }
 
     private void OnDisable()
@@ -66,6 +77,9 @@ public class CameraController : MonoBehaviour
         keyZoomAction.action?.Disable();
         dragHoldAction.action?.Disable();
         mousePositionAction.action?.Disable();
+
+        if (turnManager != null)
+            turnManager.OnTurnStarted -= HandleTurnStarted;
     }
 
     public void SetMapBounds(int width, int height, Tilemap terrainTilemap)
@@ -182,6 +196,21 @@ public class CameraController : MonoBehaviour
             Vector3 targetPos = transform.position + move;
 
             ClampAndMove(targetPos);
+        }
+    }
+
+    private void HandleTurnStarted(int activePlayerId, int turnNumber)
+    {
+        if (!focusStarterBuildingOnTurnStart || buildingManager == null)
+            return;
+
+        foreach (BuildingBase building in buildingManager.ActiveBuildings)
+        {
+            if (building is StarterBuilding && building.PlayerID == activePlayerId)
+            {
+                CenterOnWorldPositionSmooth(building.transform.position);
+                return;
+            }
         }
     }
 

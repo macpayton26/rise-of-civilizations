@@ -10,6 +10,10 @@ public class ResourceNodeManager : MonoBehaviour
     public GameObject forestPrefab;
     public GameObject rockPrefab;
 
+    [Header("Turn Settings")]
+    [SerializeField] private TurnManager turnManager;
+    [SerializeField] private bool grantYieldsOnFirstTurn = false;
+
     [Header("Static POI Placements")]
     public List<Vector2Int> forestLocations;
     public List<Vector2Int> rockLocations;
@@ -59,6 +63,53 @@ public class ResourceNodeManager : MonoBehaviour
             else
             {
                 Debug.LogWarning($"Skipped resource spawn at {coord}. Cell unwalkable or occupied.");
+            }
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (turnManager == null)
+            turnManager = FindAnyObjectByType<TurnManager>();
+
+        if (turnManager != null)
+            turnManager.OnTurnStarted += HandleTurnStarted;
+    }
+
+    private void OnDisable()
+    {
+        if (turnManager != null)
+            turnManager.OnTurnStarted -= HandleTurnStarted;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
+
+    private void HandleTurnStarted(int activePlayerId, int turnNumber)
+    {
+        if (turnNumber <= 1 && !grantYieldsOnFirstTurn)
+            return;
+
+        CollectYieldsForPlayer(activePlayerId);
+    }
+
+    public void CollectYieldsForPlayer(int playerId)
+    {
+        Player player = PlayerManager.GetPlayerByID(playerId);
+        if (player == null)
+            return;
+
+        foreach (ResourceNode node in activeResourceNodes)
+        {
+            if (node == null || node.ownerPlayerID != playerId)
+                continue;
+
+            foreach (KeyValuePair<ResourceType, int> yield in node.GetYields())
+            {
+                player.AddResource(yield.Key, yield.Value);
             }
         }
     }

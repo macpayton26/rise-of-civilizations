@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 678a2da2eafd845eb929587b3b44d4c6
+AssetOrigin:
+  serializedVersion: 1
+  productId: 352566
+  packageName: Tiny Swords
+  packageVersion: 1.0
+  assetPath: Assets/x2dAssets/Tiny Swords/Terrain/Decorations/Clouds/Clouds_06.png
+  uploadId: 844324
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -65,7 +72,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -219,10 +228,3 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 352566
-  packageName: Tiny Swords
-  packageVersion: 1.0
-  assetPath: Assets/x2dAssets/Tiny Swords/Terrain/Decorations/Clouds/Clouds_06.png
-  uploadId: 844324

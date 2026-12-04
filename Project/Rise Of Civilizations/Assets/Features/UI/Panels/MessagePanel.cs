@@ -11,6 +11,9 @@ public class MessagePanel : MonoBehaviour
     [SerializeField] private TextMeshProUGUI message_text;
     [SerializeField] private Image panel_background; // Assign the panel's background image in the Inspector
 
+    [Header("Turn Integration")]
+    [SerializeField] private TurnManager turnManager;
+    [SerializeField] private float turnBannerDuration = 3f;
     // array for game tips
     private readonly string[] game_tips = {
         "Use keys A,W,S,D to move the camera", 
@@ -179,6 +182,65 @@ public class MessagePanel : MonoBehaviour
             Color color = panelImage.color;
             color.a = 0f; // Makes the background image fully transparent/invisible
             panelImage.color = color;
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (turnManager == null)
+            turnManager = FindAnyObjectByType<TurnManager>();
+
+        if (turnManager != null)
+        {
+            turnManager.OnTurnStarted += HandleTurnStarted;
+            turnManager.OnMatchEnded += HandleMatchEnded;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (turnManager != null)
+        {
+            turnManager.OnTurnStarted -= HandleTurnStarted;
+            turnManager.OnMatchEnded -= HandleMatchEnded;
+        }
+    }
+
+    private void HandleTurnStarted(int activePlayerId, int turnNumber)
+    {
+        Player player = PlayerManager.GetPlayerByID(activePlayerId);
+        string playerName = player != null ? player.getUsername() : $"PLAYER {activePlayerId}";
+        ShowTurnBanner(playerName);
+    }
+
+    private void HandleMatchEnded(int winnerPlayerId)
+    {
+        Player winner = PlayerManager.GetPlayerByID(winnerPlayerId);
+        string winnerName = winner != null ? winner.getUsername() : $"PLAYER {winnerPlayerId}";
+        ShowVictoryMessage(winnerName);
+    }
+
+    public void ShowTurnBanner(string playerName)
+    {
+        StartManagedRoutine(DisplayMessageRoutine(
+            $"{playerName}'S TURN",
+            turnBannerDuration,
+            () => PopUpMessages()
+        ));
+    }
+
+    public void ShowVictoryMessage(string winnerName)
+    {
+        if (activeMessageRoutine != null)
+        {
+            StopCoroutine(activeMessageRoutine);
+            activeMessageRoutine = null;
+        }
+
+        SetPanelVisible(true);
+        if (message_text != null)
+        {
+            message_text.text = $"{winnerName} Wins!";
         }
     }
 }

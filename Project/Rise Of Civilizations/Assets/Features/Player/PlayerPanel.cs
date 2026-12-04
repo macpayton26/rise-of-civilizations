@@ -3,6 +3,8 @@ using TMPro;
 
 public class PlayerPanel : MonoBehaviour
 {
+    [SerializeField] private TurnManager turnManager;
+
     [Header("UI Text References")]
     public TextMeshProUGUI playerNameText;
     public TextMeshProUGUI rankText;
@@ -12,6 +14,26 @@ public class PlayerPanel : MonoBehaviour
     //public TextMeshProUGUI techText;
 
     private Player currentPlayer;
+
+    private void OnEnable()
+    {
+        if (turnManager == null)
+            turnManager = FindAnyObjectByType<TurnManager>();
+
+        if (turnManager != null)
+            turnManager.OnTurnStarted += HandleTurnStarted;
+    }
+
+    private void OnDisable()
+    {
+        if (turnManager != null)
+            turnManager.OnTurnStarted -= HandleTurnStarted;
+    }
+
+    private void HandleTurnStarted(int activePlayerId, int turnNumber)
+    {
+        SetTargetPlayer(activePlayerId);
+    }
 
     // Call this method to switch which player's stats are showing
     public void SetTargetPlayer(int playerID)

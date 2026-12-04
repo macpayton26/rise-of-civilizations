@@ -223,7 +223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: RiseOfCivilizations::ResourceNode
   resourceType: 0
-  amountPerTurn: 3
+  amountPerTurn: 5
   gridCoordinates: {x: 5, y: 3}
   workerRenderer: {fileID: 3167854941196382469}
   blueWorkerSprite: {fileID: 4690516624981630074, guid: 0df49cd343f6c45efaa2c0194f0c502f, type: 3}

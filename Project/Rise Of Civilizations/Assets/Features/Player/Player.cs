@@ -137,9 +137,12 @@ public class Player
     // Call this when the turn ends to apply income
     public void ApplyTurnIncome()
     {
-        foreach (var key in income.Keys)
+        foreach (KeyValuePair<ResourceType, int> kvp in income)
         {
-            resources[key] += income[key];
+            if (kvp.Value == 0) continue;
+
+            resources[kvp.Key] = Math.Max(0, resources[kvp.Key] + kvp.Value);
+            OnResourceChanged?.Invoke(kvp.Key, resources[kvp.Key]);
         }
     }
 

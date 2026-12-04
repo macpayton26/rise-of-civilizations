@@ -44,8 +44,8 @@ public class StarterBuilding : BuildingBase
     
     public override void OnTurn()
     {
-        int totalAdvProduced = advProductionPerTurn * currentLevel;
-        Debug.Log($"{buildingName} (Lvl {currentLevel}) produced {totalAdvProduced} Advancement Points!");
+        // int totalAdvProduced = advProductionPerTurn * currentLevel;
+        // Debug.Log($"{buildingName} (Lvl {currentLevel}) produced {totalAdvProduced} Advancement Points!");
         // Add to player advancement points here
     }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public enum TurnPhase
 {
@@ -13,6 +14,9 @@ public enum TurnPhase
 
 public class TurnManager : MonoBehaviour
 {
+    [Header("Input")]
+    [SerializeField] private InputActionReference endTurnActionReference;
+    private InputAction endTurnAction;
     public static TurnManager Instance { get; private set; }
 
     [Header("Scene References")]
@@ -56,6 +60,30 @@ public class TurnManager : MonoBehaviour
     {
         if (Instance == this)
             Instance = null;
+    }
+
+    private void OnEnable()
+    {
+        if (endTurnActionReference != null)
+        {
+            endTurnAction = endTurnActionReference.action;
+            endTurnAction.performed += OnEndTurnPerformed;
+            endTurnAction.Enable();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (endTurnAction != null)
+        {
+            endTurnAction.performed -= OnEndTurnPerformed;
+            endTurnAction.Disable();
+        }
+    }
+
+    private void OnEndTurnPerformed(InputAction.CallbackContext context)
+    {
+        EndCurrentTurn();
     }
 
     /// <summary>
@@ -141,6 +169,13 @@ public class TurnManager : MonoBehaviour
         if (turnOrder.Count <= 1)
         {
             CurrentPhase = TurnPhase.GameOver;
+            
+            if (UnitCatalogUI.Instance != null)
+                UnitCatalogUI.Instance.ClosePanel();
+
+            if (tileSelectionManager != null)
+                tileSelectionManager.SetCurrentPlayerId(-1);
+
             int winnerId = turnOrder.Count == 1 ? turnOrder[0] : -1;
             Debug.Log($"TurnManager: Match Over! Winner Player ID: {winnerId}");
             OnMatchEnded?.Invoke(winnerId);

@@ -100,7 +100,8 @@ public class Unit
         ActionStateChanged?.Invoke(this);
     }
 
-    internal void ConsumeAttackAction(bool endsMovement = true)
+    // Set endsMovement = false if you want hit-and-run (attack then move)
+    internal void ConsumeAttackAction(bool endsMovement = false)
     {
         hasAttackedThisTurn = true;
         if (endsMovement)

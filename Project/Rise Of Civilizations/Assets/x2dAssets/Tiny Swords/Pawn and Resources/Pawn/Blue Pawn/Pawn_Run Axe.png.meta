@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 7fabb4e4fbf404a4ca51c2b955974aaa
+AssetOrigin:
+  serializedVersion: 1
+  productId: 352566
+  packageName: Tiny Swords
+  packageVersion: 1.0
+  assetPath: Assets/x2dAssets/Tiny Swords/Pawn and Resources/Pawn/Blue Pawn/Pawn_Run Axe.png
+  uploadId: 844324
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -74,7 +81,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -276,10 +285,3 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 352566
-  packageName: Tiny Swords
-  packageVersion: 1.0
-  assetPath: Assets/x2dAssets/Tiny Swords/Pawn and Resources/Pawn/Blue Pawn/Pawn_Run Axe.png
-  uploadId: 844324

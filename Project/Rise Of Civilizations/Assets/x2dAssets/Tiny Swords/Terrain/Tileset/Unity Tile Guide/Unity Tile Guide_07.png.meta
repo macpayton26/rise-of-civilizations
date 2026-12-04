@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 543f36adc7c8548ef9493366b782f6a4
+AssetOrigin:
+  serializedVersion: 1
+  productId: 352566
+  packageName: Tiny Swords
+  packageVersion: 1.0
+  assetPath: Assets/x2dAssets/Tiny Swords/Terrain/Tileset/Unity Tile Guide/Unity Tile Guide_07.png
+  uploadId: 844324
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -956,7 +963,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -7941,10 +7950,3 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 352566
-  packageName: Tiny Swords
-  packageVersion: 1.0
-  assetPath: Assets/x2dAssets/Tiny Swords/Terrain/Tileset/Unity Tile Guide/Unity Tile Guide_07.png
-  uploadId: 844324

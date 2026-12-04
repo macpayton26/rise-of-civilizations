@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 7476f60a6f46a4dd0a8657b2d8780e3e
+AssetOrigin:
+  serializedVersion: 1
+  productId: 352566
+  packageName: Tiny Swords
+  packageVersion: 1.0
+  assetPath: Assets/x2dAssets/Tiny Swords/Units/Blue Units/Warrior/Warrior_Attack1.png
+  uploadId: 844324
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -83,7 +90,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -239,10 +248,3 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 352566
-  packageName: Tiny Swords
-  packageVersion: 1.0
-  assetPath: Assets/x2dAssets/Tiny Swords/Units/Blue Units/Warrior/Warrior_Attack1.png
-  uploadId: 844324

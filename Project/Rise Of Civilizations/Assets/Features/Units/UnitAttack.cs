@@ -29,6 +29,7 @@ public static class UnitAttack
                     $"Defending unit: {target.getUnitTypeString()} with current health {target.getCurrentHealth()}\n"; 
 
         target.decreaseCurrentHealth(attacker.getAttackStrengthPoints());
+        attacker.ConsumeAttackAction();
 
         debugLog += "\nAFTER ATTACK\n" +
                     $"Defending unit: {target.getUnitTypeString()} with current health {target.getCurrentHealth()}\n" +
@@ -67,6 +68,7 @@ public static class UnitAttack
                     $"Defending building: Building with current health {target.getCurrentHealth()}\n";
 
         target.TakeDamage(attacker.getAttackStrengthPoints());
+        attacker.ConsumeAttackAction();
         // remove from battlefield is handled by BuildingBase.TakeDamage();
         
         // Player attackingPlayer = attacker.getOwner();
@@ -90,6 +92,24 @@ public static class UnitAttack
 
     private static bool ValidateAttack(Unit attacker, GridNode targetNode, GridGenerator gridGen)
     {
+        if (attacker == null || !attacker.isAlive)
+        {
+            Debug.LogError("Attacker is null or dead.");
+            return false;
+        }
+
+        if (TurnManager.Instance != null &&
+            (!TurnManager.Instance.CanAcceptPlayerInput || attacker.getOwnerId() != TurnManager.Instance.ActivePlayerId))
+        {
+            Debug.LogWarning("Invalid attack: not this player's turn.");
+            return false;
+        }
+
+        if (!attacker.CanAttack)
+        {
+            Debug.Log("Invalid attack: unit has already acted this turn.");
+            return false;
+        }
         if (targetNode == null)
         {
             Debug.LogError("The target node is null.");

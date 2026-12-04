@@ -39,6 +39,14 @@ public class TileSelectionManager : MonoBehaviour
 
     public void SetCurrentPlayerId(int playerId)
     {
+        if (pendingClick != null)
+        {
+            StopCoroutine(pendingClick);
+            pendingClick = null;
+        }
+
+        lastClickedCell = null;
+        lastClickTime = -1f;
         currentPlayerId = playerId;
         ClearSelectedUnit();
     }
@@ -92,6 +100,9 @@ public class TileSelectionManager : MonoBehaviour
     // This method fires instantly when the left-click happens
     private void OnTileClicked(InputAction.CallbackContext context)
     {
+        if (TurnManager.Instance != null && !TurnManager.Instance.CanAcceptPlayerInput)
+            return;
+
         if (targetTilemap == null || mainCamera == null || pointAction == null) return;
 
         // 1. Get the current mouse screen position from your point action
@@ -279,31 +290,39 @@ public class TileSelectionManager : MonoBehaviour
 
     private bool TrySelectUnit(GridNode node)
     {
-        if (node.getOccupyingUnit() != null && node.getOccupyingUnit().getOwnerId() == currentPlayerId)
+        Unit candidate = node.getOccupyingUnit();
+        if (candidate != null && candidate.getOwnerId() == currentPlayerId && candidate.CanAct)
         {
             ClearSelectedUnit();
 
-            selectedUnit = node.getOccupyingUnit();
-            if (selectedUnit.getActiveMovementPoints() == 0)
-            {
-                selectedUnit.resetActiveMovementPoints();
-            }
+            selectedUnit = candidate;
             selectedUnit.setIsActive(true);
 
             MoveUnit moveUnit = selectedUnit.getMoveUnit();
-            moveUnit.UnitMoved += HandleUnitMoved;
+            if (moveUnit != null)
+            {
+                moveUnit.UnitMoved += HandleUnitMoved;
+            }
 
             return true;
         }
-        
+
         return false;
     }
 
     private void HandleUnitMoved()
     {
-        if (selectedUnit.getActiveMovementPoints() == 0)
+        if (selectedUnit == null || !selectedUnit.CanAct)
         {
             ClearSelectedUnit();
+            return;
+        }
+
+        // Keep selected if 0 MP remains so the player can still double-click to attack
+        if (selectedUnit.getActiveMovementPoints() == 0)
+        {
+            movementRangeHighlight?.ClearHighlight();
+            reachableNodes = null;
             return;
         }
 
@@ -312,38 +331,54 @@ public class TileSelectionManager : MonoBehaviour
 
     private bool TryAttackTarget(GridNode node)
     {
-        if (selectedUnit == null || node == null)
-        {
+        if (selectedUnit == null || node == null || !selectedUnit.CanAttack)
             return false;
-        }
+
+        bool actionSucceeded = false;
 
         Unit targetUnit = node.getOccupyingUnit();
-
         if (targetUnit != null)
         {
             if (ReferenceEquals(selectedUnit, targetUnit))
-            {
                 return false;
-            }
-    
-            return UnitAttack.Attack(selectedUnit, targetUnit, gridGenScript);
+
+            actionSucceeded = UnitAttack.Attack(selectedUnit, targetUnit, gridGenScript);
         }
-
-        BuildingBase targetBuilding = node.getPlacedBuilding();
-
-        if (targetBuilding != null)
+        else if (node.getPlacedBuilding() != null)
         {
-            return UnitAttack.Attack(selectedUnit, targetBuilding, gridGenScript);
+            actionSucceeded = UnitAttack.Attack(selectedUnit, node.getPlacedBuilding(), gridGenScript);
         }
-        
-        GameObject targetResource = node.getPOI();
-
-        if(targetResource != null)
+        else if (node.getPOI() != null)
         {
-            targetResource.GetComponent<ResourceNode>().CaptureNode(selectedUnit.getOwnerId());
+            actionSucceeded = TryCaptureResourceNode(node);
         }
 
-        return false;
+        if (actionSucceeded && (selectedUnit == null || !selectedUnit.CanAct))
+        {
+            ClearSelectedUnit();
+        }
+
+        return actionSucceeded;
+    }
+
+    private bool TryCaptureResourceNode(GridNode node)
+    {
+        ResourceNode resourceNode = node.getPOI().GetComponent<ResourceNode>();
+        if (resourceNode == null || resourceNode.ownerPlayerID == selectedUnit.getOwnerId())
+            return false;
+
+        AttackRangeCalculator rangeCalc = new AttackRangeCalculator();
+        rangeCalc.setGridProvider(gridGenScript);
+        HashSet<GridNode> validNodes = rangeCalc.GetAttackableNodes(selectedUnit.getCurrentNode());
+        if (!validNodes.Contains(node))
+        {
+            Debug.Log("Resource node is out of range to capture.");
+            return false;
+        }
+
+        resourceNode.CaptureNode(selectedUnit.getOwnerId());
+        selectedUnit.ConsumeAttackAction();
+        return true;
     }
 
     private void GetSelectedUnitsAttackRange()
@@ -368,17 +403,25 @@ public class TileSelectionManager : MonoBehaviour
 
     private void ToggleSelectionMode()
     {
-        currentMode = currentMode == SelectionModes.Movement ? SelectionModes.Attack : SelectionModes.Movement;
+        if (selectedUnit == null) return;
 
         if (currentMode == SelectionModes.Movement)
         {
-            attackRangeHighlight.ClearHighlight();
-            GetSelectedUnitsMovementRange();
+            if (!selectedUnit.CanAttack)
+            {
+                Debug.Log("Unit has already attacked this turn.");
+                return;
+            }
+
+            currentMode = SelectionModes.Attack;
+            movementRangeHighlight?.ClearHighlight();
+            GetSelectedUnitsAttackRange();
         }
         else
         {
-            movementRangeHighlight.ClearHighlight();
-            GetSelectedUnitsAttackRange();
+            currentMode = SelectionModes.Movement;
+            attackRangeHighlight?.ClearHighlight();
+            GetSelectedUnitsMovementRange();
         }
     }
 

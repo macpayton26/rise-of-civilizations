@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: a2db8ff0b36884d3680f752d33764b12
+AssetOrigin:
+  serializedVersion: 1
+  productId: 352566
+  packageName: Tiny Swords
+  packageVersion: 1.0
+  assetPath: Assets/x2dAssets/Tiny Swords/Units/Blue Units/Archer/Archer_Run.png
+  uploadId: 844324
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -65,7 +72,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -221,10 +230,3 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 352566
-  packageName: Tiny Swords
-  packageVersion: 1.0
-  assetPath: Assets/x2dAssets/Tiny Swords/Units/Blue Units/Archer/Archer_Run.png
-  uploadId: 844324

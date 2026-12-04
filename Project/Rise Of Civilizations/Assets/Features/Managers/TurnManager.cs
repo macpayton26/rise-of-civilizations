@@ -197,7 +197,7 @@ public class TurnManager : MonoBehaviour
             {
                 if (unit != null)
                 {
-                    unit.resetActiveMovementPoints();
+                    unit.ResetTurnState();
                 }
             }
 

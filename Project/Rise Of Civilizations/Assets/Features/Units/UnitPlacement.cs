@@ -87,6 +87,7 @@ public class UnitPlacement : MonoBehaviour
         if (placedUnit != null) 
         {
             placedUnit.setOwnerId(playerID);
+            PlayerManager.GetPlayerByID(playerID)?.RegisterUnit(placedUnit);
 
             UnitOwnerIndicator indicator = placedUnit.getMoveUnit().GetComponentInChildren<UnitOwnerIndicator>(true);
 
@@ -166,6 +167,8 @@ public class UnitPlacement : MonoBehaviour
             Debug.LogError("Error: Node contains a different unit.");
             return;
         }
+
+        PlayerManager.GetPlayerByID(unit.getOwnerId())?.UnregisterUnit(unit);
 
         currentNode.setOccupyingUnit(null);
         unit.setCurrentNode(null);

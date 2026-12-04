@@ -39,6 +39,11 @@ public class ResourceNode : MonoBehaviour
             return;
         }
 
+        if (ownerPlayerID == newOwnerID)
+        {
+            return;
+        }
+
         ownerPlayerID = newOwnerID;
 
         player.AddResource(resourceType, 5); //grant 5 resources immediately upon capture

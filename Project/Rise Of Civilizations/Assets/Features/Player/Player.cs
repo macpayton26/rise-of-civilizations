@@ -22,7 +22,7 @@ public class Player
     private int totalWood;
     private int totalRocks;
     private int totalUnitsOwned;
-    private Unit[] units;
+    private readonly List<Unit> units = new List<Unit>();
     private Fence[] fences; // new
     public event Action<ResourceType, int> OnResourceChanged;
 
@@ -145,6 +145,25 @@ public class Player
 
     // --- Unit Building ---
 
+    internal void RegisterUnit(Unit unit)
+    {
+        if (unit == null || units.Contains(unit)) return;
+        units.Add(unit);
+        totalUnitsOwned = units.Count;
+    }
+
+    internal void UnregisterUnit(Unit unit)
+    {
+        if (unit == null) return;
+        if (units.Remove(unit))
+        {
+            totalUnitsOwned = units.Count;
+        }
+    }
+
+    internal int getTotalUnits() => units.Count;
+    public Unit[] GetUnits() => units.ToArray();
+
     public bool buyUnit(Unit.UnitTypeEnum unitEnum)
     {
         switch(unitEnum)
@@ -161,102 +180,68 @@ public class Player
         }
     }
 
-    public bool create_and_add_Unit(Unit.UnitTypeEnum unitEnum, GridNode currentNode){
-        //UnitPlacement unitPlacement = new UnitPlacement();
+    public bool create_and_add_Unit(Unit.UnitTypeEnum unitEnum, GridNode currentNode)
+    {
         UnitPlacement unitPlacement = UnityEngine.Object.FindAnyObjectByType<UnitPlacement>();
-
+        if (unitPlacement == null || currentNode == null || !currentNode.isWalkable || currentNode.isUnitPresent)
+        {
+            Debug.Log("Unable to build and add Unit: invalid placement node.");
+            return false;
+        }
 
         if (this.buyUnit(unitEnum) && unitPlacement.PlaceUnit(unitEnum, currentNode, this.playerID))
         {
-            Unit newUnit = currentNode.getOccupyingUnit();
-            //newUnit.setOwnerId(this.playerID);
-            
-            if (this.units == null){
-                this.units = new Unit[0];
-            }
-            
-            System.Array.Resize(ref this.units, this.totalUnitsOwned + 1);
-            this.units[this.totalUnitsOwned] = newUnit;
-            this.totalUnitsOwned++;
-
-            // Properly declare buildingMgr before calling methods on it
-            // BuildingManager buildingMgr = UnityEngine.Object.FindAnyObjectByType<BuildingManager>();
-            // if (buildingMgr != null)
-            // {
-            //     buildingMgr.SpawnUnitVisual(newUnit, currentNode, this.playerColor);
-            // }
-
             return true;
         }
+
         Debug.Log("Unable to build and add Unit");
         return false;
     }
   
-    public bool remove_and_delete_Unit(Unit.UnitTypeEnum unitEnum){
-        if (this.units == null || this.totalUnitsOwned <= 0){
-            // Trigger UI error panel when trying to delete a non-existent unit
-            if (MessagePanel.Instance != null)
-            {
-                MessagePanel.Instance.Missing_Unit_Error();
-            }
+    public bool remove_and_delete_Unit(Unit.UnitTypeEnum unitEnum)
+    {
+        if (units.Count == 0)
+        {
+            MessagePanel.Instance?.Missing_Unit_Error();
             return false;
         }
 
-        // Find the unit matching the requested type with the LOWEST health
         Unit targetUnit = null;
-        int targetIndex = -1;
         int lowestHealth = int.MaxValue;
 
-        for (int i = 0; i < this.units.Length; i++){
-            if (this.units[i] != null && this.units[i].getUnitType() == unitEnum){
-                if (this.units[i].getCurrentHealth() < lowestHealth)
-                {
-                    lowestHealth = this.units[i].getCurrentHealth();
-                    targetUnit = this.units[i];
-                    targetIndex = i;
-                }
-            }
-        }
-
-        if (targetUnit == null){
-            if (MessagePanel.Instance != null)
+        foreach (Unit unit in units)
+        {
+            if (unit != null && unit.getUnitType() == unitEnum && unit.getCurrentHealth() < lowestHealth)
             {
-                MessagePanel.Instance.Missing_Unit_Error();
+                lowestHealth = unit.getCurrentHealth();
+                targetUnit = unit;
             }
-            return false; // No army unit available of this type
         }
 
-        // Refund resources based on unit cost
-        Dictionary<ResourceType, int> costToRefund = null;
-        switch (unitEnum){
-            case Unit.UnitTypeEnum.Swordsman:
-                costToRefund = SwordsmanCost;
-                break;
-            case Unit.UnitTypeEnum.Archer:
-                costToRefund = ArcherCost;
-                break;
-            case Unit.UnitTypeEnum.Cavalry:
-                costToRefund = CavalryCost;
-                break;
+        if (targetUnit == null)
+        {
+            MessagePanel.Instance?.Missing_Unit_Error();
+            return false;
         }
 
-        if (costToRefund != null){
-            foreach (var resource in costToRefund){
+        Dictionary<ResourceType, int> costToRefund = unitEnum switch
+        {
+            Unit.UnitTypeEnum.Swordsman => SwordsmanCost,
+            Unit.UnitTypeEnum.Archer => ArcherCost,
+            Unit.UnitTypeEnum.Cavalry => CavalryCost,
+            _ => null
+        };
+
+        if (costToRefund != null)
+        {
+            foreach (var resource in costToRefund)
+            {
                 AddResource(resource.Key, resource.Value);
             }
         }
 
-        // Remove visual object from the world / grid node via UnitPlacement
+        // Automatically unregisters the unit from this Player's list
         UnitPlacement.RemoveUnit(targetUnit);
-
-        // Remove from the player's unit array by shifting/resizing
-        for (int i = targetIndex; i < this.totalUnitsOwned - 1; i++){
-            this.units[i] = this.units[i + 1];
-        }
-        this.units[this.totalUnitsOwned - 1] = null;
-        this.totalUnitsOwned--;
-        System.Array.Resize(ref this.units, this.totalUnitsOwned);
-
         return true;
     }
 
@@ -337,9 +322,9 @@ public class Player
     internal bool getisActive(){ return this.isActive;}
 
     internal void setTotalUnits(int total){ this.totalUnitsOwned = total;}
-    internal int getTotalUnits(){ return this.totalUnitsOwned;}
+    // internal int getTotalUnits(){ return this.totalUnitsOwned;}
 
-    public Unit[] GetUnits(){ return this.units ?? new Unit[0];}
+    // public Unit[] GetUnits(){ return this.units ?? new Unit[0];}
     public Fence[] GetFences(){ return this.fences ?? new Fence[0];}
 }
 

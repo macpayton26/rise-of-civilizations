@@ -28,6 +28,14 @@ public class Unit
 
     public event Action<int, int> HealthChanged;
 
+    private bool hasAttackedThisTurn;
+
+    public bool HasAttackedThisTurn => hasAttackedThisTurn;
+    public bool CanAttack => isAlive && !hasAttackedThisTurn;
+    public bool CanAct => isAlive && (activeMovementPoints > 0 || !hasAttackedThisTurn);
+
+    public event Action<Unit> ActionStateChanged;
+
     internal Unit(UnitTypeEnum unitType, GridNode currentNode)
     {
         this.ownerId = -1;
@@ -83,16 +91,37 @@ public class Unit
     internal void resetActiveMovementPoints()
     {
         activeMovementPoints = totalMovementPoints;
+        ActionStateChanged?.Invoke(this);
     }
 
     internal void decreaseActiveMovementPoints(int movementCost)
     {
-        activeMovementPoints -= movementCost;
+        activeMovementPoints = Math.Max(0, activeMovementPoints - movementCost);
+        ActionStateChanged?.Invoke(this);
+    }
 
-        if (activeMovementPoints < 0)
+    internal void ConsumeAttackAction(bool endsMovement = true)
+    {
+        hasAttackedThisTurn = true;
+        if (endsMovement)
         {
             activeMovementPoints = 0;
         }
+        ActionStateChanged?.Invoke(this);
+    }
+
+    internal void ResetTurnState()
+    {
+        activeMovementPoints = totalMovementPoints;
+        hasAttackedThisTurn = false;
+        ActionStateChanged?.Invoke(this);
+    }
+
+    internal void ExhaustForTurn()
+    {
+        activeMovementPoints = 0;
+        hasAttackedThisTurn = true;
+        ActionStateChanged?.Invoke(this);
     }
 
 

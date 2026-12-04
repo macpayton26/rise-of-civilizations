@@ -203,8 +203,8 @@ MonoBehaviour:
   maxLevel: 3
   PlayerID: 0
   gridCoordinates: {x: 6, y: 6, z: 0}
-  maxHealth: 100
-  currentHealth: 100
+  maxHealth: 12
+  currentHealth: 12
   baseMaterialsCost: 5
   upgradeMaterialsCost: 10
   deconstructRefundPercent: 0.5

@@ -15,7 +15,7 @@ public abstract class BuildingBase : MonoBehaviour
     private GridNode gridNode;
 
     [Header("Health & Combat")]
-    public int maxHealth = 100;
+    public int maxHealth = 12;
     public int currentHealth;
 
     [Header("Costs & Refunds")]

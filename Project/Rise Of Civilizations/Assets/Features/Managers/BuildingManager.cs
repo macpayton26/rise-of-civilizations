@@ -129,5 +129,26 @@ public class BuildingManager : MonoBehaviour
 
         building.OnBuildingDestroyed -= HandleBuildingDestroyed;
         activeBuildings.Remove(building);
+
+        if (!isDeconstructedByPlayer && building is StarterBuilding)
+        {
+            int defeatedPlayerId = building.PlayerID;
+            bool hasAnotherStarter = false;
+
+            foreach (BuildingBase remaining in activeBuildings)
+            {
+                if (remaining is StarterBuilding && remaining.PlayerID == defeatedPlayerId)
+                {
+                    hasAnotherStarter = true;
+                    break;
+                }
+            }
+
+            if (!hasAnotherStarter)
+            {
+                TurnManager manager = turnManager != null ? turnManager : TurnManager.Instance;
+                manager?.EliminatePlayer(defeatedPlayerId);
+            }
+        }
     }
 }

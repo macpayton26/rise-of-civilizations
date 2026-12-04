@@ -1138,6 +1138,7 @@ GameObject:
   - component: {fileID: 308521464}
   - component: {fileID: 308521466}
   - component: {fileID: 308521465}
+  - component: {fileID: 308521467}
   m_Layer: 5
   m_Name: TurnCounterPanel
   m_TagString: Untagged
@@ -1203,6 +1204,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 308521463}
   m_CullTransparentMesh: 1
+--- !u!114 &308521467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 308521463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30347e386c16b344190f7d0c11ff8990, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RiseOfCivilizations::TurnCounterPanel
+  turnNumberText: {fileID: 1588503591}
+  turnManager: {fileID: 475473013}
 --- !u!1 &379093050
 GameObject:
   m_ObjectHideFlags: 0

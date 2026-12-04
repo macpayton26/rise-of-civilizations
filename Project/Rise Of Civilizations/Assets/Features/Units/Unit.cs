@@ -1,6 +1,7 @@
 using System;
 using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Unit
 {
@@ -216,5 +217,39 @@ public class Unit
         return this.totalHealth;
     }
     
+    public bool HasValidTargetInRange(GridGenerator gridGen)
+    {
+        if (!CanAttack || gridGen == null || currentNode == null)
+            return false;
+
+        if (!ReferenceEquals(currentNode.getOccupyingUnit(), this))
+            return false;
+
+        AttackRangeCalculator rangeCalc = new AttackRangeCalculator();
+        rangeCalc.setGridProvider(gridGen);
+        HashSet<GridNode> attackableNodes = rangeCalc.GetAttackableNodes(currentNode);
+
+        foreach (GridNode node in attackableNodes)
+        {
+            if (node == null) continue;
+
+            // Enemy unit in range
+            Unit targetUnit = node.getOccupyingUnit();
+            if (targetUnit != null && targetUnit.isAlive && targetUnit.getOwnerId() != ownerId)
+                return true;
+
+            // Enemy building in range
+            BuildingBase targetBuilding = node.getPlacedBuilding();
+            if (targetBuilding != null && targetBuilding.PlayerID != ownerId)
+                return true;
+
+            // Unowned or enemy resource node in range
+            GameObject poi = node.getPOI();
+            if (poi != null && poi.TryGetComponent(out ResourceNode resourceNode) && resourceNode.ownerPlayerID != ownerId)
+                return true;
+        }
+
+        return false;
+    }
 
 }

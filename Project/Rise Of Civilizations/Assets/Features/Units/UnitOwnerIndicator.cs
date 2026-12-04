@@ -16,6 +16,7 @@ public class UnitOwnerIndicator : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Color baseOwnerColor = Color.white;
     private Unit boundUnit;
+    private GridGenerator gridGenerator;
 
     private void Awake()
     {
@@ -33,6 +34,9 @@ public class UnitOwnerIndicator : MonoBehaviour
         // Never let the unit tint overwrite the indicator's own SpriteRenderer
         if (unitSpriteRenderer == spriteRenderer)
             unitSpriteRenderer = null;
+
+        if (gridGenerator == null)
+            gridGenerator = FindAnyObjectByType<GridGenerator>();
     }
 
     public void SetOnwer(int playerId)
@@ -75,7 +79,17 @@ public class UnitOwnerIndicator : MonoBehaviour
 
     private void UpdateActionVisuals(Unit unit)
     {
-        ApplyColors(unit == null || unit.CanAct);
+        if (unit == null)
+        {
+            ApplyColors(true);
+            return;
+        }
+
+        bool hasMovesLeft = unit.getActiveMovementPoints() > 0;
+        bool canStillAttackSomething = unit.CanAttack && unit.HasValidTargetInRange(gridGenerator);
+        bool showAsReady = unit.isAlive && (hasMovesLeft || canStillAttackSomething);
+
+        ApplyColors(showAsReady);
     }
 
     private void ApplyColors(bool canAct)

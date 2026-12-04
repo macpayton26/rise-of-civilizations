@@ -1610,6 +1610,7 @@ MonoBehaviour:
       m_Priority: 0
     m_Reference: {fileID: 6338993981380175614, guid: 64d23cd0faa4e1a4383aa9b5963c1ae8, type: 3}
   closingSceneName: ClosingScene
+  tileSelectionManager: {fileID: 0}
 --- !u!4 &454329189
 Transform:
   m_ObjectHideFlags: 0
@@ -3945,6 +3946,7 @@ MonoBehaviour:
   mainCamera: {fileID: 519420031}
   movementRangeHighlight: {fileID: 1483753793}
   attackRangeHighlight: {fileID: 1483753794}
+  cameraController: {fileID: 0}
 --- !u!4 &1038666808
 Transform:
   m_ObjectHideFlags: 0

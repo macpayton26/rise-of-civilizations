@@ -3,11 +3,28 @@ using UnityEngine;
 
 public class MovementRangeCalculator
 {
+    private const float DiagonalTieBreakCost = 1.41421356f;
+
+    private static readonly Vector2Int[] NeighborOffsets =
+    {
+        // Cardinal (straight) directions first
+        new Vector2Int(0, 1),
+        new Vector2Int(1, 0),
+        new Vector2Int(0, -1),
+        new Vector2Int(-1, 0),
+        // Diagonal directions second
+        new Vector2Int(1, 1),
+        new Vector2Int(1, -1),
+        new Vector2Int(-1, 1),
+        new Vector2Int(-1, -1)
+    };
+
     private GameObject unitObject;
     private Unit unit;
     private MoveUnit moveUnit;
     private IGridProvider gridProvider;
     private Dictionary<GridNode, int> cheapestCostToNode;
+    private Dictionary<GridNode, float> tieBreakDistanceToNode;
     private Dictionary<GridNode, GridNode> cameFrom;
 
     internal void setGridProvider(GridGenerator gridGenerator)
@@ -25,6 +42,7 @@ public class MovementRangeCalculator
         HashSet<GridNode> reachableNodes = new HashSet<GridNode>();
         List<GridNode> nodesStillToExplore = new List<GridNode> { currentNode };
         cheapestCostToNode = new Dictionary<GridNode, int> { { currentNode, 0 } };
+        tieBreakDistanceToNode = new Dictionary<GridNode, float> { { currentNode, 0f } };
         cameFrom = new Dictionary<GridNode, GridNode>();
 
         while (nodesStillToExplore.Count > 0)
@@ -33,13 +51,18 @@ public class MovementRangeCalculator
 
             foreach (GridNode node in nodesStillToExplore)
             {
-                if (cheapestCostToNode[node] < cheapestCostToNode[cheapestNode])
+                int nodeCost = cheapestCostToNode[node];
+                int bestCost = cheapestCostToNode[cheapestNode];
+
+                if (nodeCost < bestCost ||
+                    (nodeCost == bestCost && tieBreakDistanceToNode[node] < tieBreakDistanceToNode[cheapestNode]))
                 {
                     cheapestNode = node;
                 }
             }
             nodesStillToExplore.Remove(cheapestNode);
             int currentCost = cheapestCostToNode[cheapestNode];
+            float currentTieBreak = tieBreakDistanceToNode[cheapestNode];
 
             IEnumerable<GridNode> neighbors = GetNeighbors(cheapestNode);
 
@@ -50,16 +73,22 @@ public class MovementRangeCalculator
                 int newCost = currentCost + neighbor.movementCost;
                 if (newCost > availableMovementPoints) { continue; }
 
+                bool isDiagonal = neighbor.X != cheapestNode.X && neighbor.Y != cheapestNode.Y;
+                float newTieBreak = currentTieBreak + (isDiagonal ? DiagonalTieBreakCost : 1f);
+
                 if (!cheapestCostToNode.ContainsKey(neighbor))
                 {
                     cheapestCostToNode.Add(neighbor, newCost);
+                    tieBreakDistanceToNode.Add(neighbor, newTieBreak);
                     cameFrom[neighbor] = cheapestNode;
                     nodesStillToExplore.Add(neighbor);
                     reachableNodes.Add(neighbor);
                 }
-                else if (newCost < cheapestCostToNode[neighbor])
+                else if (newCost < cheapestCostToNode[neighbor] ||
+                         (newCost == cheapestCostToNode[neighbor] && newTieBreak < tieBreakDistanceToNode[neighbor] - 0.0001f))
                 {
                     cheapestCostToNode[neighbor] = newCost;
+                    tieBreakDistanceToNode[neighbor] = newTieBreak;
                     cameFrom[neighbor] = cheapestNode;
 
                     if (!nodesStillToExplore.Contains(neighbor))
@@ -77,27 +106,19 @@ public class MovementRangeCalculator
     {
         List<GridNode> neighbors = new List<GridNode>();
 
-        for (int x = -1; x <= 1; x++)
+        foreach (Vector2Int offset in NeighborOffsets)
         {
-            for (int y = -1; y <= 1; y++)
+            int neighborX = node.X + offset.x;
+            int neighborY = node.Y + offset.y;
+
+            GridNode neighborNode = gridProvider.GetNodeFromPosition(new Vector3Int(neighborX, neighborY, 0));
+
+            if (neighborNode == null)
             {
-                if (x == 0 && y == 0)
-                {
-                    continue; // don't need to add original node
-                }
-
-                int neighborX = node.X + x;
-                int neighborY = node.Y + y;
-
-                GridNode neighborNode = gridProvider.GetNodeFromPosition(new Vector3Int(neighborX, neighborY, 0));
-
-                if (neighborNode == null)
-                {
-                    continue;
-                }
-
-                neighbors.Add(neighborNode);
+                continue;
             }
+
+            neighbors.Add(neighborNode);
         }
         return neighbors;
     }
